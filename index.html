@@ -135,6 +135,26 @@ body.th .q .opt.ok{border-color:var(--ok)}
 .sec-vocab{--sh:#c2410c;--sc:light-dark(#c2410c,#fb923c);--sc2:light-dark(#ffedd5,#43230f)}
 .sec-gram{--sh:#6d28d9;--sc:light-dark(#7c3aed,#a78bfa);--sc2:light-dark(#ede9fe,#2a1f4a)}
 .sec-bases{--sh:#15803d;--sc:light-dark(#15803d,#4ade80);--sc2:light-dark(#dcfce7,#12321f)}
+.sec-ecrit{--sh:#0369a1;--sc:light-dark(#0369a1,#38bdf8);--sc2:light-dark(#e0f2fe,#0c2d44)}
+@font-face{font-family:"HW Naskh";src:url(fonts/NotoNaskhArabic.woff2) format("woff2")}@font-face{font-family:"HW Ruqaa";src:url(fonts/ArefRuqaa.woff2) format("woff2")}
+@font-face{font-family:"HW Scheh";src:url(fonts/ScheherazadeNew.woff2) format("woff2")}@font-face{font-family:"HW Amiri";src:url(fonts/Amiri.woff2) format("woff2")}@font-face{font-family:"HW Lateef";src:url(fonts/Lateef.woff2) format("woff2")}
+.wq{font-size:18px;text-align:center;margin:4px 0 10px}.wq .ar-i{font-size:1.6em}
+.wsent{background:var(--card);border-radius:16px;padding:12px;text-align:center;margin-bottom:10px}
+.wsent .ar{font-size:40px;line-height:1.7}.wsent .blank{display:inline-block;min-width:90px;border-bottom:3px dashed var(--lap);margin:0 6px;height:1.1em;vertical-align:baseline}
+.pad{position:relative;height:min(52vh,380px);border-radius:18px;overflow:hidden;background:#fffdf5;border:2px solid var(--line);touch-action:none;
+  background-image:linear-gradient(transparent calc(62% - 1px),#e8b4b4 calc(62% - 1px),#e8b4b4 calc(62% + 1px),transparent calc(62% + 1px)),repeating-linear-gradient(transparent 0 47px,#d6e2f0 47px 48px)}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad .model{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"HW Naskh","Scheherazade New",serif;direction:rtl;color:#0369a133;pointer-events:none;line-height:1}
+.wres{margin-top:12px;border-radius:14px;padding:12px 14px;display:flex;gap:14px;align-items:center}
+.wres.ok{background:var(--okbg)}.wres.ko{background:var(--kobg)}
+.wres .ar{font-family:"HW Naskh","Scheherazade New",serif;font-size:56px;line-height:1.3}
+.vw{display:flex;flex-direction:row-reverse;justify-content:center;gap:6px;flex-wrap:wrap;margin:16px 0}
+.vw button{min-width:64px;min-height:96px;border-radius:14px;background:var(--card);font-size:52px;line-height:1.6;font-family:"Scheherazade New",serif;border:2px solid transparent}
+.vw button.fixed{opacity:.45;pointer-events:none;background:none}.vw button.sel{border-color:var(--lap)}
+.vw button.ok{background:var(--okbg);border-color:var(--ok)}.vw button.ko{background:var(--kobg);border-color:var(--red)}
+.vpal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vpal button{min-height:64px;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut)}
+.vpal button .ar{font-size:40px;line-height:1.2;color:var(--ink)}.vpal button.on{background:var(--lap);color:#fff}.vpal button.on .ar{color:#fff}
 .sec-rev{--sh:#be123c;--sc:light-dark(#be123c,#fb7185);--sc2:light-dark(#ffe4e6,#3f1420)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip{background:rgb(255 255 255/.14);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
@@ -190,6 +210,8 @@ header.top.secHead{background:var(--sh);color:#fff}
 <script src="data3.js"></script>
 <script src="data4.js"></script>
 <script src="data5.js"></script>
+<script src="data6.js"></script>
+<script src="hw.js"></script>
 <script>{ const C = window.COURSES, i = C.findIndex(c => c.id === 'medine1'); C.unshift(C.splice(i, 1)[0]); }</script>
 <script>
 {
@@ -417,6 +439,7 @@ const SECS = [
   { id: 'medine', em: '📖', bg: 'م', name: 'Méthode de Médine', ds: 'Le livre, leçon par leçon, avec images', test: c => c.startsWith('medine'), tab: i => 'Tome ' + (i + 1) },
   { id: 'vocab', em: '🗂️', bg: 'ك', name: 'Vocabulaire du Coran', ds: 'Les 300 mots les plus fréquents, en 3 niveaux', test: c => c.startsWith('voc'), tab: i => 'Niveau ' + (i + 1) },
   { id: 'gram', em: '🧩', bg: 'ن', name: 'Grammaire du Coran', ds: 'Les structures de chaque verset', test: c => c === 'grammaire', tab: () => '' },
+  { id: 'ecrit', em: '✍️', bg: 'ق', name: 'Cahier d’écriture', ds: 'Écris au doigt ou au stylet, l’appli corrige', test: c => c === 'ecriture', tab: () => '' },
   { id: 'bases', em: '✏️', bg: 'ب', name: 'Révision des bases', ds: 'Alphabet, voyelles, premières sourates', test: c => c === 'bases', tab: () => '' }
 ];
 const secOf = cid => SECS.find(x => x.test(cid)) || SECS[0];
@@ -439,7 +462,7 @@ function renderHome() {
   <div class="secgrid">
   ${SECS.map(sc => { const ls = secLessons(sc), dn = ls.filter(l => S.lessons[l.id]?.done).length, pc = ls.length ? Math.round(dn / ls.length * 100) : 0;
     return `<button class="stile sec-${sc.id}" data-sec="${sc.id}"><span class="bg ar" aria-hidden="true">${sc.bg}</span><span class="em">${sc.em}</span><span class="nm">${esc(sc.name)}</span><span class="ds">${esc(sc.ds)}</span><span class="ct">${dn}/${ls.length} leçons</span><span class="pg"><i style="width:${pc}%"></i></span></button>`; }).join('')}
-  <a class="stile wide sec-rev" href="#reviser" style="text-decoration:none"><span class="em">🔁</span><span style="display:flex;flex-direction:column;flex:1"><span class="nm">Réviser mes cartes</span><span class="ds">Les mots et phrases déjà appris reviennent au bon moment</span></span><span class="badge">${d}</span></a>
+  <a class="stile sec-rev" href="#reviser" style="text-decoration:none"><span class="bg ar" aria-hidden="true">ر</span><span class="em">🔁</span><span class="nm">Réviser mes cartes</span><span class="ds">Ce que tu as appris revient au bon moment</span><span class="badge" style="align-self:flex-start">${d} à revoir</span></a>
   </div>
   <p class="note" style="margin-top:24px">Ta progression est enregistrée sur cet appareil.</p>`;
 }
@@ -464,10 +487,90 @@ function confetti() {
   for (let i = 0; i < 24; i++) { const e = document.createElement('span'); e.className = 'confetti'; e.textContent = ['🎉', '⭐', '✨', '🌙'][i % 4]; e.style.left = Math.random() * 100 + 'vw'; e.style.animationDelay = Math.random() * .6 + 's'; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
 }
 
+/* ---------- Cahier d'écriture ---------- */
+let WQ = null;
+const VOW = [['\u064E', 'fatha'], ['\u0650', 'kasra'], ['\u064F', 'damma'], ['\u0652', 'soukoun'], ['\u064B', 'tanwîn an'], ['\u064D', 'tanwîn in'], ['\u064C', 'tanwîn oun'], ['\u0651', 'chadda']];
+function vunits(word) { const u = []; for (const ch of word) { if (/[\u0621-\u064A\u0671]/.test(ch)) u.push({ b: ch, v: '', sh: false }); else if (ch === '\u0651' && u.length) u[u.length - 1].sh = true; else if (/[\u064B-\u0650\u0652]/.test(ch) && u.length) u[u.length - 1].v = ch; } return u; }
+function renderWrite(l) {
+  const n = l.n || 8;
+  if (!WQ || WQ.id !== l.id) WQ = { id: l.id, qs: shuffle(l.items).slice(0, Math.min(n, l.items.length)), i: 0, ok: 0, tried: false, strokes: [], model: false };
+  app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(secOf(l.course).name)}</button><h1>${esc(l.title)}</h1></div></header><section id="wbody"></section>`;
+  const el = $('#wbody');
+  if (WQ.i >= WQ.qs.length) return writeEnd(l, el);
+  const it = WQ.qs[WQ.i]; WQ.strokes = []; WQ.tried = WQ.tried || false;
+  const head = `<p class="note" style="margin:0 0 6px">${WQ.i === 0 ? esc(l.intro) + '<br>' : ''}Question ${WQ.i + 1} sur ${WQ.qs.length}</p><div class="bar"><i style="width:${WQ.i / WQ.qs.length * 100}%"></i></div>`;
+  if (l.mode === 'vowel') return writeVowel(l, el, it, head);
+  const prompt = l.mode === 'letter' ? `<div class="wq">Écris la lettre <b>${esc(it.tr)}</b></div>`
+    : l.mode === 'word' ? `<div class="wq">Écris <b>${esc(it.tr)}</b> · ${esc(it.fr)}</div>`
+    : `<div class="wsent">${it.pic ? `<div style="font-size:44px">${it.pic}</div>` : ''}<div class="ar">${esc(it.before)} <span class="blank"></span></div><div class="note">${esc(it.fr)}</div></div>`;
+  el.innerHTML = head + prompt + `<div class="pad" id="pad"><div class="model ${WQ.model ? '' : 'hide'}" style="font-size:${l.mode === 'letter' ? 220 : 130}px">${esc(it.w)}</div><canvas id="cv"></canvas></div>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" data-w="undo">↶ Annuler</button><button class="btn ghost" data-w="clear">Effacer</button><button class="btn ghost" data-w="model">👁 Modèle</button><button class="btn" data-w="check" style="margin-inline-start:auto">Vérifier</button></div><div id="wres"></div>`;
+  const cv = $('#cv'), pad = $('#pad'), dpr = devicePixelRatio || 1, r = pad.getBoundingClientRect();
+  cv.width = r.width * dpr; cv.height = r.height * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const draw = () => { g.clearRect(0, 0, r.width, r.height); g.strokeStyle = g.fillStyle = '#1b2a44'; g.lineWidth = 7; g.lineCap = g.lineJoin = 'round';
+    for (const s of WQ.strokes) { if (s.length === 1) { g.beginPath(); g.arc(s[0][0], s[0][1], 4.5, 0, 7); g.fill(); continue; } g.beginPath(); g.moveTo(...s[0]); s.slice(1).forEach(p => g.lineTo(...p)); g.stroke(); } };
+  let cur = null; const pt = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  cv.onpointerdown = e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; WQ.strokes.push(cur); draw(); };
+  cv.onpointermove = e => { if (!cur) return; e.preventDefault(); const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; evs.forEach(x => cur.push(pt(x))); draw(); };
+  cv.onpointerup = cv.onpointercancel = () => { cur = null; };
+  HW.load();
+  el.onclick = async e => {
+    const b = e.target.closest('[data-w]'); if (!b) return; const a = b.dataset.w;
+    if (a === 'undo') { WQ.strokes.pop(); draw(); }
+    if (a === 'clear') { WQ.strokes = []; draw(); $('#wres').innerHTML = ''; }
+    if (a === 'model') { WQ.model = !WQ.model; pad.querySelector('.model').classList.toggle('hide', !WQ.model); }
+    if (a === 'next') { WQ.i++; WQ.tried = false; renderWrite(l); }
+    if (a === 'check') {
+      if (!WQ.strokes.length) { toast('Écris d’abord dans le cadre.'); return; }
+      b.disabled = true; await HW.load();
+      let cands = l.mode === 'letter' ? l.cands : [it.w, ...shuffle([...new Set(l.items.filter(x => x.w !== it.w && (l.mode === 'word' || x.grp === it.grp)).map(x => x.w))]).slice(0, 5)];
+      if (cands.length < 4) cands = [it.w, ...shuffle([...new Set(l.items.filter(x => x.w !== it.w).map(x => x.w))]).slice(0, 5)];
+      const rk = HW.rank(HW.fromStrokes(WQ.strokes), cands);
+      const good = rk[0].t === it.w || (l.mode === 'letter' && rk[1]?.t === it.w && rk[1].s - rk[0].s < 0.25);
+      if (!WQ.tried) { WQ.tried = true; if (good) WQ.ok++; }
+      b.disabled = false;
+      $('#wres').innerHTML = `<div class="wres ${good ? 'ok' : 'ko'}"><span class="ar">${esc(it.w)}</span><div>${good ? '<b>✓ Bien écrit !</b>' : `<b>Pas tout à fait.</b><br>On dirait plutôt <span class="ar-i">${esc(rk[0].t)}</span>\u200E. Voici le modèle.`}${l.mode === 'gap' ? `<div class="note" style="margin-top:4px">${esc(it.ar)}</div>` : ''}</div></div>
+        <div class="row">${good ? '' : '<button class="btn ghost" data-w="clear">Réessayer</button>'}<button class="btn" data-w="next">Suivant</button></div>`;
+      if (!good && !WQ.model) { WQ.model = true; pad.querySelector('.model').classList.remove('hide'); WQ.model = false; }
+    }
+  };
+}
+function writeVowel(l, el, it, head) {
+  const U = vunits(it.ar), ans = U.map(u => ({ v: '', sh: false })); let sel = U.findIndex(u => u.v || u.sh);
+  const show = (u, a) => u.b + (a.sh ? '\u0651' : '') + a.v;
+  const paint = checked => {
+    el.innerHTML = head + `<div class="wq">Mets les voyelles · <span class="note">${esc(it.fr)}</span></div>
+    <div class="vw">${U.map((u, i) => { const asked = u.v || u.sh, okk = checked && asked ? (ans[i].v === u.v && ans[i].sh === u.sh) : null;
+      return `<button data-u="${i}" class="${asked ? '' : 'fixed'} ${i === sel && !checked ? 'sel' : ''} ${okk === true ? 'ok' : okk === false ? 'ko' : ''}">${esc(show(u, ans[i]))}</button>`; }).join('')}</div>
+    ${checked ? '' : `<div class="vpal">${VOW.map(([m, nm]) => { const on = sel >= 0 && (m === '\u0651' ? ans[sel].sh : ans[sel].v === m); return `<button data-m="${m}" class="${on ? 'on' : ''}"><span class="ar">ـ${m}</span>${nm}</button>`; }).join('')}</div>`}
+    <div id="wres"></div><div class="row">${checked ? '<button class="btn" data-w="next">Suivant</button>' : '<button class="btn" data-w="vcheck" style="margin-inline-start:auto">Vérifier</button>'}</div>`;
+    if (checked) { const good = U.every((u, i) => !(u.v || u.sh) || (ans[i].v === u.v && ans[i].sh === u.sh));
+      $('#wres').innerHTML = `<div class="wres ${good ? 'ok' : 'ko'}"><span class="ar" style="font-family:'Scheherazade New',serif">${esc(it.ar)}</span><div>${good ? '<b>✓ Toutes les voyelles sont justes !</b>' : '<b>Les cases rouges sont à revoir.</b><br>Voici le mot bien vocalisé.'}<div class="note">${esc(it.src)}</div></div></div>`;
+      return good; }
+  };
+  paint(false);
+  el.onclick = e => {
+    const u = e.target.closest('[data-u]'); if (u) { sel = +u.dataset.u; paint(false); return; }
+    const m = e.target.closest('[data-m]'); if (m && sel >= 0) { const k = m.dataset.m; if (k === '\u0651') ans[sel].sh = !ans[sel].sh; else ans[sel].v = ans[sel].v === k ? '' : k;
+      if (k !== '\u0651') { const nx = U.findIndex((x, i) => i > sel && (x.v || x.sh)); if (nx >= 0) sel = nx; } paint(false); return; }
+    const b = e.target.closest('[data-w]'); if (!b) return;
+    if (b.dataset.w === 'vcheck') { const good = paint(true); if (good) WQ.ok++; }
+    if (b.dataset.w === 'next') { WQ.i++; renderWrite(l); }
+  };
+}
+function writeEnd(l, el) {
+  const pct = Math.round(WQ.ok / WQ.qs.length * 100), pass = pct >= 70, s = S.lessons[l.id];
+  if (!WQ.saved) { WQ.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass) s.done = true; s.at = today(); save(); markDay(); if (pass) setTimeout(confetti, 150); }
+  el.innerHTML = `<div class="done-box"><b>${pct} %</b>${WQ.ok} réussis du premier coup sur ${WQ.qs.length}.<br>${pass ? '🎉 Bravo, exercice validé.' : 'Il faut 70 % pour valider. Recommence, les questions changent.'}</div>
+  <div class="row"><button class="btn ghost" data-w="again">Recommencer</button><button class="btn" data-a="home">Retour au cahier</button></div>`;
+  el.onclick = e => { if (e.target.closest('[data-w=again]')) { WQ = null; renderWrite(l); } };
+}
+
 /* ---------- Leçon ---------- */
 const STEPS = ['Comprendre', 'Écouter', 'Prononcer', 'Quiz'];
 function renderLesson() {
   const l = lessonById(V.lesson); if (!S.lessons[l.id]) { S.lessons[l.id] = { done: false, best: 0 }; save(); }
+  if (l.kind === 'write') return renderWrite(l);
   app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(secOf(l.course).name)}</button>
     <h1>${esc(l.title)}</h1></div></header>
     <div class="steps">${STEPS.map((s, i) => `<button class="${i === V.step ? 'on' : ''}" data-step="${i}">${s}</button>`).join('')}</div>
@@ -676,7 +779,7 @@ function syncBox() {
 
 /* ---------- Clics communs ---------- */
 document.addEventListener('click', e => {
-  const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } Q = null; go({ lesson: l.id, step: 0 }); return; }
+  const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } Q = null; WQ = null; go({ lesson: l.id, step: 0 }); return; }
   const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
   if (e.target.closest('[data-a=home]')) { stopRec(); const l = lessonById(V.lesson); if (location.hash !== '#parcours') history.replaceState(null, '', '#parcours'); go({ view: 'parcours', lesson: null, sec: l ? secOf(l.course).id : null, sub: l ? secCourses(secOf(l.course)).findIndex(c => c.id === l.course) : null }); return; }
   const sb = e.target.closest('[data-sec]'); if (sb) { go({ sec: sb.dataset.sec, sub: null }); return; }
