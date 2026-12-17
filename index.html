@@ -214,7 +214,46 @@ const I = {
 const KEY = 'lire-arabe.v1';
 let S = { v:1, lessons:{}, cards:{}, days:[] };
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} clearTimeout(save.h); save.h = setTimeout(() => sync(), 4000); };
+
+/* ---------- Synchro entre appareils (gist privé GitHub) ---------- */
+const SK = 'lire-arabe.sync', GF = 'lire-arabe-progression.json', GH = 'https://api.github.com';
+let SY = {}; try { SY = JSON.parse(localStorage.getItem(SK) || '{}'); } catch (e) {}
+const saveSY = () => { try { localStorage.setItem(SK, JSON.stringify(SY)); } catch (e) {} };
+const onClaude = /claude/.test(location.hostname);
+function mergeS(a, b) {
+  const o = Object.assign({}, a, { lessons: {}, cards: {}, days: [], recs: Math.max(a.recs || 0, b.recs || 0) });
+  const keys = (x, y) => new Set([...Object.keys(x || {}), ...Object.keys(y || {})]);
+  for (const k of keys(a.lessons, b.lessons)) { const x = a.lessons?.[k], y = b.lessons?.[k];
+    o.lessons[k] = !x ? y : !y ? x : Object.assign({}, x, y, { done: !!(x.done || y.done), best: Math.max(x.best || 0, y.best || 0), at: [x.at, y.at].filter(Boolean).sort().pop() }); }
+  for (const k of keys(a.cards, b.cards)) { const x = a.cards?.[k], y = b.cards?.[k];
+    o.cards[k] = !x ? y : !y ? x : ((x.t || 0) !== (y.t || 0) ? ((x.t || 0) > (y.t || 0) ? x : y) : (x.due >= y.due ? x : y)); }
+  o.days = [...new Set([...(a.days || []), ...(b.days || [])])].sort();
+  o.wipe = Math.max(a.wipe || 0, b.wipe || 0);
+  return o;
+}
+let syncing = false;
+async function sync(force) {
+  if (!SY.token || onClaude || syncing || (!navigator.onLine && !force)) return;
+  syncing = true; const H = { Authorization: 'Bearer ' + SY.token, Accept: 'application/vnd.github+json' };
+  const before = JSON.stringify(S);
+  try {
+    if (!SY.gist) { const r = await fetch(GH + '/gists?per_page=100', { headers: H, cache: 'no-store' }); if (!r.ok) throw r.status; const g = (await r.json()).find(g => g.files && g.files[GF]); if (g) SY.gist = g.id; }
+    let remote = null;
+    if (SY.gist) { const r = await fetch(GH + '/gists/' + SY.gist, { headers: H, cache: 'no-store' });
+      if (r.status === 404) SY.gist = null; else { if (!r.ok) throw r.status; const f = (await r.json()).files[GF]; if (f) { let t = f.content; if (f.truncated) t = await (await fetch(f.raw_url, { cache: 'no-store' })).text(); remote = JSON.parse(t); } } }
+    if (remote && (S.wipe || 0) > (remote.wipe || 0)) remote = null;
+    if (remote) { if ((remote.wipe || 0) > (S.wipe || 0)) S = { v: 1, lessons: {}, cards: {}, days: [], wipe: remote.wipe }; S = mergeS(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
+    const w = await fetch(SY.gist ? GH + '/gists/' + SY.gist : GH + '/gists', { method: SY.gist ? 'PATCH' : 'POST', headers: H, body: SY.gist ? body : body.replace(/^\{/, '{"public":false,') });
+    if (!w.ok) throw w.status; if (!SY.gist) SY.gist = (await w.json()).id;
+    SY.last = Date.now(); SY.err = '';
+  } catch (e) { SY.err = e === 401 || e === 403 ? 'Code refusé : il est faux ou a expiré.' : 'Pas de connexion pour l’instant, nouvel essai plus tard.'; }
+  syncing = false; saveSY();
+  if (!V.lesson && (V.view === 'progres' || (V.view === 'parcours' && JSON.stringify(S) !== before))) render();
+}
+addEventListener('online', () => sync());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); else if (SY.token) { clearTimeout(save.h); sync(); } });
 const markDay = () => { const t = today(); if (!S.days.includes(t)) { S.days.push(t); save(); } };
 
 const allLessons = C.flatMap(c => c.lessons.map(l => Object.assign(l, { course: c.id })));
@@ -509,7 +548,7 @@ function quizEnd(l, el) {
   const pct = Math.round(Q.ok / Q.qs.length * 100), pass = pct >= 70, s = S.lessons[l.id];
   if (!Q.saved) {
     Q.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass) s.done = true; s.at = today();
-    if (pass) l.items.forEach(it => { if (!S.cards[it.ar]) S.cards[it.ar] = { box: 0, due: addDays(1) }; });
+    if (pass) l.items.forEach(it => { if (!S.cards[it.ar]) S.cards[it.ar] = { box: 0, due: addDays(1), t: Date.now() }; });
     save(); markDay(); if (pass) setTimeout(confetti, 150);
   }
   el.innerHTML = `<div class="done-box"><b>${pct} %</b>${Q.ok} bonnes réponses sur ${Q.qs.length}.<br>${pass ? '🎉 Leçon réussie. Ses éléments rejoignent tes révisions de demain.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
@@ -547,7 +586,7 @@ function renderReview() {
     if (e.target.closest('[data-a=show]')) { R.show = true; speak(it.say || it.ar); render(); }
     const g = e.target.closest('[data-g]');
     if (g) {
-      const c = S.cards[k], v = +g.dataset.g;
+      const c = S.cards[k], v = +g.dataset.g; c.t = Date.now();
       if (v === 0) { c.box = 0; c.due = addDays(1); R.list.push(k); }
       else if (v === 1) { c.due = addDays(Math.max(1, Math.round(INT[c.box] / 2))); }
       else { c.box = Math.min(c.box + 1, INT.length - 1); c.due = addDays(INT[c.box]); }
@@ -568,16 +607,32 @@ function renderProgress() {
     <div class="stat"><b>${known}</b><span>éléments bien mémorisés (sur ${cards.length} appris)</span></div>
     <div class="stat"><b>${dueCards().length}</b><span>cartes à réviser aujourd’hui</span></div>
   </div>
+  ${syncBox()}
   <h2>L’alphabet</h2><p class="note">Bleu clair : appris. Bleu foncé : bien mémorisé.</p>
   <div class="abc">${window.LETTERS_ALL.map(a => `<div class="ar ${lvl(a)}">${a}</div>`).join('')}</div>
   <h2 style="margin-top:24px">Leçons</h2>
   ${allLessons.map(l => { const s = S.lessons[l.id]; return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(l.title)}</span><span class="note">${s?.best ? s.best + ' %' : '·'}</span></div><div class="bar" style="margin:4px 0 0"><i style="width:${s?.best || 0}%;${s?.done ? '' : 'background:var(--mut)'}"></i></div></div>`; }).join('')}
   <div class="row"><button class="btn ghost" data-a="reset">Tout remettre à zéro</button></div><div id="rz"></div>`;
   app.onclick = e => {
+    if (e.target.closest('[data-a=synon]')) { const v = $('#tok').value.trim(); if (!v) return; SY = { token: v }; saveSY(); toast('Synchro en cours…'); sync(true); }
+    if (e.target.closest('[data-a=syncnow]')) { toast('Synchro en cours…'); sync(true); }
+    if (e.target.closest('[data-a=syncoff]')) { SY = {}; saveSY(); render(); }
     if (e.target.closest('[data-a=reset]')) $('#rz').innerHTML = `<p>Effacer toute ta progression sur cet appareil ?</p><div class="row"><button class="btn red" data-a="yes">Oui, effacer</button><button class="btn ghost" data-a="no">Annuler</button></div>`;
-    if (e.target.closest('[data-a=yes]')) { S = { v: 1, lessons: {}, cards: {}, days: [] }; save(); render(); }
+    if (e.target.closest('[data-a=yes]')) { S = { v: 1, lessons: {}, cards: {}, days: [], wipe: Date.now() }; save(); render(); }
     if (e.target.closest('[data-a=no]')) $('#rz').innerHTML = '';
   };
+}
+
+function syncBox() {
+  const tm = SY.last ? new Date(SY.last).toLocaleString('fr-FR', { weekday: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+  return `<section class="sync" style="background:var(--card);border-radius:16px;padding:16px;margin-bottom:24px"><h2>🔄 iPhone et iPad synchronisés</h2>
+  ${onClaude ? `<p class="note">La synchro marche dans l’appli installée (comexrl-arch.github.io/lire-arabe).</p>`
+  : SY.token ? `<p>${SY.err ? '⚠️ ' + esc(SY.err) : SY.last ? '✅ Synchronisé · ' + esc(tm) : 'Première synchro en cours…'}</p>
+    <p class="note">Ta progression s’envoie toute seule dès qu’il y a du réseau, et se récupère à chaque ouverture.</p>
+    <div class="row"><button class="btn" data-a="syncnow">Synchroniser maintenant</button><button class="btn ghost" data-a="syncoff">Arrêter sur cet appareil</button></div>`
+  : `<p class="note">Colle ici ton code de synchro GitHub (le même sur chaque appareil). Il reste sur l’appareil et sert seulement à ranger ta progression dans un fichier privé de ton compte.</p>
+    <div class="row"><input id="tok" type="password" autocomplete="off" placeholder="ghp_…" style="flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit"><button class="btn" data-a="synon">Activer</button></div>`}
+  </section>`;
 }
 
 /* ---------- Clics communs ---------- */
@@ -596,6 +651,7 @@ const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ V }));
 const start = d => { if (d?.V) V = d.V; else route(); render(); };
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+setTimeout(() => sync(), 800);
 
 /* Hors ligne + installation quand l'appli est hébergée sur son propre site */
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active && r.active.postMessage('audio')).catch(() => {}); } catch (e) {}
