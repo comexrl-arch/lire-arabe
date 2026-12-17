@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Lire l'arabe</title>
+<meta name="claude:search" content="Application d'apprentissage de la lecture de l'arabe, en français, pensée pour lire le Coran. On y suit des leçons sur l'alphabet, les voyelles, le soukoûn, la chadda et le tanwîn, on écoute, on répond à des quiz, on s'enregistre et on révise avec des cartes à répétition espacée. Grande écriture arabe vocalisée, bleu lapis et blanc, barre d'onglets en bas comme une appli mobile.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f4e8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lire l'arabe">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1622);--ink:light-dark(#16181d,#eef1f6);--mut:light-dark(#5b6372,#9aa5b8);
+--lap:light-dark(#1f4e8c,#6f9fe0);--lapd:light-dark(#173a69,#0b2547);--red:light-dark(#c8392b,#ff7a6a);
+--card:light-dark(#f2f5fa,#18212f);--line:light-dark(#dde3ec,#273244);--ok:light-dark(#18794e,#4cc38a);--okbg:light-dark(#e3f4ea,#12301f);--kobg:light-dark(#fbe6e3,#3a1814)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.ar,.ar-i{font-family:"Scheherazade New","Geeza Pro","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate}
+.ar-i{font-size:1.5em;line-height:1}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(28px,6vw,40px)}h2{font-size:22px}
+p{margin:0 0 .8em;max-width:65ch}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{min-height:46px;padding:10px 18px;border-radius:12px;background:var(--lap);color:#fff;font-weight:500;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.ghost{background:var(--card);color:var(--ink)}
+.btn.red{background:var(--red)}
+.btn:disabled{opacity:.4}
+.ico{width:22px;height:22px;flex:none}
+main{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(96px + env(safe-area-inset-bottom))}
+header.top{background:var(--lapd);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 22px;margin:0 calc(-1*max(16px,env(safe-area-inset-left))) 20px}
+header.top .in{max-width:760px;margin:0 auto}
+header.top p{color:#c9d8ef;margin:0}
+.back{color:#fff;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:6px;opacity:.9}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--mut);text-decoration:none;font-size:13px;min-height:56px}
+nav.tabs a.on{color:var(--lap);font-weight:500}
+nav.tabs .n{background:var(--red);color:#fff;border-radius:10px;padding:0 6px;font-size:12px;margin-left:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--lap);color:#fff;border-radius:20px;padding:22px;margin-bottom:24px}
+.hero .ar{font-size:clamp(84px,22vw,140px);line-height:1;color:#fff}
+.hero p{color:#dce7f7}
+.hero small{display:block;color:#c9d8ef;margin-bottom:4px}
+.course{margin:28px 0 8px}
+.course h2{margin-bottom:2px}.course p{color:var(--mut);margin:0}
+.lessons{display:grid;gap:10px;margin-top:12px}
+.les{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;border-radius:14px;background:var(--card);text-align:start;width:100%}
+.les .g{height:64px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:34px;color:var(--lap)}
+.les .t{font-weight:500}.les .s{font-size:14px;color:var(--mut)}
+.les .st{font-size:13px;color:var(--mut)}
+.les.done .st{color:var(--ok);font-weight:500}
+.les.lock{opacity:.55}
+.soon{padding:14px;border:1px dashed var(--line);border-radius:14px;color:var(--mut)}
+.steps{display:flex;gap:6px;margin:0 0 20px;overflow-x:auto}
+.steps button{flex:1;min-height:44px;padding:6px 10px;border-radius:10px;background:var(--card);font-size:14px;white-space:nowrap}
+.steps button.on{background:var(--lap);color:#fff}
+.intro p{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+.tile .ar{font-size:64px;line-height:1.35;color:var(--ink)}
+.tile.w .ar{font-size:40px;line-height:1.6}
+.tile .pic{font-size:44px;line-height:1.1}.q .prompt .pic{font-size:96px;line-height:1}.tile b{font-weight:500}.tile .rq{font-size:13px;color:var(--lap);font-weight:500}.tile span{font-size:14px;color:var(--mut)}
+.tile.play{outline:3px solid var(--lap)}
+.detail{background:var(--card);border-radius:16px;padding:16px;margin-top:16px}
+.forms{display:flex;flex-direction:row-reverse;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.forms div{background:var(--bg);border-radius:10px;padding:4px 14px;text-align:center}
+.forms .ar{font-size:48px;line-height:1.5}
+.forms small{display:block;color:var(--mut);font-size:13px}
+.ex{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ex .ar{font-size:38px}
+.rec{display:grid;gap:10px}
+.rrow{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.rrow .ar{font-size:44px;line-height:1.5}
+.rrow .tr{color:var(--mut);font-size:14px}
+.rrow .ctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.rrow .ctl .btn{min-width:46px;padding:10px 12px}
+.rrow .res{grid-column:1/-1;font-size:14px}
+.rrow .res:empty{display:none}
+.rrow.recording{outline:3px solid var(--red)}
+.q{text-align:center}
+.q .prompt{min-height:150px;display:grid;place-items:center;background:var(--card);border-radius:18px;margin-bottom:14px;padding:12px}
+.q .prompt .ar{font-size:84px;line-height:1.4}
+.q .prompt .ar.w{font-size:54px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:64px;border-radius:14px;background:var(--card);border:2px solid transparent;padding:8px;font-size:17px}
+.opt .ar{font-size:42px;line-height:1.3}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ko{background:var(--kobg);border-color:var(--red)}
+.bar{height:8px;border-radius:4px;background:var(--card);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--lap)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.note{font-size:14px;color:var(--mut)}
+.verse{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.verse .words{display:flex;flex-wrap:wrap;gap:4px 10px;direction:rtl;justify-content:flex-start}
+.verse .words button{font-size:36px;line-height:1.7;padding:0 4px;border-radius:8px}
+.verse .words button.play{background:var(--lap);color:#fff}
+.verse .fr{color:var(--mut);font-size:15px;margin:4px 0 8px}
+.verse .n{font-size:13px;color:var(--lap);font-weight:500}
+.card{background:var(--card);border-radius:20px;padding:24px 16px;text-align:center;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.card .ar{font-size:80px;line-height:1.4}
+.card .ar.w{font-size:54px}
+.card .ans b{font-size:20px}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.stat{background:var(--card);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:34px;line-height:1.1;color:var(--lap)}
+.stat span{font-size:14px;color:var(--mut)}
+.abc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;direction:rtl}
+.abc div{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:30px;background:var(--card);color:var(--mut)}
+.abc .m1{background:color-mix(in srgb,var(--lap) 25%,var(--card));color:var(--ink)}
+.abc .m2{background:var(--lap);color:#fff}
+.done-box{background:var(--okbg);border-radius:16px;padding:18px;text-align:center}
+.done-box b{font-size:40px;display:block;color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90vw}
+.toast:empty{display:none}
+.hide{display:none!important}
+@media(max-width:420px){.les{grid-template-columns:60px minmax(0,1fr)}.les .st{grid-column:2}.les .g{height:56px;font-size:28px}}
+@media(prefers-reduced-motion:no-preference){.opt,.tile,.btn{transition:background .15s,transform .1s}.btn:active,.opt:active{transform:scale(.97)}}
+
+/* ---- Accueil ludique ---- */
+header.top.homeHead{background:#0b1f3f url(mosquee.svg) center bottom/100% auto no-repeat;padding-bottom:min(150px,38vw);text-shadow:0 1px 6px rgb(0 0 0/.5)}
+.homeHead .chips{margin-top:10px}.homeHead .chip{background:rgb(0 0 0/.35);backdrop-filter:blur(4px)}
+body.th{--lap:var(--sh);--lapd:var(--sh)}
+body.th header.top p{color:rgb(255 255 255/.85)}
+.hero[class*=sec-]{background:var(--sh)}
+.hero[class*=sec-] p,.hero[class*=sec-] small{color:rgb(255 255 255/.85)}
+body.th .q .opt.ok{border-color:var(--ok)}
+.sec-medine{--sh:#0f766e;--sc:light-dark(#0f766e,#2dd4bf);--sc2:light-dark(#ccfbf1,#0d3b37)}
+.sec-vocab{--sh:#c2410c;--sc:light-dark(#c2410c,#fb923c);--sc2:light-dark(#ffedd5,#43230f)}
+.sec-gram{--sh:#6d28d9;--sc:light-dark(#7c3aed,#a78bfa);--sc2:light-dark(#ede9fe,#2a1f4a)}
+.sec-bases{--sh:#15803d;--sc:light-dark(#15803d,#4ade80);--sc2:light-dark(#dcfce7,#12321f)}
+.sec-rev{--sh:#be123c;--sc:light-dark(#be123c,#fb7185);--sc2:light-dark(#ffe4e6,#3f1420)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:rgb(255 255 255/.14);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.hello{font-size:15px;color:#c9d8ef;margin-bottom:2px}
+.secgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stile{position:relative;overflow:hidden;border-radius:20px;padding:16px 14px 14px;background:var(--sc2);color:var(--ink);text-align:start;display:flex;flex-direction:column;gap:6px;min-height:168px;width:100%;box-shadow:0 4px 0 color-mix(in srgb,var(--sc) 55%,transparent)}
+.stile .em{font-size:40px;line-height:1}
+.stile .nm{font-weight:600;font-size:17px;line-height:1.2;color:var(--sc)}
+.stile .ds{font-size:13px;color:var(--mut);line-height:1.35;flex:1}
+.stile .bg{position:absolute;inset-inline-end:-6px;top:-14px;font-size:92px;opacity:.13;color:var(--sc);pointer-events:none}
+.stile .pg{height:8px;border-radius:4px;background:color-mix(in srgb,var(--sc) 18%,transparent);overflow:hidden}
+.stile .pg i{display:block;height:100%;background:var(--sc);border-radius:4px}
+.stile .ct{font-size:12px;font-weight:600;color:var(--sc)}
+.stile.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:14px}
+.stile.wide .ds{flex:1}
+.stile .badge{background:var(--sh);color:#fff;border-radius:999px;padding:2px 10px;font-weight:600;font-size:14px}
+.ttl{font-size:18px;margin:26px 0 12px}
+header.top.secHead{background:var(--sh);color:#fff}
+.secHead p{color:rgb(255 255 255/.85)!important}
+.subtabs{display:flex;gap:8px;margin:0 0 18px;overflow-x:auto}
+.subtabs button{flex:1;min-height:44px;border-radius:999px;background:var(--card);font-weight:500;white-space:nowrap;padding:0 14px}
+.subtabs button.on{background:var(--sh);color:#fff}
+.path{position:relative;display:grid;gap:14px;padding:6px 0 10px}
+.node{display:flex;align-items:center;gap:14px;text-align:start;width:calc(100% - var(--x,0px));margin-inline-start:var(--x,0)}
+.node .c{flex:none;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--card);color:var(--mut);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);position:relative}
+.node .c.ar{font-size:30px}
+.node .lb{display:flex;flex-direction:column;line-height:1.3}
+.node .lb b{font-weight:500}
+.node .lb span{font-size:13px;color:var(--mut)}
+.node.done .c{background:var(--sh);color:#fff;border-color:var(--sh);box-shadow:0 4px 0 color-mix(in srgb,var(--sc) 60%,#000)}
+.node.done .c::after{content:"✓";position:absolute;bottom:-4px;inset-inline-end:-4px;background:#f5b301;color:#fff;font:700 13px/22px Rubik,sans-serif;width:22px;height:22px;border-radius:50%;text-align:center;border:2px solid var(--bg)}
+.node.cur .c{background:var(--sc2);color:var(--sc);border-color:var(--sc);width:80px;height:80px;box-shadow:0 5px 0 var(--sc)}
+.node.cur .lb b{color:var(--sc);font-weight:600}
+.node.cur .go{background:var(--sh);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;align-self:flex-start;margin-top:3px}
+.node.part .c{border-color:var(--sc)}
+@media(prefers-reduced-motion:no-preference){.node.cur .c{animation:pulse 1.8s ease-in-out infinite}.stile{transition:transform .12s}.stile:active{transform:translateY(3px)}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.confetti{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:20;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.6}}}
+</style>
+</head>
+<body>
+<main id="app"><p style="padding:40px 0">Chargement des leçons…</p></main>
+<nav class="tabs" id="tabs">
+  <a href="#parcours" data-v="parcours"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Leçons</a>
+  <a href="#reviser" data-v="reviser"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span>Réviser<span class="n hide" id="due"></span></span></a>
+  <a href="#progres" data-v="progres"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progrès</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="audioFile" accept="audio/*" capture class="hide">
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="data5.js"></script>
+<script>{ const C = window.COURSES, i = C.findIndex(c => c.id === 'medine1'); C.unshift(C.splice(i, 1)[0]); }</script>
+<script>
+{
+const C = window.COURSES, $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Suite de lettres isolées dans du texte français : chaque lettre isolée pour garder l'ordre ا puis ب puis ت (sinon le navigateur inverse la suite) */
+const seq = h => h.replace(/(?<![\u0600-\u06FF\u200D])[\u0621-\u064A\u0629\u0649](?: [\u0621-\u064A\u0629\u0649](?![\u0600-\u06FF]))+/g, m => m.split(' ').map(c => `<span class="ar-i">${c}</span>`).join('\u200E · \u200E')).replace(/<\/span>(?!\u200E)/g, '</span>\u200E');
+const seqAll = h => seq(h).replace(/<\/span>(?!\u200E)/g, '</span>\u200E');
+const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return today(d); };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const I = {
+  spk:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  mic:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  stop:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+  me:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  slow:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  back:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>'
+};
+
+/* ---------- Sauvegarde sur l'appareil ---------- */
+const KEY = 'lire-arabe.v1';
+let S = { v:1, lessons:{}, cards:{}, days:[] };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const markDay = () => { const t = today(); if (!S.days.includes(t)) { S.days.push(t); save(); } };
+
+const allLessons = C.flatMap(c => c.lessons.map(l => Object.assign(l, { course: c.id })));
+const lessonById = id => allLessons.find(l => l.id === id);
+const itemMap = {}; allLessons.forEach(l => l.items.forEach(it => { itemMap[it.ar] = Object.assign({ lesson: l.id }, it); }));
+const INT = [1, 2, 4, 8, 16, 32, 64];
+const dueCards = () => Object.entries(S.cards).filter(([k, c]) => c.due <= today() && itemMap[k]).map(([k]) => k);
+
+/* ---------- Audio : voix de référence ---------- */
+let ctts = null;
+(async () => { try { if (window.claude?.use) ctts = await window.claude.use('tts'); } catch (e) {} })();
+let voices = [];
+const loadVoices = () => { try { voices = speechSynthesis.getVoices().filter(v => /^ar/i.test(v.lang)); } catch (e) {} };
+loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
+const bestVoice = () => voices.find(v => /Maged|Majed|Tarik|Hamed|Laila|Zariyah|Google/i.test(v.name)) || voices[0];
+const toast = (m, ms = 3500) => { const t = $('#toast'); t.textContent = m; clearTimeout(toast.h); toast.h = setTimeout(() => t.textContent = '', ms); };
+let curAudio = null;
+function webSpeak(text, rate) {
+  return new Promise((res, rej) => {
+    try {
+      if (!window.speechSynthesis) return rej('none');
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; u.rate = rate; const v = bestVoice(); if (v) u.voice = v;
+      u.onend = res; u.onerror = rej; speechSynthesis.speak(u);
+    } catch (e) { rej(e); }
+  });
+}
+const AUD = window.AUDIO || {};
+C.forEach(c => c.lessons.forEach(l => (l.verses || []).forEach((v, i) => { AUD[v[0]] = v[0].split(' ').map((_, k) => [l.sura, i + 1, k + 1].map(n => String(n).padStart(3, '0')).join('_')); })));
+function playFiles(files, slow) {
+  return files.reduce((p, f) => p.then(() => new Promise((res, rej) => {
+    const a = new Audio('audio/' + f + '.mp3'); curAudio = a; if (slow) a.playbackRate = 0.75;
+    a.onended = res; a.onerror = rej; a.play().catch(rej);
+  })), Promise.resolve());
+}
+async function speak(text, slow) {
+  if (curAudio) { curAudio.pause(); curAudio = null; }
+  const files = AUD[text];
+  if (files) { try { try { speechSynthesis.cancel(); } catch (e) {} await playFiles(files, slow); return; } catch (e) {} }
+  if (ctts) { try { await ctts.speak(text, { language: 'ar', rate: slow ? 0.7 : 0.9 }); return; } catch (e) { if (e?.code === 'busy' || e?.code === 'viewer_stopped') return; } }
+  try { await webSpeak(text, slow ? 0.55 : 0.8); }
+  catch (e) { toast('Aucune voix arabe disponible. Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Arabe.', 6000); }
+}
+function playUrl(url, fallbackText) {
+  return new Promise(res => {
+    try {
+      if (curAudio) curAudio.pause();
+      const a = new Audio(url); curAudio = a;
+      let done = false; const fb = () => { if (done) return; done = true; speak(fallbackText).then(res); };
+      a.onended = () => { done = true; res(); }; a.onerror = fb;
+      a.play().catch(fb); setTimeout(() => { if (a.readyState === 0) fb(); }, 4000);
+    } catch (e) { speak(fallbackText).then(res); }
+  });
+}
+const pad = (n, l = 3) => String(n).padStart(l, '0');
+
+/* ---------- Enregistrement de la voix ---------- */
+let rec = null, recChunks = [], recRow = null;
+const myRec = {};
+async function startRec(key, row) {
+  if (rec) { stopRec(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    rec = new MediaRecorder(stream); recChunks = []; recRow = row;
+    rec.ondataavailable = e => recChunks.push(e.data);
+    rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); myRec[key] = URL.createObjectURL(new Blob(recChunks, { type: rec.mimeType || 'audio/mp4' })); rec = null; row.classList.remove('recording'); refreshRow(row, key); new Audio(myRec[key]).play().catch(() => {}); };
+    rec.start(); row.classList.add('recording'); row.querySelector('[data-a=rec]').innerHTML = I.stop;
+    recognize(key, row);
+  } catch (e) {
+    const f = $('#audioFile'); f.onchange = () => { const file = f.files[0]; if (file) { myRec[key] = URL.createObjectURL(file); refreshRow(row, key); } f.value = ''; };
+    f.click();
+  }
+}
+function stopRec() { try { rec && rec.stop(); } catch (e) {} try { sr && sr.stop(); } catch (e) {} }
+function refreshRow(row, key) {
+  row.querySelector('[data-a=rec]').innerHTML = I.mic;
+  const m = row.querySelector('[data-a=me]'); m.disabled = !myRec[key];
+  S.recs = (S.recs || 0) + 1; save(); markDay();
+}
+/* Reconnaissance vocale arabe (si le navigateur la propose) : compare au texte attendu, sans les voyelles */
+const norm = s => s.replace(/[\u064B-\u065F\u0670\u06E1\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+let sr = null;
+function recognize(key, row) {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition; const res = row.querySelector('.res');
+  if (!R) { res.textContent = 'Réécoute ta voix puis le modèle, et compare.'; return; }
+  try {
+    sr = new R(); sr.lang = 'ar-SA'; sr.interimResults = false; sr.maxAlternatives = 5;
+    sr.onresult = e => {
+      const alts = [...e.results[0]].map(a => a.transcript), want = norm(key);
+      const hit = alts.some(a => norm(a).includes(want) || want.includes(norm(a)) && norm(a).length > 1);
+      res.innerHTML = hit ? `<b style="color:var(--ok)">Reconnu : bien prononcé.</b>` : `Entendu : <span class="ar-i">${esc(alts[0])}</span>. Réessaie en écoutant le modèle lentement.`;
+    };
+    sr.onerror = () => { res.textContent = 'Réécoute ta voix puis le modèle, et compare.'; };
+    sr.start();
+  } catch (e) {}
+}
+
+/* ---------- Navigation ---------- */
+let V = { view: 'parcours', lesson: null, step: 0 };
+const go = (patch) => { V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0); };
+function route() { const h = location.hash.slice(1); if (['parcours', 'reviser', 'progres'].includes(h)) go({ view: h, lesson: null, sec: h === 'parcours' ? V.sec : null }); }
+addEventListener('hashchange', route);
+
+function unlocked(l) {
+  const ls = C.find(c => c.id === l.course).lessons, i = ls.indexOf(l);
+  return true; /* niveau intermédiaire : tout est ouvert, les bases servent de révision */
+}
+function nextLesson() { return allLessons.find(l => l.course !== 'bases' && !S.lessons[l.id]?.done) || allLessons.find(l => !S.lessons[l.id]?.done) || allLessons[0]; }
+
+function render() {
+  document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === V.view && !V.lesson));
+  const d = dueCards().length, b = $('#due'); b.textContent = d; b.classList.toggle('hide', !d);
+  app.onclick = null;
+  const th = V.lesson ? secOf(lessonById(V.lesson).course).id : (V.view === 'parcours' && V.sec) ? V.sec : '';
+  document.body.className = th ? 'th sec-' + th : '';
+  if (V.lesson) return renderLesson();
+  if (V.view === 'parcours' && V.sec) return renderSection();
+  ({ parcours: renderHome, reviser: renderReview, progres: renderProgress })[V.view]();
+}
+
+const SECS = [
+  { id: 'medine', em: '📖', bg: 'م', name: 'Méthode de Médine', ds: 'Le livre, leçon par leçon, avec images', test: c => c.startsWith('medine'), tab: i => 'Tome ' + (i + 1) },
+  { id: 'vocab', em: '🗂️', bg: 'ك', name: 'Vocabulaire du Coran', ds: 'Les 300 mots les plus fréquents, en 3 niveaux', test: c => c.startsWith('voc'), tab: i => 'Niveau ' + (i + 1) },
+  { id: 'gram', em: '🧩', bg: 'ن', name: 'Grammaire du Coran', ds: 'Les structures de chaque verset', test: c => c === 'grammaire', tab: () => '' },
+  { id: 'bases', em: '✏️', bg: 'ب', name: 'Révision des bases', ds: 'Alphabet, voyelles, premières sourates', test: c => c === 'bases', tab: () => '' }
+];
+const secOf = cid => SECS.find(x => x.test(cid)) || SECS[0];
+const secCourses = sc => C.filter(c => sc.test(c.id));
+const secLessons = sc => secCourses(sc).flatMap(c => c.lessons);
+function renderHome() {
+  const n = nextLesson(), started = Object.keys(S.lessons).length, st = streak(), d = dueCards().length;
+  const doneAll = allLessons.filter(l => S.lessons[l.id]?.done).length;
+  const h = new Date().getHours(), hi = h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour';
+  const nsc = secOf(n.course);
+  app.innerHTML = `
+  <header class="top homeHead"><div class="in"><div class="hello">${hi} Rony 👋</div><h1>Lire l’arabe</h1>
+    <div class="chips"><span class="chip">🔥 ${st} jour${st > 1 ? 's' : ''}</span><span class="chip">⭐ ${doneAll} leçon${doneAll > 1 ? 's' : ''} réussie${doneAll > 1 ? 's' : ''}</span><span class="chip">🔁 ${d} à réviser</span></div></div></header>
+  <section class="hero sec-${nsc.id}">
+    <div><small>${started ? 'On continue ? · ' + esc(nsc.name) : 'Pour commencer · ' + esc(nsc.name)}</small><h2>${esc(n.title)}</h2>
+    <button class="btn ghost" data-open="${n.id}" style="background:#fff;color:var(--sh)">▶ ${started ? 'Continuer' : 'Commencer'}</button></div>
+    <div class="ar" aria-hidden="true">${esc(n.glyph)}</div>
+  </section>
+  <h2 class="ttl">Tes parcours</h2>
+  <div class="secgrid">
+  ${SECS.map(sc => { const ls = secLessons(sc), dn = ls.filter(l => S.lessons[l.id]?.done).length, pc = ls.length ? Math.round(dn / ls.length * 100) : 0;
+    return `<button class="stile sec-${sc.id}" data-sec="${sc.id}"><span class="bg ar" aria-hidden="true">${sc.bg}</span><span class="em">${sc.em}</span><span class="nm">${esc(sc.name)}</span><span class="ds">${esc(sc.ds)}</span><span class="ct">${dn}/${ls.length} leçons</span><span class="pg"><i style="width:${pc}%"></i></span></button>`; }).join('')}
+  <a class="stile wide sec-rev" href="#reviser" style="text-decoration:none"><span class="em">🔁</span><span style="display:flex;flex-direction:column;flex:1"><span class="nm">Réviser mes cartes</span><span class="ds">Les mots et phrases déjà appris reviennent au bon moment</span></span><span class="badge">${d}</span></a>
+  </div>
+  <p class="note" style="margin-top:24px">Ta progression est enregistrée sur cet appareil.</p>`;
+}
+function renderSection() {
+  const sc = SECS.find(x => x.id === V.sec), cs = secCourses(sc);
+  let ci = Math.min(V.sub ?? -1, cs.length - 1);
+  if (ci < 0) { ci = Math.max(0, cs.findIndex(c => c.lessons.some(l => !S.lessons[l.id]?.done))); }
+  const c = cs[ci], ls = secLessons(sc), dn = ls.filter(l => S.lessons[l.id]?.done).length;
+  const cur = c.lessons.find(l => !S.lessons[l.id]?.done);
+  const wave = [0, 28, 48, 28, 0, -0];
+  app.innerHTML = `<div class="sec-${sc.id}"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Accueil</button>
+    <h1>${sc.em} ${esc(sc.name)}</h1><p>${dn} leçon${dn > 1 ? 's' : ''} réussie${dn > 1 ? 's' : ''} sur ${ls.length}</p></div></header>
+  ${cs.length > 1 ? `<div class="subtabs">${cs.map((x, i) => `<button class="${i === ci ? 'on' : ''}" data-sub="${i}">${esc(sc.tab(i))}${x.lessons.length ? '' : ' 🔒'}</button>`).join('')}</div>` : ''}
+  <p class="note" style="margin-bottom:14px">${esc(c.sub)}</p>
+  ${c.lessons.length ? `<div class="path">${c.lessons.map((l, i) => { const s = S.lessons[l.id], k = s?.done ? 'done' : l === cur ? 'cur' : s ? 'part' : '';
+    return `<button class="node ${k}" data-open="${l.id}" style="--x:${wave[i % 5]}px"><span class="c ${/[\u0600-\u06FF]/.test(l.glyph) ? 'ar' : ''}">${esc(l.glyph)}</span><span class="lb"><b>${/^Leçon/.test(l.title) ? '' : (i + 1) + '. '}${esc(l.title)}</b><span>${s?.done ? '⭐ ' + s.best + ' %' : s ? 'En cours' : l.items.length + ' éléments'}</span>${k === 'cur' ? '<span class="go">▶ C’est parti</span>' : ''}</span></button>`; }).join('')}</div>`
+    : `<div class="soon">📦 Ce ${sc.id === 'medine' ? 'tome' : 'niveau'} arrive bientôt.</div>`}
+  </div>`;
+}
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 24; i++) { const e = document.createElement('span'); e.className = 'confetti'; e.textContent = ['🎉', '⭐', '✨', '🌙'][i % 4]; e.style.left = Math.random() * 100 + 'vw'; e.style.animationDelay = Math.random() * .6 + 's'; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
+}
+
+/* ---------- Leçon ---------- */
+const STEPS = ['Comprendre', 'Écouter', 'Prononcer', 'Quiz'];
+function renderLesson() {
+  const l = lessonById(V.lesson); if (!S.lessons[l.id]) { S.lessons[l.id] = { done: false, best: 0 }; save(); }
+  app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(secOf(l.course).name)}</button>
+    <h1>${esc(l.title)}</h1></div></header>
+    <div class="steps">${STEPS.map((s, i) => `<button class="${i === V.step ? 'on' : ''}" data-step="${i}">${s}</button>`).join('')}</div>
+    <section id="body"></section>`;
+  [stepIntro, stepListen, stepSay, stepQuiz][V.step](l, $('#body'));
+}
+function stepIntro(l, el) {
+  el.innerHTML = `<div class="intro">${l.intro.map(p => `<p>${seqAll(p)}</p>`).join('')}</div>
+  <div class="row"><button class="btn" data-step="1">Écouter les ${l.kind === 'verse' ? 'versets' : 'exemples'}</button></div>`;
+}
+function stepListen(l, el) {
+  if (l.kind === 'verse') {
+    el.innerHTML = `<p class="note">Touche un mot pour l’entendre. Le bouton lit le verset entier, mot après mot. C’est une vraie récitation (audio mot par mot de Quran.com).</p>
+    ${l.verses.map((v, i) => `<div class="verse"><span class="n">Verset ${i + 1}</span>
+      <div class="words ar" lang="ar">${v[0].split(' ').map((w, j) => `<button data-w="${i + 1}:${j + 1}">${esc(w)}</button>`).join('')}</div>
+      <div class="fr">${esc(v[1])}</div>
+      <button class="btn ghost" data-v="${i + 1}">${I.spk} Écouter le verset</button></div>`).join('')}
+    <div class="row"><button class="btn" data-step="2">S’entraîner à prononcer</button></div>`;
+    el.onclick = e => {
+      const w = e.target.closest('[data-w]'), v = e.target.closest('[data-v]');
+      if (w) { const [a, b] = w.dataset.w.split(':'); el.querySelectorAll('.play').forEach(x => x.classList.remove('play')); w.classList.add('play'); playFiles([`${pad(l.sura)}_${pad(a)}_${pad(b)}`]).catch(() => speak(w.textContent)).then(() => w.classList.remove('play')); }
+      if (v) { const n = l.verses[v.dataset.v - 1][0].split(' ').length; playFiles(Array.from({ length: n }, (_, k) => `${pad(l.sura)}_${pad(v.dataset.v)}_${pad(k + 1)}`)).catch(() => speak(l.verses[v.dataset.v - 1][0])); }
+    };
+    return;
+  }
+  const words = l.kind !== 'letters' && l.kind !== 'forms';
+  el.innerHTML = `${l.full ? '<p class="detail" style="margin-top:0">Les cases marquées <b>récitation</b> sont lues par un vrai récitateur, avec leur terminaison (audio de Quran.com). Les autres sont lues par la voix de synthèse, qui coupe la fin du mot : pour celles-là, fie-toi à l’écriture pour <b>-oun, -an, -in, -ou, -a, -i</b>.</p>' : ''}<p class="note">Touche une ${words ? 'case' : 'lettre'} pour l’entendre${l.kind === 'letters' ? ' et voir sa prononciation' : ''}.</p>
+  <div class="grid">${l.items.map((it, i) => `<button class="tile ${words && it.ar.length > 2 ? 'w' : ''}" data-i="${i}">${it.pic ? `<span class="pic" aria-hidden="true">${it.pic}</span>` : ''}<span class="ar" lang="ar">${esc(it.ar)}</span><b>${esc(it.tr)}</b>${it.fr && words ? `<span>${esc(it.fr)}</span>` : ''}${it.heard ? `<span>entendu : <span class="ar-i">${esc(it.heard)}</span></span>` : ''}${it.n ? `<span>${it.n.toLocaleString('fr-FR')} fois</span>` : ''}${AUD[it.ar] ? '<span class="rq">récitation</span>' : ''}</button>`).join('')}</div>
+  <div id="det"></div>
+  <div class="row"><button class="btn" data-step="2">S’entraîner à prononcer</button></div>`;
+  el.onclick = e => {
+    const t = e.target.closest('[data-i]'); if (t) {
+      const it = l.items[t.dataset.i]; el.querySelectorAll('.tile').forEach(x => x.classList.toggle('play', x === t));
+      speak(it.say || it.ar); showDetail(l, it);
+    }
+    const x = e.target.closest('[data-say]'); if (x) speak(x.dataset.say, x.dataset.slow);
+  };
+}
+function showDetail(l, it) {
+  const d = $('#det'); if (!d) return;
+  if (l.kind === 'letters') {
+    const z = '\u200D', nc = ['ا','د','ذ','ر','ز','و'].includes(it.ar);
+    const f = nc ? [[it.ar, 'isolée'], [z + it.ar, 'fin']] : [[it.ar, 'isolée'], [it.ar + z, 'début'], [z + it.ar + z, 'milieu'], [z + it.ar, 'fin']];
+    d.innerHTML = `<div class="detail"><h3>${esc(it.tr)} <span class="ar-i">${esc(it.nameAr)}</span> · son « ${esc(it.fr)} »</h3>
+      <p>${esc(it.desc)}</p>
+      <div class="forms">${f.map(([a, n]) => `<div><span class="ar">${esc(a)}</span><small>${n}</small></div>`).join('')}</div>
+      ${nc ? '<p class="note">Ne s’attache jamais à la lettre suivante.</p>' : ''}
+      <div class="ex"><span class="ar" lang="ar">${esc(it.ex)}</span><span><b>${esc(it.exTr)}</b><br><span class="note">${esc(it.exFr)} (Coran)</span></span>
+      <button class="btn ghost" data-say="${esc(it.ex)}">${I.spk}</button></div></div>`;
+  } else if (l.kind === 'forms') {
+    const n = ['isolée', 'début', 'milieu', 'fin'];
+    d.innerHTML = `<div class="detail"><h3>${esc(it.tr)}</h3><div class="forms">${it.forms.map((a, i) => `<div><span class="ar">${esc(a)}</span><small>${it.nc ? ['isolée', 'fin'][i] : n[i]}</small></div>`).join('')}</div><p class="note">${esc(it.fr)}</p></div>`;
+  } else d.innerHTML = `<div class="detail"><div class="ex"><span class="ar" lang="ar" style="font-size:56px">${esc(it.ar)}</span><span><b>${esc(it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.fr)}</span>` : ''}</span><button class="btn ghost" data-say="${esc(it.say || it.ar)}" data-slow="1">${I.slow} Lentement</button></div></div>`;
+}
+function stepSay(l, el) {
+  const list = l.kind === 'verse' ? l.verses.map(v => ({ ar: v[0], tr: v[1] })).concat(l.items) : l.items;
+  el.innerHTML = `<p class="note">1. Écoute le modèle. 2. Touche le micro et lis à voix haute, puis touche à nouveau pour arrêter. 3. Réécoute ta voix et compare.</p>
+  <div class="rec">${list.map((it, i) => `<div class="rrow" data-k="${i}"><div><div class="ar" lang="ar" ${it.ar.length > 30 ? 'style="font-size:30px"' : ''}>${esc(it.ar)}</div><div class="tr">${esc(it.tr)}</div></div>
+    <div class="ctl"><button class="btn ghost" data-a="model" aria-label="Écouter le modèle">${I.spk}</button><button class="btn red" data-a="rec" aria-label="M’enregistrer">${I.mic}</button><button class="btn ghost" data-a="me" aria-label="Réécouter ma voix" ${myRec[it.ar] ? '' : 'disabled'}>${I.me}</button></div>
+    <div class="res"></div></div>`).join('')}</div>
+  <p class="note">Sur le lien Claude, le micro n’est pas autorisé : le bouton ouvre alors l’enregistreur ou tes mémos vocaux. Installée sur ton propre site, l’appli enregistre directement et vérifie ta lecture par reconnaissance vocale.</p>
+  <div class="row"><button class="btn" data-step="3">Passer au quiz</button></div>`;
+  el.onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b) return; const row = b.closest('.rrow'), it = list[row.dataset.k];
+    if (b.dataset.a === 'model') speak(it.say || it.ar, true);
+    if (b.dataset.a === 'rec') startRec(it.ar, row);
+    if (b.dataset.a === 'me' && myRec[it.ar]) { stopRec(); new Audio(myRec[it.ar]).play().catch(() => toast('Lecture impossible.')); }
+  };
+}
+
+/* ---------- Quiz ---------- */
+function makeQuiz(l) {
+  const ls = C.find(c => c.id === l.course).lessons, idx = ls.indexOf(l);
+  const pool = l.items.concat(ls.slice(Math.max(0, idx - 3), idx).filter(x => x.kind === l.kind || (l.kind === 'forms' && x.kind === 'letters')).flatMap(x => x.items));
+  const uniq = (arr, f) => [...new Map(arr.map(x => [f(x), x])).values()];
+  const items = shuffle(l.items).slice(0, 10);
+  while (items.length < 8) items.push(l.items[items.length % l.items.length]);
+  return items.map((it, n) => {
+    let type = ['listen', 'read', 'mean'][n % 3];
+    if (type === 'mean' && (!it.fr || l.kind === 'forms')) type = 'read';
+    if (l.kind === 'forms') type = n % 2 ? 'form' : 'read';
+    if (l.full && type === 'listen' && !AUD[it.ar]) type = 'read';
+    if (type === 'listen' && it.heard) type = 'read';
+    if (it.pic && n % 4 === 0) type = 'pic';
+    const field = type === 'listen' || type === 'pic' ? 'ar' : type === 'mean' ? 'fr' : 'tr';
+    const others = shuffle(uniq(pool.filter(p => p[field] && p[field] !== it[field]), p => p[field])).slice(0, 3);
+    const form = type === 'form' ? it.forms[1 + Math.floor(Math.random() * (it.forms.length - 1))] : null;
+    return { it, type, form, opts: shuffle([it, ...others]), field: type === 'form' ? 'tr' : field };
+  });
+}
+let Q = null;
+function stepQuiz(l, el) {
+  if (!Q || Q.l !== l.id) Q = { l: l.id, qs: makeQuiz(l), i: 0, ok: 0, ans: null };
+  if (Q.i >= Q.qs.length) return quizEnd(l, el);
+  const q = Q.qs[Q.i], big = q.it.ar.length > 3;
+  const prompt = q.type === 'pic' ? `<span class="pic" aria-hidden="true">${q.it.pic}</span>` : q.type === 'listen' ? `<button class="btn" data-a="play" style="min-height:70px;padding:0 28px">${I.spk} Écouter</button>`
+    : `<span class="ar ${big ? 'w' : ''}" lang="ar">${esc(q.form || q.it.ar)}</span>`;
+  const ask = { listen: 'Qu’as-tu entendu ?', read: 'Comment se lit ceci ?', mean: l.kind === 'letters' ? 'Quel son fait cette lettre ?' : 'Que veut dire ce mot ?', form: 'Quelle est cette lettre ?', pic: 'Quelle phrase correspond à l’image ?' }[q.type];
+  el.innerHTML = `<div class="q"><div class="note">Question ${Q.i + 1} sur ${Q.qs.length}</div><div class="bar"><i style="width:${Q.i / Q.qs.length * 100}%"></i></div>
+    <h2>${ask}</h2><div class="prompt">${prompt}</div>
+    <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-o="${k}">${q.field === 'ar' ? `<span class="ar">${esc(o.ar)}</span>` : esc(o[q.field])}</button>`).join('')}</div>
+    <div class="row" style="justify-content:center"><button class="btn hide" id="nx">Suivant</button></div></div>`;
+  if (q.type === 'listen') setTimeout(() => speak(q.it.say || q.it.ar), 250);
+  el.onclick = e => {
+    if (e.target.closest('[data-a=play]')) speak(q.it.say || q.it.ar);
+    const o = e.target.closest('[data-o]');
+    if (o && Q.ans === null) {
+      Q.ans = +o.dataset.o; const right = q.opts[Q.ans] === q.it; if (right) Q.ok++;
+      el.querySelectorAll('.opt').forEach((b, k) => { if (q.opts[k] === q.it) b.classList.add('ok'); else if (k === Q.ans) b.classList.add('ko'); });
+      if (q.type !== 'listen') speak(q.it.say || q.it.ar);
+      $('#nx').classList.remove('hide'); $('#nx').focus();
+    }
+    if (e.target.closest('#nx')) { Q.i++; Q.ans = null; stepQuiz(l, el); }
+  };
+}
+function quizEnd(l, el) {
+  const pct = Math.round(Q.ok / Q.qs.length * 100), pass = pct >= 70, s = S.lessons[l.id];
+  if (!Q.saved) {
+    Q.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass) s.done = true; s.at = today();
+    if (pass) l.items.forEach(it => { if (!S.cards[it.ar]) S.cards[it.ar] = { box: 0, due: addDays(1) }; });
+    save(); markDay(); if (pass) setTimeout(confetti, 150);
+  }
+  el.innerHTML = `<div class="done-box"><b>${pct} %</b>${Q.ok} bonnes réponses sur ${Q.qs.length}.<br>${pass ? '🎉 Leçon réussie. Ses éléments rejoignent tes révisions de demain.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
+  <div class="row"><button class="btn ghost" data-a="again">Refaire le quiz</button>${pass ? `<button class="btn" data-a="next">Leçon suivante</button>` : `<button class="btn" data-step="1">Réécouter</button>`}</div>`;
+  el.onclick = e => {
+    if (e.target.closest('[data-a=again]')) { Q = null; stepQuiz(l, el); }
+    if (e.target.closest('[data-a=next]')) { const n = nextLesson(); Q = null; go({ lesson: n.id, step: 0 }); }
+  };
+}
+
+/* ---------- Révision espacée ---------- */
+let R = null;
+function renderReview() {
+  const due = dueCards();
+  if (!R || R.day !== today()) R = { day: today(), list: shuffle(due), i: 0, show: false };
+  R.list = R.list.filter(k => S.cards[k]);
+  const k = R.list[R.i];
+  if (!k) {
+    const total = Object.keys(S.cards).length;
+    app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Répétition espacée : chaque carte revient juste avant que tu l’oublies.</p></div></header>
+    <div class="done-box">${total ? '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b>Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
+    ${total ? `<div class="row"><button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button></div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
+    app.onclick = e => { if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
+    return;
+  }
+  const it = itemMap[k], big = it.ar.length > 3;
+  app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>${R.list.length - R.i} carte${R.list.length - R.i > 1 ? 's' : ''} restante${R.list.length - R.i > 1 ? 's' : ''}</p></div></header>
+  <div class="card"><span class="ar ${big ? 'w' : ''}" lang="ar">${esc(it.ar)}</span>
+    ${R.show ? `<div class="ans"><b>${esc(it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.fr)}</span>` : ''}</div>` : '<p class="note">Lis-le à voix haute, puis vérifie.</p>'}
+    <button class="btn ghost" data-a="spk">${I.spk} Écouter</button></div>
+  ${R.show ? `<div class="grades"><button class="btn red" data-g="0">À revoir</button><button class="btn ghost" data-g="1">Difficile</button><button class="btn" data-g="2">Facile</button></div>`
+    : `<div class="row"><button class="btn" data-a="show" style="flex:1">Voir la réponse</button></div>`}`;
+  app.onclick = e => {
+    if (e.target.closest('[data-a=spk]')) speak(it.say || it.ar);
+    if (e.target.closest('[data-a=show]')) { R.show = true; speak(it.say || it.ar); render(); }
+    const g = e.target.closest('[data-g]');
+    if (g) {
+      const c = S.cards[k], v = +g.dataset.g;
+      if (v === 0) { c.box = 0; c.due = addDays(1); R.list.push(k); }
+      else if (v === 1) { c.due = addDays(Math.max(1, Math.round(INT[c.box] / 2))); }
+      else { c.box = Math.min(c.box + 1, INT.length - 1); c.due = addDays(INT[c.box]); }
+      save(); markDay(); R.i++; R.show = false; render();
+    }
+  };
+}
+
+/* ---------- Progrès ---------- */
+function streak() { let n = 0, d = new Date(); if (!S.days.includes(today(d))) d.setDate(d.getDate() - 1); while (S.days.includes(today(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
+function renderProgress() {
+  const done = allLessons.filter(l => S.lessons[l.id]?.done).length, cards = Object.values(S.cards), known = cards.filter(c => c.box >= 3).length;
+  const lvl = a => { const c = S.cards[a]; return !c ? '' : c.box >= 3 ? 'm2' : 'm1'; };
+  app.innerHTML = `<header class="top"><div class="in"><h1>Progrès</h1><p>Enregistré sur cet appareil.</p></div></header>
+  <div class="stats">
+    <div class="stat"><b>${done}/${allLessons.length}</b><span>leçons réussies</span></div>
+    <div class="stat"><b>${streak()}</b><span>jour${streak() > 1 ? 's' : ''} d’affilée</span></div>
+    <div class="stat"><b>${known}</b><span>éléments bien mémorisés (sur ${cards.length} appris)</span></div>
+    <div class="stat"><b>${dueCards().length}</b><span>cartes à réviser aujourd’hui</span></div>
+  </div>
+  <h2>L’alphabet</h2><p class="note">Bleu clair : appris. Bleu foncé : bien mémorisé.</p>
+  <div class="abc">${window.LETTERS_ALL.map(a => `<div class="ar ${lvl(a)}">${a}</div>`).join('')}</div>
+  <h2 style="margin-top:24px">Leçons</h2>
+  ${allLessons.map(l => { const s = S.lessons[l.id]; return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(l.title)}</span><span class="note">${s?.best ? s.best + ' %' : '·'}</span></div><div class="bar" style="margin:4px 0 0"><i style="width:${s?.best || 0}%;${s?.done ? '' : 'background:var(--mut)'}"></i></div></div>`; }).join('')}
+  <div class="row"><button class="btn ghost" data-a="reset">Tout remettre à zéro</button></div><div id="rz"></div>`;
+  app.onclick = e => {
+    if (e.target.closest('[data-a=reset]')) $('#rz').innerHTML = `<p>Effacer toute ta progression sur cet appareil ?</p><div class="row"><button class="btn red" data-a="yes">Oui, effacer</button><button class="btn ghost" data-a="no">Annuler</button></div>`;
+    if (e.target.closest('[data-a=yes]')) { S = { v: 1, lessons: {}, cards: {}, days: [] }; save(); render(); }
+    if (e.target.closest('[data-a=no]')) $('#rz').innerHTML = '';
+  };
+}
+
+/* ---------- Clics communs ---------- */
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } Q = null; go({ lesson: l.id, step: 0 }); return; }
+  const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
+  if (e.target.closest('[data-a=home]')) { stopRec(); const l = lessonById(V.lesson); if (location.hash !== '#parcours') history.replaceState(null, '', '#parcours'); go({ view: 'parcours', lesson: null, sec: l ? secOf(l.course).id : null, sub: l ? secCourses(secOf(l.course)).findIndex(c => c.id === l.course) : null }); return; }
+  const sb = e.target.closest('[data-sec]'); if (sb) { go({ sec: sb.dataset.sec, sub: null }); return; }
+  const su = e.target.closest('[data-sub]'); if (su) { go({ sub: +su.dataset.sub }); return; }
+  if (e.target.closest('[data-a=accueil]')) { go({ sec: null, sub: null }); return; }
+  const tb = e.target.closest('#tabs a'); if (tb) { stopRec(); if (location.hash === tb.getAttribute('href')) { e.preventDefault(); go({ view: tb.dataset.v, lesson: null, sec: null }); } else V.sec = null; }
+});
+
+/* État conservé quand la page se recharge */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ V }));
+const start = d => { if (d?.V) V = d.V; else route(); render(); };
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+
+/* Hors ligne + installation quand l'appli est hébergée sur son propre site */
+try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active && r.active.postMessage('audio')).catch(() => {}); } catch (e) {}
+}
+</script>
+</body>
+</html>

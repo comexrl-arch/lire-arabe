@@ -1,0 +1,170 @@
+/* Méthode de Médine, tome 1 (Durûs al-lugha al-ʿarabiyya, Dr V. Abdur Rahim) : parcours interactif qui suit les leçons du livre.
+   Explications réécrites en français, courtes ; exemples dans l'esprit du livre. pic = petite illustration. Usage personnel. */
+(() => {
+  const W = (ar, tr, fr, pic) => pic ? { ar, tr, fr, pic } : { ar, tr, fr };
+  const a = s => `<span class="ar-i">${s}</span>`;
+  const M = (id, title, glyph, intro, items) => ({ id, title, glyph, kind: 'medine', full: true, intro, items });
+  const lessons = [
+    M('m1', 'Leçon 1 · هَذَا, mâ, man', 'هَذَا', [
+      a('هَذَا') + ' = « ceci, voici » pour une chose ou une personne <b>proche</b>, au masculin.',
+      'Pour une <b>chose</b> on demande ' + a('مَا هَذَا ؟') + ' « qu’est-ce que c’est ? ». Pour une <b>personne</b> on demande ' + a('مَنْ هَذَا ؟') + ' « qui est-ce ? ».',
+      'Le petit ' + a('أَ') + ' devant une phrase en fait une question à laquelle on répond ' + a('نَعَمْ') + ' (oui) ou ' + a('لَا') + ' (non) : ' + a('أَهَذَا بَيْتٌ ؟ نَعَمْ، هَذَا بَيْتٌ') + '.'],
+      [W('هَذَا كِتَابٌ','hâdhâ kitâboun','ceci est un livre','📖'),W('هَذَا بَابٌ','hâdhâ bâboun','ceci est une porte','🚪'),W('هَذَا قَلَمٌ','hâdhâ qalamoun','ceci est un stylo','✏️'),
+       W('هَذَا رَجُلٌ','hâdhâ radjouloun','voici un homme','👨'),W('هَذَا وَلَدٌ','hâdhâ waladoun','voici un garçon','👦'),W('هَذَا شَيْخٌ','hâdhâ chaykhoun','voici un vieil homme','👴'),
+       W('مَا هَذَا ؟','mâ hâdhâ ?','qu’est-ce que c’est ?'),W('مَنْ هَذَا ؟','man hâdhâ ?','qui est-ce ?'),W('هَذَا طَبِيبٌ','hâdhâ ṭabîboun','voici un médecin','🧑‍⚕️'),
+       W('أَهَذَا بَيْتٌ ؟','a-hâdhâ baytoun ?','est-ce une maison ?','🏠'),W('نَعَمْ','naʿam','oui'),W('لَا، هَذَا مَسْجِدٌ','lâ, hâdhâ masdjidoun','non, c’est une mosquée','🕌')]),
+    M('m2', 'Leçon 2 · ذَلِكَ', 'ذَلِكَ', [
+      a('ذَلِكَ') + ' = « cela, celui-là » pour ce qui est <b>loin</b>, au masculin.',
+      'On l’utilise comme ' + a('هَذَا') + ' : ' + a('مَا ذَلِكَ ؟') + ' pour une chose éloignée, ' + a('مَنْ ذَلِكَ ؟') + ' pour une personne éloignée.'],
+      [W('ذَلِكَ نَجْمٌ','dhâlika nadjmoun','cela est une étoile','⭐'),W('ذَلِكَ بَيْتٌ','dhâlika baytoun','cela est une maison','🏠'),W('ذَلِكَ حِصَانٌ','dhâlika ḥiṣânoun','cela est un cheval','🐎'),
+       W('ذَلِكَ مُدَرِّسٌ','dhâlika moudarrisoun','celui-là est un enseignant','🧑‍🏫'),W('ذَلِكَ طَالِبٌ','dhâlika ṭâliboun','celui-là est un étudiant','🧑‍🎓'),W('هَذَا مُدِيرٌ','hâdhâ moudîroun','celui-ci est un directeur','👔'),
+       W('هَذَا إِمَامٌ','hâdhâ imâmoun','celui-ci est un imam'),W('مَا ذَلِكَ ؟','mâ dhâlika ?','qu’est-ce que c’est, là-bas ?'),W('ذَلِكَ قِطٌّ','dhâlika qiṭṭoun','cela est un chat','🐈'),
+       W('هَذَا حَجَرٌ','hâdhâ ḥadjaroun','ceci est une pierre','🪨'),W('ذَلِكَ لَبَنٌ','dhâlika labanoun','cela est du lait','🥛'),W('هَذَا حِمَارٌ','hâdhâ ḥimâroun','ceci est un âne','🫏')]),
+    M('m3', 'Leçon 3 · L’article ال', 'الْ', [
+      a('الْ') + ' rend le nom <b>défini</b> (« le, la ») et le <b>tanwîn disparaît</b> : ' + a('بَيْتٌ') + ' une maison → ' + a('الْبَيْتُ') + ' la maison.',
+      'Avec l’article, on peut faire une phrase : ' + a('الْبَابُ مَفْتُوحٌ') + ' « la porte est ouverte ».',
+      'Devant les <b>lettres lunaires</b> on prononce le « l » (' + a('الْقَمَرُ') + '). Devant les <b>lettres solaires</b> le « l » disparaît et la lettre suivante est doublée (' + a('الشَّمْسُ') + ').'],
+      [W('الْبَيْتُ','al-baytou','la maison','🏠'),W('الْمَسْجِدُ','al-masdjidou','la mosquée','🕌'),W('الْقَلَمُ مَكْسُورٌ','al-qalamou maksoûroun','le stylo est cassé','✏️'),
+       W('الْبَابُ مَفْتُوحٌ','al-bâbou maftoûḥoun','la porte est ouverte','🚪'),W('الْوَلَدُ جَالِسٌ','al-waladou djâlisoun','le garçon est assis','🧒'),W('الْقَمَرُ','al-qamarou','la lune (lettre lunaire)','🌙'),
+       W('الشَّمْسُ','ach-chamsou','le soleil (lettre solaire)','☀️'),W('الْكَلْبُ','al-kalbou','le chien','🐕'),W('النَّجْمُ','an-nadjmou','l’étoile','⭐'),W('الْمَاءُ بَارِدٌ','al-mâ’ou bâridoun','l’eau est froide','💧'),
+       W('اللَّبَنُ حَارٌّ','al-labanou ḥârroun','le lait est chaud','🥛'),W('الدِّيكُ','ad-dîkou','le coq','🐓')]),
+    M('m4', 'Leçon 4 · Prépositions et أَيْنَ', 'فِي', [
+      'Les prépositions ' + a('فِي') + ' (dans), ' + a('عَلَى') + ' (sur), ' + a('مِنْ') + ' (de), ' + a('إِلَى') + ' (vers) mettent le nom suivant au cas <b>-i</b> : ' + a('فِي الْبَيْتِ') + '.',
+      a('أَيْنَ ؟') + ' = où ? · ' + a('مَاذَا ؟') + ' = quoi ? (pour une chose).',
+      'Les prénoms féminins comme ' + a('فَاطِمَةُ') + ' ou ' + a('آمِنَةُ') + ' ne prennent pas de tanwîn.'],
+      [W('مُحَمَّدٌ فِي الْبَيْتِ','mouḥammadoun fî l-bayti','Mohammed est dans la maison','🏠'),W('آمِنَةُ فِي الْمَطْبَخِ','âminatou fî l-maṭbakhi','Amina est dans la cuisine','🍳'),
+       W('الْقَلَمُ عَلَى الْمَكْتَبِ','al-qalamou ʿalâ l-maktabi','le stylo est sur le bureau','✏️'),W('الطِّفْلُ عَلَى السَّرِيرِ','aṭ-ṭiflou ʿalâ s-sarîri','l’enfant est sur le lit','🛏️'),
+       W('خَرَجَ الْمُدَرِّسُ مِنَ الْفَصْلِ','kharadja l-moudarrisou mina l-faṣli','l’enseignant est sorti de la classe','🚶'),W('ذَهَبَ الطَّالِبُ إِلَى الْمِرْحَاضِ','dhahaba ṭ-ṭâlibou ilâ l-mirḥâḍi','l’étudiant est allé aux toilettes'),
+       W('أَيْنَ مُحَمَّدٌ ؟','ayna mouḥammadoun ?','où est Mohammed ?'),W('مَاذَا عَلَى الْمَكْتَبِ ؟','mâdhâ ʿalâ l-maktabi ?','qu’y a-t-il sur le bureau ?'),
+       W('السَّاعَةُ عَلَى السَّرِيرِ','as-sâʿatou ʿalâ s-sarîri','la montre est sur le lit','⌚'),W('ذَهَبَ عَلِيٌّ إِلَى الْمُدِيرِ','dhahaba ʿaliyyoun ilâ l-moudîri','Ali est allé chez le directeur')]),
+    M('m5', 'Leçon 5 · L’annexion et le vocatif', 'كِتَابُ', [
+      'Pour dire « le livre de Mohammed » : ' + a('كِتَابُ مُحَمَّدٍ') + '. Le premier nom perd son <b>tanwîn</b> et son <b>article</b>, le second se met au cas <b>-i</b>.',
+      'Pour appeler quelqu’un : ' + a('يَا') + ' + nom, sans tanwîn : ' + a('يَا مُحَمَّدُ') + ', ' + a('يَا أُسْتَاذُ') + '.'],
+      [W('كِتَابُ مُحَمَّدٍ','kitâbou mouḥammadin','le livre de Mohammed','📖'),W('بِنْتُ حَامِدٍ','bintou ḥâmidin','la fille de Hamid','👧'),W('كِتَابُ اللَّهِ','kitâbou llâhi','le Livre d’Allah','📗'),
+       W('خَالُ حَامِدٍ فَقِيرٌ','khâlou ḥâmidin faqîroun','l’oncle de Hamid est pauvre'),W('كِتَابُ مَنْ هَذَا ؟','kitâbou man hâdhâ ?','à qui est ce livre ?'),W('مَا اسْمُ الرَّجُلِ ؟','mâ smou r-radjouli ?','quel est le nom de l’homme ?'),
+       W('ابْنُ مَنْ أَنْتَ ؟','ibnou man anta ?','de qui es-tu le fils ?'),W('أَنَا ابْنُ خَالِدٍ','anâ bnou khâlidin','je suis le fils de Khalid'),W('يَا مُحَمَّدُ','yâ mouḥammadou','ô Mohammed !'),
+       W('يَا وَلَدُ','yâ waladou','ô garçon !'),W('يَا شَيْخُ','yâ chaykhou','ô cheikh !'),W('قَلَمُ خَالِدٍ','qalamou khâlidin','le stylo de Khalid','✏️')]),
+    M('m6', 'Leçon 6 · هَذِهِ et le féminin', 'هَذِهِ', [
+      a('هَذِهِ') + ' = « ceci, voici » pour un nom <b>féminin</b> proche.',
+      'Le féminin se reconnaît souvent au ' + a('ة') + ' final : ' + a('سَيَّارَةٌ') + ' voiture. Certains mots sont féminins sans ة : ' + a('أُذُنٌ') + ' oreille, ' + a('عَيْنٌ') + ' œil, ' + a('يَدٌ') + ' main, ' + a('رِجْلٌ') + ' jambe.',
+      'Une <b>phrase nominale</b> a deux parties, sans verbe « être » : ' + a('الْبَابُ مُغْلَقٌ') + ' « la porte est fermée ».'],
+      [W('هَذِهِ سَيَّارَةٌ','hâdhihi sayyâratoun','ceci est une voiture','🚗'),W('هَذِهِ مِكْوَاةٌ','hâdhihi mikwâtoun','ceci est un fer à repasser'),W('هَذِهِ دَرَّاجَةٌ','hâdhihi darrâdjatoun','ceci est un vélo','🚲'),
+       W('هَذِهِ خَدِيجَةُ','hâdhihi khadîdjatou','voici Khadija','🧕'),W('هَذِهِ بِنْتٌ','hâdhihi bintoun','voici une fille','👧'),W('هَذِهِ أُذُنٌ','hâdhihi oudhounoun','ceci est une oreille','👂'),
+       W('هَذِهِ عَيْنٌ','hâdhihi ʿaynoun','ceci est un œil','👁️'),W('هَذِهِ يَدٌ','hâdhihi yadoun','ceci est une main','✋'),W('هَذِهِ مِلْعَقَةٌ','hâdhihi milʿaqatoun','ceci est une cuillère','🥄'),
+       W('هَذَا فَمٌ','hâdhâ famoun','ceci est une bouche (masc.)','👄'),W('الْمِنْدِيلُ وَسِخٌ','al-mindîlou wasikhoun','le mouchoir est sale'),W('الْقَهْوَةُ لَذِيذَةٌ','al-qahwatou ladhîdhatoun','le café est délicieux','☕')]),
+    M('m7', 'Leçon 7 · تِلْكَ', 'تِلْكَ', [
+      a('تِلْكَ') + ' = « cela, celle-là » pour un nom <b>féminin</b> éloigné.',
+      'Récapitulatif : proche ' + a('هَذَا') + ' / ' + a('هَذِهِ') + ', loin ' + a('ذَلِكَ') + ' / ' + a('تِلْكَ') + '.'],
+      [W('تِلْكَ بَطَّةٌ','tilka baṭṭatoun','cela est un canard','🦆'),W('تِلْكَ بَيْضَةٌ','tilka bayḍatoun','cela est un œuf','🥚'),W('تِلْكَ نَاقَةٌ','tilka nâqatoun','cela est une chamelle','🐪'),
+       W('تِلْكَ مُمَرِّضَةٌ','tilka moumarriḍatoun','celle-là est une infirmière','👩‍⚕️'),W('تِلْكَ دَجَاجَةٌ','tilka dadjâdjatoun','cela est une poule','🐔'),W('هَذَا قَمِيصٌ','hâdhâ qamîṣoun','ceci est une chemise','👕'),
+       W('ذَلِكَ حَجَرٌ','dhâlika ḥadjaroun','cela est une pierre','🪨'),W('هَذِهِ رُقَيَّةُ','hâdhihi rouqayyatou','voici Rouqayya'),W('أَسَاعَةُ عَبَّاسٍ هَذِهِ ؟','a-sâʿatou ʿabbâsin hâdhihi ?','est-ce la montre d’Abbas ?','⌚'),
+       W('لَا، هَذِهِ سَاعَةُ حَامِدٍ','lâ, hâdhihi sâʿatou ḥâmidin','non, c’est la montre de Hamid')]),
+    M('m8', 'Leçon 8 · هَذَا الرَّجُلُ, لِمَنْ ؟', 'لِمَنْ', [
+      a('هَذَا') + ' + nom avec ال = « cet… » : ' + a('هَذَا الرَّجُلُ تَاجِرٌ') + ' « cet homme est commerçant ».',
+      a('لِمَنْ ؟') + ' = à qui ? Réponse avec ' + a('لِـ') + ' (à, pour) : ' + a('هَذَا الْبَيْتُ لِلتَّاجِرِ') + '.',
+      a('أَمَامَ') + ' devant, ' + a('خَلْفَ') + ' derrière, suivis du cas <b>-i</b>.'],
+      [W('هَذَا الرَّجُلُ تَاجِرٌ','hâdhâ r-radjoulou tâdjiroun','cet homme est commerçant','🧑‍💼'),W('ذَلِكَ الرَّجُلُ طَبِيبٌ','dhâlika r-radjoulou ṭabîboun','cet homme-là est médecin','🧑‍⚕️'),
+       W('لِمَنْ هَذَا الْبَيْتُ ؟','liman hâdhâ l-baytou ?','à qui est cette maison ?','🏠'),W('هَذَا الْبَيْتُ لِلتَّاجِرِ','hâdhâ l-baytou lit-tâdjiri','cette maison est au commerçant'),
+       W('السَّيَّارَةُ أَمَامَ الْبَيْتِ','as-sayyâratou amâma l-bayti','la voiture est devant la maison','🚗'),W('جَلَسَ حَامِدٌ خَلْفَ مَحْمُودٍ','djalasa ḥâmidoun khalfa maḥmoûdin','Hamid s’est assis derrière Mahmoud'),
+       W('السَّبُّورَةُ أَمَامَ الطُّلَّابِ','as-sabboûratou amâma ṭ-ṭoullâbi','le tableau est devant les étudiants'),W('أَيْنَ سَيَّارَةُ الْإِمَامِ ؟','ayna sayyâratou l-imâmi ?','où est la voiture de l’imam ?'),
+       W('لِمَنْ ذَلِكَ الْبَيْتُ ؟','liman dhâlika l-baytou ?','à qui est cette maison-là ?')]),
+    M('m9', 'Leçon 9 · L’adjectif et الَّذِي', 'الْكَرِيمُ', [
+      'L’adjectif <b>suit</b> le nom et s’accorde en tout (article, genre, cas) : ' + a('الرَّجُلُ الْكَرِيمُ') + ' « l’homme généreux ».',
+      'Sans article sur l’adjectif, c’est une phrase : ' + a('الرَّجُلُ كَرِيمٌ') + ' « l’homme est généreux ».',
+      a('الَّذِي') + ' = « qui, celui qui » (masculin) : ' + a('الطَّالِبُ الَّذِي خَرَجَ') + ' « l’étudiant qui est sorti ».'],
+      [W('هَذَا الرَّجُلُ الْكَرِيمُ طَبِيبٌ','hâdhâ r-radjoulou l-karîmou ṭabîboun','cet homme généreux est médecin'),W('عَبَّاسٌ تَاجِرٌ غَنِيٌّ','ʿabbâsoun tâdjiroun ghaniyyoun','Abbas est un riche commerçant','💰'),
+       W('الْعَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ','al-ʿarabiyyatou loughatoun djamîlatoun','l’arabe est une belle langue'),W('الْمِرْوَحَةُ فِي الْغُرْفَةِ الْكَبِيرَةِ','al-mirwaḥatou fî l-ghourfati l-kabîrati','le ventilateur est dans la grande chambre'),
+       W('الْكُوبُ لِلْمُدَرِّسِ الْجَدِيدِ','al-koûbou lil-moudarrisi l-djadîdi','le verre est au nouvel enseignant','🥤'),W('الْوَلَدُ الصَّغِيرُ','al-waladou ṣ-ṣaghîrou','le petit garçon'),
+       W('الْبَيْتُ الْكَبِيرُ','al-baytou l-kabîrou','la grande maison'),W('الطَّالِبُ الَّذِي خَرَجَ مِنَ الْمَعْهَدِ','aṭ-ṭâlibou lladhî kharadja mina l-maʿhadi','l’étudiant qui est sorti de l’institut'),
+       W('الْكِتَابُ الَّذِي عَلَى الْمَكْتَبِ','al-kitâbou lladhî ʿalâ l-maktabi','le livre qui est sur le bureau')]),
+    M('m10', 'Leçon 10 · Les pronoms et مَعَ', 'بَيْتِي', [
+      'Les pronoms collés indiquent à qui est la chose : ' + a('بَيْتِي') + ' ma maison · ' + a('بَيْتُكَ') + ' ta maison (homme) · ' + a('بَيْتُكِ') + ' ta maison (femme) · ' + a('بَيْتُهُ') + ' sa maison (à lui) · ' + a('بَيْتُهَا') + ' sa maison (à elle).',
+      a('عِنْدِي') + ' = j’ai (une chose) · ' + a('لِي') + ' = j’ai (une personne) : ' + a('لِي أَخٌ') + ' « j’ai un frère ».',
+      a('مَعَ') + ' = avec, suivi du cas <b>-i</b>. Certains prénoms masculins finissent par ة (' + a('حَمْزَةُ') + ', ' + a('طَلْحَةُ') + ') et n’ont pas de tanwîn.'],
+      [W('هَذَا بَيْتِي','hâdhâ baytî','voici ma maison','🏠'),W('اسْمِي مُحَمَّدٌ','ismî mouḥammadoun','je m’appelle Mohammed'),W('مَا اسْمُكَ ؟','mâ smouka ?','comment t’appelles-tu ? (à un homme)'),
+       W('مَا اسْمُكِ ؟','mâ smouki ?','comment t’appelles-tu ? (à une femme)'),W('أَبُوهُ وَأُمُّهُ فِي الْبَيْتِ','abouhou wa ummouhou fî l-bayti','son père et sa mère sont à la maison'),W('سَيَّارَتُهَا جَمِيلَةٌ','sayyâratouhâ djamîlatoun','sa voiture (à elle) est belle','🚗'),
+       W('عِنْدِي كِتَابٌ','ʿindî kitâboun','j’ai un livre','📖'),W('لِي أُخْتٌ وَاحِدَةٌ','lî oukhtoun wâḥidatoun','j’ai une sœur'),W('أَلَكَ أَخٌ ؟','a-laka akhoun ?','as-tu un frère ?'),
+       W('خَرَجَ حَامِدٌ مَعَ خَالِدٍ','kharadja ḥâmidoun maʿa khâlidin','Hamid est sorti avec Khalid'),W('مَنْ مَعَكَ ؟','man maʿaka ?','qui est avec toi ?'),W('مَعِي زَمِيلِي','maʿî zamîlî','mon camarade est avec moi')]),
+    M('m11', 'Leçon 11 · فِيهِ, فِيهَا et « mon »', 'فِيهِ', [
+      a('فِيهِ') + ' = « dedans, il y a » (pour un nom masculin) · ' + a('فِيهَا') + ' (pour un nom féminin) : ' + a('بَيْتِي فِيهِ حَدِيقَةٌ') + ' « ma maison a un jardin ».',
+      'Le ' + a('ـي') + ' collé = « mon, ma » : ' + a('غُرْفَتِي') + ' ma chambre, ' + a('أَبِي') + ' mon père, ' + a('أُمِّي') + ' ma mère.'],
+      [W('بَيْتِي فِيهِ حَدِيقَةٌ','baytî fîhi ḥadîqatoun','ma maison a un jardin','🌳'),W('فَصْلِي فِيهِ طُلَّابٌ','faṣlî fîhi ṭoullâboun','ma classe a des étudiants'),W('غُرْفَتِي فِيهَا نَافِذَةٌ','ghourfatî fîhâ nâfidhatoun','ma chambre a une fenêtre','🪟'),
+       W('مَاذَا فِي الْحَقِيبَةِ ؟','mâdhâ fî l-ḥaqîbati ?','qu’y a-t-il dans le sac ?','👜'),W('فِيهَا كُتُبٌ','fîhâ koutouboun','il y a des livres dedans','📚'),W('مَنْ فِي الْمَكْتَبِ ؟','man fî l-maktabi ?','qui est dans le bureau ?'),
+       W('مَا فِيهِ أَحَدٌ','mâ fîhi aḥadoun','il n’y a personne'),W('أَبِي وَأُمِّي','abî wa oummî','mon père et ma mère','👨‍👩‍👦'),W('أُحِبُّ بَلَدِي','ouḥibbou baladî','j’aime mon pays'),
+       W('جَامِعَتِي كَبِيرَةٌ','djâmiʿatî kabîratoun','mon université est grande','🏛️')]),
+    M('m12', 'Leçon 12 · Tu, je, et le verbe au féminin', 'أَنْتَ', [
+      a('أَنَا') + ' je · ' + a('أَنْتَ') + ' tu (homme) · ' + a('أَنْتِ') + ' tu (femme).',
+      'Le ' + a('ـكَ') + ' / ' + a('ـكِ') + ' collé = « ton / ta » : ' + a('كَيْفَ حَالُكَ ؟') + ' « comment vas-tu ? ».',
+      'Le verbe se place souvent <b>avant</b> le sujet. Si le sujet est féminin, on ajoute ' + a('ـتْ') + ' : ' + a('خَرَجَ مُحَمَّدٌ') + ' / ' + a('خَرَجَتْ آمِنَةُ') + '.',
+      a('الَّذِي') + ' pour le masculin, ' + a('الَّتِي') + ' pour le féminin.'],
+      [W('مَا اسْمُكَ يَا أَخِي ؟','mâ smouka yâ akhî ?','quel est ton nom, mon frère ?'),W('كَيْفَ حَالُكِ يَا أُمِّي ؟','kayfa ḥâlouki yâ oummî ?','comment vas-tu, maman ?'),W('أَنَا طَالِبٌ','anâ ṭâliboun','je suis étudiant','🧑‍🎓'),
+       W('أَنْتَ مُهَنْدِسٌ','anta mouhandisoun','tu es ingénieur'),W('أَنْتِ طَبِيبَةٌ','anti ṭabîbatoun','tu es médecin (femme)','👩‍⚕️'),W('مَنْ أَنْتَ ؟','man anta ?','qui es-tu ?'),
+       W('خَرَجَ مُحَمَّدٌ','kharadja mouḥammadoun','Mohammed est sorti'),W('خَرَجَتْ آمِنَةُ','kharadjat âminatou','Amina est sortie'),W('ذَهَبَتِ الطَّالِبَةُ','dhahabati ṭ-ṭâlibatou','l’étudiante est partie'),
+       W('الْفَتَى الَّذِي خَرَجَ','al-fatâ lladhî kharadja','le jeune homme qui est sorti'),W('الْفَتَاةُ الَّتِي خَرَجَتْ','al-fatâtou llatî kharadjat','la jeune fille qui est sortie')]),
+    M('m13', 'Leçon 13 · Le pluriel des personnes', 'هَؤُلَاءِ', [
+      a('هَؤُلَاءِ') + ' = « ceux-ci, celles-ci » (personnes proches) · ' + a('أُولَئِكَ') + ' = « ceux-là » (personnes éloignées).',
+      a('هُمْ') + ' = ils · ' + a('هُنَّ') + ' = elles.',
+      'Avec le verbe au passé : ' + a('ذَهَبُوا') + ' « ils sont partis » (le alif ne se prononce pas) · ' + a('ذَهَبْنَ') + ' « elles sont parties ».',
+      'Pluriels réguliers : ' + a('مُدَرِّسُونَ') + ' (hommes), ' + a('طَبِيبَاتٌ') + ' (femmes). Pluriels brisés : ' + a('رَجُلٌ') + ' → ' + a('رِجَالٌ') + '.'],
+      [W('هَؤُلَاءِ رِجَالٌ','hâ’oulâ’i ridjâloun','ceux-ci sont des hommes','👨‍👨‍👦'),W('هَؤُلَاءِ أَطِبَّاءُ','hâ’oulâ’i aṭibbâ’ou','ceux-ci sont des médecins'),W('هَؤُلَاءِ طَبِيبَاتٌ','hâ’oulâ’i ṭabîbâtoun','celles-ci sont des médecins'),
+       W('مَنْ هَؤُلَاءِ ؟ هُمْ تُجَّارٌ','man hâ’oulâ’i ? houm toudjdjâroun','qui sont-ils ? ce sont des commerçants'),W('أَيْنَ زُمَلَاؤُكَ ؟','ayna zoumalâ’ouka ?','où sont tes camarades ?'),W('هُنَّ مُدَرِّسَاتٌ','hounna moudarrisâtoun','elles sont enseignantes'),
+       W('الطُّلَّابُ ذَهَبُوا إِلَى الْمَطْعَمِ','aṭ-ṭoullâbou dhahaboû ilâ l-maṭʿami','les étudiants sont allés au restaurant','🍽️'),W('الطَّالِبَاتُ جَلَسْنَ فِي الْفَصْلِ','aṭ-ṭâlibâtou djalasna fî l-faṣli','les étudiantes se sont assises en classe'),
+       W('أُولَئِكَ رِجَالٌ','oulâ’ika ridjâloun','ceux-là sont des hommes'),W('أَبْنَاؤُهُ','abnâ’ouhou','ses fils'),W('خَرَجَتْ فَاطِمَةُ','kharadjat fâṭimatou','Fatima est sortie')]),
+    M('m14', 'Leçon 14 · Nous, vous, et le verbe conjugué', 'نَحْنُ', [
+      a('نَحْنُ') + ' nous · ' + a('أَنْتُمْ') + ' vous (hommes). Collés : ' + a('ـنَا') + ' notre · ' + a('ـكُمْ') + ' votre : ' + a('رَبُّنَا') + ' notre Seigneur, ' + a('رَبُّكُمْ') + ' votre Seigneur.',
+      'Le passé se conjugue avec une terminaison : ' + a('ذَهَبْتُ') + ' je suis parti · ' + a('ذَهَبْتَ') + ' tu es parti · ' + a('ذَهَبْتِ') + ' tu es partie · ' + a('ذَهَبْنَا') + ' nous sommes partis · ' + a('ذَهَبْتُمْ') + ' vous êtes partis.',
+      a('أَيُّ') + ' = quel ? : ' + a('أَيُّ يَوْمٍ هَذَا ؟') + '. Les noms étrangers (' + a('إِبْرَاهِيمُ') + ', ' + a('يَعْقُوبُ') + ') n’ont pas de tanwîn.'],
+      [W('اللَّهُ رَبُّنَا','allâhou rabbounâ','Allah est notre Seigneur'),W('الْإِسْلَامُ دِينُنَا','al-islâmou dînounâ','l’islam est notre religion','🕋'),W('مَا لُغَتُكُمْ ؟','mâ loughatoukoum ?','quelle est votre langue ?'),
+       W('نَحْنُ مُسْلِمُونَ','naḥnou mouslimoûna','nous sommes musulmans'),W('أَأَنْتُمْ مُدَرِّسُونَ ؟','a-antoum moudarrisoûna ?','êtes-vous enseignants ?'),W('ذَهَبْتُ إِلَى الْمَسْجِدِ','dhahabtou ilâ l-masdjidi','je suis allé à la mosquée','🕌'),
+       W('أَيْنَ ذَهَبْتَ ؟','ayna dhahabta ?','où es-tu allé ?'),W('لِمَاذَا خَرَجْتُمْ ؟','limâdhâ kharadjtoum ?','pourquoi êtes-vous sortis ?'),W('ذَهَبْنَا إِلَى الْمَعْهَدِ','dhahabnâ ilâ l-maʿhadi','nous sommes allés à l’institut'),
+       W('أَيُّ يَوْمٍ هَذَا ؟','ayyou yawmin hâdhâ ?','quel jour sommes-nous ?','📅'),W('مِنْ أَيِّ بَلَدٍ أَنْتَ ؟','min ayyi baladin anta ?','de quel pays es-tu ?')]),
+    M('m15', 'Leçon 15 · Pronoms de « vous » et قَبْلَ, بَعْدَ', 'قَبْلَ', [
+      'Pour parler à quelqu’un : ' + a('أَنْتَ') + ' (un homme) · ' + a('أَنْتِ') + ' (une femme) · ' + a('أَنْتُمْ') + ' (des hommes) · ' + a('أَنْتُنَّ') + ' (des femmes). Collés : ' + a('ـكَ ـكِ ـكُمْ ـكُنَّ') + '.',
+      a('قَبْلَ') + ' avant · ' + a('بَعْدَ') + ' après, suivis du cas <b>-i</b> : ' + a('بَعْدَ الدَّرْسِ') + ' « après le cours ».'],
+      [W('أَنْتَ مُعَلِّمٌ','anta mouʿallimoun','tu es enseignant'),W('أَنْتِ طَالِبَةٌ','anti ṭâlibatoun','tu es étudiante'),W('أَنْتُمْ طُلَّابٌ','antoum ṭoullâboun','vous êtes étudiants'),
+       W('أَنْتُنَّ مُعَلِّمَاتٌ','antounna mouʿallimâtoun','vous êtes enseignantes'),W('كَيْفَ حَالُكُمْ ؟','kayfa ḥâloukoum ?','comment allez-vous ?'),W('بَيْتُكُمْ جَمِيلٌ','baytoukoum djamîloun','votre maison est belle'),
+       W('سَافَرَ أَبِي قَبْلَ أُسْبُوعٍ','sâfara abî qabla ousboûʿin','mon père a voyagé il y a une semaine','✈️'),W('خَرَجْتُ بَعْدَ الدَّرْسِ','kharadjtou baʿda d-darsi','je suis sorti après le cours'),
+       W('ذَهَبْتُ إِلَى الْمَسْجِدِ قَبْلَ الْأَذَانِ','dhahabtou ilâ l-masdjidi qabla l-adhâni','je suis allé à la mosquée avant l’appel à la prière'),W('أُسَافِرُ بَعْدَ شَهْرٍ','ousâfirou baʿda chahrin','je voyage dans un mois')]),
+    M('m16', 'Leçons 16-17 · Sujet, prédicat et pluriels', 'كُتُبٌ', [
+      'La phrase nominale a un <b>sujet</b> (mubtada’) en tête et un <b>prédicat</b> (khabar) qui complète le sens : ' + a('الْبَابُ مَفْتُوحٌ') + '.',
+      'Pour un pluriel de <b>choses</b>, on utilise le féminin singulier : ' + a('هَذِهِ كُتُبٌ') + ' (et non هَؤُلَاءِ), ' + a('تِلْكَ بُيُوتٌ') + '.',
+      'Pluriels brisés à connaître : ' + a('بَابٌ ← أَبْوَابٌ') + ' · ' + a('بَيْتٌ ← بُيُوتٌ') + ' · ' + a('قَلَمٌ ← أَقْلَامٌ') + ' · ' + a('كِتَابٌ ← كُتُبٌ') + '.'],
+      [W('هَذَا طَالِبٌ','hâdhâ ṭâliboun','celui-ci est un étudiant'),W('هُمْ أَذْكِيَاءُ','houm adhkiyâ’ou','ils sont intelligents'),W('النُّجُومُ جَمِيلَةٌ','an-noudjoûmou djamîlatoun','les étoiles sont belles','✨'),
+       W('هَذِهِ كُتُبٌ','hâdhihi koutouboun','ce sont des livres','📚'),W('هَذِهِ الْأَبْوَابُ مَفْتُوحَةٌ','hâdhihi l-abwâbou maftoûḥatoun','ces portes sont ouvertes','🚪'),W('تِلْكَ النَّوَافِذُ مُغْلَقَةٌ','tilka n-nawâfidhou moughlaqatoun','ces fenêtres sont fermées','🪟'),
+       W('بُيُوتٌ','bouyoûtoun','des maisons','🏘️'),W('أَقْلَامٌ','aqlâmoun','des stylos','🖊️'),W('نُجُومٌ','noudjoûmoun','des étoiles','⭐'),W('سَيَّارَاتٌ','sayyârâtoun','des voitures','🚗'),
+       W('كِلَابٌ','kilâboun','des chiens','🐕'),W('جِبَالٌ','djibâloun','des montagnes','⛰️'),W('بَنَاتٌ','banâtoun','des filles','👧')]),
+    M('m17', 'Leçon 18 · Le duel et كَمْ', 'هَذَانِ', [
+      'Le <b>duel</b> (deux) ajoute ' + a('ـَانِ') + ' : ' + a('رَجُلٌ ← رَجُلَانِ') + ', ' + a('سَاعَةٌ ← سَاعَتَانِ') + '.',
+      a('هَذَانِ') + ' = ces deux (masc.) · ' + a('هَاتَانِ') + ' = ces deux (fém.).',
+      a('كَمْ ؟') + ' = combien ? suivi d’un nom au singulier avec ' + a('ـًا') + ' : ' + a('كَمْ كِتَابًا عِنْدَكَ ؟') + '.'],
+      [W('رَجُلَانِ','radjoulâni','deux hommes','👬'),W('بِنْتَانِ','bintâni','deux filles','👭'),W('قَلَمَانِ','qalamâni','deux stylos','✏️'),W('سَاعَتَانِ','sâʿatâni','deux montres','⌚'),
+       W('هَذَانِ طَالِبَانِ','hâdhâni ṭâlibâni','ce sont deux étudiants'),W('هَاتَانِ طَالِبَتَانِ','hâtâni ṭâlibatâni','ce sont deux étudiantes'),W('لِي عَيْنَانِ وَأُذُنَانِ','lî ʿaynâni wa udhunâni','j’ai deux yeux et deux oreilles','👀'),
+       W('صَلَاةُ الْفَجْرِ رَكْعَتَانِ','ṣalâtou l-fadjri rakʿatâni','la prière de l’aube a deux unités'),W('كَمْ كِتَابًا عِنْدَكَ ؟','kam kitâban ʿindaka ?','combien de livres as-tu ?'),W('كَمْ أَخًا لَكَ ؟','kam akhan laka ?','combien de frères as-tu ?'),
+       W('لِي أَخَوَانِ','lî akhawâni','j’ai deux frères')]),
+    M('m18', 'Leçons 19-20 · Les nombres de 3 à 10', 'ثَلَاثَةُ', [
+      'De 3 à 10, le nombre prend le genre <b>inverse</b> du nom : nom masculin → nombre avec ' + a('ة') + ' (' + a('ثَلَاثَةُ طُلَّابٍ') + ') ; nom féminin → nombre sans ة (' + a('ثَلَاثُ طَالِبَاتٍ') + ').',
+      'Le nom compté est au <b>pluriel</b> et au cas <b>-i</b>. Le genre se juge sur le <b>singulier</b> du nom.'],
+      [W('ثَلَاثَةُ طُلَّابٍ','thalâthatou ṭoullâbin','trois étudiants','3️⃣'),W('ثَلَاثُ طَالِبَاتٍ','thalâthou ṭâlibâtin','trois étudiantes'),W('أَرْبَعَةُ رِجَالٍ','arbaʿatou ridjâlin','quatre hommes','4️⃣'),
+       W('أَرْبَعُ نِسَاءٍ','arbaʿou nisâ’in','quatre femmes'),W('خَمْسَةُ كُتُبٍ','khamsatou koutoubin','cinq livres','5️⃣'),W('سِتُّ سَاعَاتٍ','sittou sâʿâtin','six heures','6️⃣'),
+       W('سَبْعَةُ أَقْلَامٍ','sabʿatou aqlâmin','sept stylos','7️⃣'),W('ثَمَانِيَةُ رِيَالَاتٍ','thamâniyatou riyâlâtin','huit riyals','8️⃣'),W('تِسْعَةُ أَعْمَامٍ','tisʿatou aʿmâmin','neuf oncles','9️⃣'),
+       W('عَشَرَةُ طُلَّابٍ','ʿacharatou ṭoullâbin','dix étudiants','🔟'),W('عَشْرُ طَالِبَاتٍ','ʿachrou ṭâlibâtin','dix étudiantes')]),
+    M('m19', 'Leçon 21 · Révision', 'مُرَاجَعَةٌ', [
+      'Cette leçon révise tout le tome : démonstratifs, pronoms, annexion, adjectif, duel et nombres.',
+      'Lis chaque phrase, traduis-la dans ta tête, puis vérifie.'],
+      [W('هَذَا فَصْلُنَا','hâdhâ faṣlounâ','voici notre classe'),W('هَذِهِ مَدْرَسَتِي','hâdhihi madrasatî','voici mon école','🏫'),W('ذَلِكَ مَكْتَبُ الْمُدَرِّسِ','dhâlika maktabou l-moudarrisi','cela est le bureau de l’enseignant'),
+       W('تِلْكَ الْكُتُبُ لِلْمُدَرِّسِينَ','tilka l-koutoubou lil-moudarrisîna','ces livres sont aux enseignants','📚'),W('هَؤُلَاءِ أَصْدِقَائِي','hâ’oulâ’i aṣdiqâ’î','ce sont mes amis'),W('فِي فَصْلِنَا عَشَرَةُ طُلَّابٍ','fî faṣlinâ ʿacharatou ṭoullâbin','dans notre classe il y a dix étudiants'),
+       W('هُوَ فَصْلٌ وَاسِعٌ','houwa faṣloun wâsiʿoun','c’est une classe spacieuse'),W('فِيهِ نَافِذَتَانِ','fîhi nâfidhatâni','elle a deux fenêtres'),W('هِيَ مَدْرَسَةٌ كَبِيرَةٌ','hiya madrasatoun kabîratoun','c’est une grande école'),
+       W('لَهَا ثَلَاثَةُ أَبْوَابٍ','lahâ thalâthatou abwâbin','elle a trois portes'),W('هُمْ مِنْ بِلَادٍ مُخْتَلِفَةٍ','houm min bilâdin moukhtalifatin','ils viennent de pays différents','🌍')]),
+    M('m20', 'Leçons 22-23 · Les noms sans tanwîn', 'أَحْمَدُ', [
+      'Certains noms ne prennent <b>jamais de tanwîn</b> et, après une préposition ou en complément de nom, finissent par <b>-a</b> au lieu de -i (mamnoûʿ mina ṣ-ṣarf).',
+      'Ce sont notamment : les prénoms féminins (' + a('مَرْيَمُ') + ', ' + a('زَيْنَبُ') + '), les noms de lieux (' + a('مَكَّةُ') + '), les noms en ' + a('ـَانُ') + ' (' + a('عُثْمَانُ') + '), sur le schème ' + a('أَفْعَلُ') + ' (' + a('أَحْمَدُ') + ', ' + a('أَكْبَرُ') + '), les noms étrangers (' + a('إِبْرَاهِيمُ') + ') et certains pluriels (' + a('مَسَاجِدُ') + ', ' + a('أَصْدِقَاءُ') + ').',
+      'Exemple : ' + a('ذَهَبْتُ إِلَى زَيْنَبَ') + ' (et non زَيْنَبٍ) · ' + a('الْكَعْبَةُ فِي مَكَّةَ') + '.'],
+      [W('ذَهَبْتُ إِلَى زَيْنَبَ','dhahabtou ilâ zaynaba','je suis allé chez Zaynab'),W('هَذَا الْكِتَابُ لِأَحْمَدَ','hâdhâ l-kitâbou li-aḥmada','ce livre est à Ahmad'),W('الْكَعْبَةُ فِي مَكَّةَ','al-kaʿbatou fî makkata','la Kaaba est à La Mecque','🕋'),
+       W('بَيْتُ زَيْنَبَ جَمِيلٌ','baytou zaynaba djamîloun','la maison de Zaynab est belle'),W('عِنْدِي خَمْسَةُ مَفَاتِيحَ','ʿindî khamsatou mafâtîḥa','j’ai cinq clés','🔑'),W('أُخْتُ مَرْوَانَ مَرِيضَةٌ','oukhtou marwâna marîḍatoun','la sœur de Marwan est malade'),
+       W('مَرْيَمُ','maryamou','Maryam'),W('عُثْمَانُ','ʿouthmânou','Othman'),W('إِبْرَاهِيمُ','ibrâhîmou','Abraham'),W('مَسَاجِدُ','masâdjidou','des mosquées','🕌'),W('أَصْدِقَاءُ','aṣdiqâ’ou','des amis')]),
+  ];
+  const k = window.COURSES.findIndex(c => c.id === 'medine1');
+  window.COURSES[k] = { id: 'medine1', title: 'Méthode de Médine · tome 1', sub: 'Les 23 leçons du livre, en version interactive', lessons };
+  const c2 = window.COURSES.find(c => c.id === 'medine2'); if (c2) c2.sub = 'À venir (le livre est récupéré)';
+  const c3 = window.COURSES.find(c => c.id === 'medine3'); if (c3) c3.sub = 'À venir (le livre est récupéré)';
+})();
