@@ -319,10 +319,11 @@ let meEl = null, actx = null, actxSrc = null;
 /* Relecture de ta voix : lecteur audio unique (plus fiable sur iPhone), sinon décodage Web Audio */
 async function playBlob(blob) {
   if (curAudio) curAudio.pause(); try { actxSrc && actxSrc.stop(); } catch (e) {}
-  if (!meEl) { meEl = document.createElement('audio'); meEl.setAttribute('playsinline', ''); meEl.preload = 'auto'; document.body.appendChild(meEl); }
   try {
-    if (meEl._u) URL.revokeObjectURL(meEl._u);
-    meEl._u = URL.createObjectURL(blob); meEl.src = meEl._u; meEl.load(); await meEl.play(); return;
+    if (meEl) { meEl.pause(); meEl.remove(); }
+    meEl = document.createElement('audio'); meEl.setAttribute('playsinline', ''); meEl.preload = 'auto'; document.body.appendChild(meEl);
+    if (!blob._u) blob._u = URL.createObjectURL(blob);
+    meEl.src = blob._u; meEl.load(); await meEl.play(); return;
   } catch (e) {}
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') await actx.resume();
@@ -331,10 +332,18 @@ async function playBlob(blob) {
   } catch (e) {}
   toast('Lecture impossible de ton enregistrement. Réessaie de t’enregistrer.');
 }
+/* Un seul accès au micro pour toute l'étape Prononcer : sur iPhone, le rouvrir à chaque ligne donne des enregistrements muets */
+let micStream = null;
+async function getMic() {
+  const t = micStream && micStream.getAudioTracks()[0];
+  if (t && t.readyState === 'live') return micStream;
+  micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); return micStream;
+}
+function releaseMic() { if (rec) return; try { micStream && micStream.getTracks().forEach(t => t.stop()); } catch (e) {} micStream = null; }
 async function startRec(key, row) {
   if (rec) { stopRec(); return; }
   let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  try { stream = await getMic(); }
   catch (e) {
     if (e && e.name === 'NotAllowedError') { toast('Micro refusé. Autorise-le dans Réglages > Safari > Micro (ou dans les réglages du site).', 6000); return; }
     const f = $('#audioFile'); f.onchange = () => { const file = f.files[0]; if (file) { myRec[key] = file; refreshRow(row, key); } f.value = ''; };
@@ -345,7 +354,7 @@ async function startRec(key, row) {
     const type = rec.mimeType || t || 'audio/mp4';
     rec.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
     rec.onstop = () => {
-      stream.getTracks().forEach(x => x.stop()); rec = null; row.classList.remove('recording');
+      rec = null; row.classList.remove('recording');
       const blob = new Blob(recChunks, { type: type.split(';')[0] });
       if (!blob.size) { row.querySelector('[data-a=rec]').innerHTML = I.mic; toast('Enregistrement vide. Réessaie en parlant après le bip rouge.'); return; }
       myRec[key] = blob; refreshRow(row, key);
@@ -354,7 +363,7 @@ async function startRec(key, row) {
     /* Sur iPhone la reconnaissance vocale prend le micro en même temps et gâche l'enregistrement : on la saute */
     if (isIOS) row.querySelector('.res').textContent = 'Appuie sur ■ quand tu as fini, puis réécoute ta voix (bonhomme) et le modèle (haut-parleur).';
     else recognize(key, row);
-  } catch (e) { stream.getTracks().forEach(x => x.stop()); rec = null; toast('Enregistrement impossible sur cet appareil.'); }
+  } catch (e) { releaseMic(); rec = null; toast('Enregistrement impossible sur cet appareil.'); }
 }
 function stopRec() { try { rec && rec.stop(); } catch (e) {} try { sr && sr.stop(); } catch (e) {} }
 function refreshRow(row, key) {
@@ -396,6 +405,7 @@ function render() {
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === V.view && !V.lesson));
   const d = dueCards().length, b = $('#due'); b.textContent = d; b.classList.toggle('hide', !d);
   app.onclick = null;
+  if (!(V.lesson && V.step === 2)) releaseMic();
   const th = V.lesson ? secOf(lessonById(V.lesson).course).id : (V.view === 'parcours' && V.sec) ? V.sec : '';
   document.body.className = th ? 'th sec-' + th : '';
   if (V.lesson) return renderLesson();
