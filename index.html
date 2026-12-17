@@ -313,19 +313,48 @@ const pad = (n, l = 3) => String(n).padStart(l, '0');
 /* ---------- Enregistrement de la voix ---------- */
 let rec = null, recChunks = [], recRow = null;
 const myRec = {};
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const recType = () => { try { for (const t of ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm']) if (MediaRecorder.isTypeSupported?.(t)) return t; } catch (e) {} return ''; };
+let meEl = null, actx = null, actxSrc = null;
+/* Relecture de ta voix : lecteur audio unique (plus fiable sur iPhone), sinon décodage Web Audio */
+async function playBlob(blob) {
+  if (curAudio) curAudio.pause(); try { actxSrc && actxSrc.stop(); } catch (e) {}
+  if (!meEl) { meEl = document.createElement('audio'); meEl.setAttribute('playsinline', ''); meEl.preload = 'auto'; document.body.appendChild(meEl); }
+  try {
+    if (meEl._u) URL.revokeObjectURL(meEl._u);
+    meEl._u = URL.createObjectURL(blob); meEl.src = meEl._u; meEl.load(); await meEl.play(); return;
+  } catch (e) {}
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') await actx.resume();
+    const buf = await new Promise((ok, ko) => blob.arrayBuffer().then(ab => actx.decodeAudioData(ab, ok, ko)).catch(ko));
+    actxSrc = actx.createBufferSource(); actxSrc.buffer = buf; actxSrc.connect(actx.destination); actxSrc.start(); return;
+  } catch (e) {}
+  toast('Lecture impossible de ton enregistrement. Réessaie de t’enregistrer.');
+}
 async function startRec(key, row) {
   if (rec) { stopRec(); return; }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    rec = new MediaRecorder(stream); recChunks = []; recRow = row;
-    rec.ondataavailable = e => recChunks.push(e.data);
-    rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); myRec[key] = URL.createObjectURL(new Blob(recChunks, { type: rec.mimeType || 'audio/mp4' })); rec = null; row.classList.remove('recording'); refreshRow(row, key); new Audio(myRec[key]).play().catch(() => {}); };
-    rec.start(); row.classList.add('recording'); row.querySelector('[data-a=rec]').innerHTML = I.stop;
-    recognize(key, row);
-  } catch (e) {
-    const f = $('#audioFile'); f.onchange = () => { const file = f.files[0]; if (file) { myRec[key] = URL.createObjectURL(file); refreshRow(row, key); } f.value = ''; };
-    f.click();
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) {
+    if (e && e.name === 'NotAllowedError') { toast('Micro refusé. Autorise-le dans Réglages > Safari > Micro (ou dans les réglages du site).', 6000); return; }
+    const f = $('#audioFile'); f.onchange = () => { const file = f.files[0]; if (file) { myRec[key] = file; refreshRow(row, key); } f.value = ''; };
+    f.click(); return;
   }
+  try {
+    const t = recType(); rec = t ? new MediaRecorder(stream, { mimeType: t }) : new MediaRecorder(stream); recChunks = []; recRow = row;
+    const type = rec.mimeType || t || 'audio/mp4';
+    rec.ondataavailable = e => { if (e.data && e.data.size) recChunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getTracks().forEach(x => x.stop()); rec = null; row.classList.remove('recording');
+      const blob = new Blob(recChunks, { type: type.split(';')[0] });
+      if (!blob.size) { row.querySelector('[data-a=rec]').innerHTML = I.mic; toast('Enregistrement vide. Réessaie en parlant après le bip rouge.'); return; }
+      myRec[key] = blob; refreshRow(row, key);
+    };
+    rec.start(); row.classList.add('recording'); row.querySelector('[data-a=rec]').innerHTML = I.stop;
+    /* Sur iPhone la reconnaissance vocale prend le micro en même temps et gâche l'enregistrement : on la saute */
+    if (isIOS) row.querySelector('.res').textContent = 'Appuie sur ■ quand tu as fini, puis réécoute ta voix (bonhomme) et le modèle (haut-parleur).';
+    else recognize(key, row);
+  } catch (e) { stream.getTracks().forEach(x => x.stop()); rec = null; toast('Enregistrement impossible sur cet appareil.'); }
 }
 function stopRec() { try { rec && rec.stop(); } catch (e) {} try { sr && sr.stop(); } catch (e) {} }
 function refreshRow(row, key) {
@@ -495,7 +524,7 @@ function stepSay(l, el) {
     const b = e.target.closest('[data-a]'); if (!b) return; const row = b.closest('.rrow'), it = list[row.dataset.k];
     if (b.dataset.a === 'model') speak(it.say || it.ar, true);
     if (b.dataset.a === 'rec') startRec(it.ar, row);
-    if (b.dataset.a === 'me' && myRec[it.ar]) { stopRec(); new Audio(myRec[it.ar]).play().catch(() => toast('Lecture impossible.')); }
+    if (b.dataset.a === 'me' && myRec[it.ar]) { stopRec(); playBlob(myRec[it.ar]); }
   };
 }
 
