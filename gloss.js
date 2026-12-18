@@ -1,0 +1,568 @@
+/* Petit dictionnaire des formes de mots des phrases de Médine (touche un mot → son sens).
+   Complète les mots déjà présents dans l'appli (vocabulaire, bases, mots isolés). */
+window.GLOSS_TXT = `
+يَا|ô (pour appeler)
+لِي|à moi, j'ai
+لِلْمُدَرِّسِينَ|aux professeurs
+جَدِيدٌ|nouveau, neuf
+الْخَبَرَ|la nouvelle
+صَحِيحٌ|vrai, juste
+إِنَّهُ|certes il
+لَعَلَّهَا|peut-être qu'elle
+إِنِّي|certes je
+مُسَافِرٌ|voyageur, qui part en voyage
+أَمُجْتَهِدٌ|est-ce que (tu es) travailleur ?
+كَسْلَانُ|paresseux
+غَالٍ|cher
+مِائَةُ|cent
+رِيَالٍ|riyal (monnaie)
+أَلْفُ|mille
+امْرَأَةٍ|femme
+مُغْلَقًا|fermé
+بَارِدًا|froid
+مَرِيضًا|malade
+لَيْسُوا|ils ne sont pas
+صِغَارًا|petits
+لَيْسَتْ|elle n'est pas
+بَعِيدًا|loin
+أَخَوَاتٍ|sœurs
+الْهِنْدِ|l'Inde
+أَنْهَارًا|fleuves
+كَثِيرَةً|nombreux, beaucoup
+أَفْضَلُ|meilleur
+أَكْبَرُ|plus grand, plus âgé
+مِنِّي|que moi, de moi
+صَغِيرٌ|petit
+الطِّفْلَةَ|la fillette
+الثَّانِي|le deuxième
+أَلَيْسَ|n'est-ce pas ?
+بَلَى|si ! (oui après une négation)
+أَيُّهُمَا|lequel des deux ?
+أَطْوَلُ|plus long
+الْمَطَارِ|l'aéroport
+الْأَوْلَادُ|les garçons, les enfants
+ذَهَبْنَ|elles sont allées
+الْكُلِّيَّةِ|la faculté
+أَكَلْتُ|j'ai mangé
+شَيْئًا|une chose, quelque chose
+الْمُسْتَشْفَى|l'hôpital
+لِأَنَّهُ|parce qu'il
+مَرِيضٌ|malade
+رَجَعَتْ|elle est revenue
+قَرَأَ|il a lu
+الْقُرْآنَ|le Coran
+أُسَامَةُ|Oussama
+الْعِنَبَ|le raisin
+كَسَرَ|il a cassé
+شَرِبَتْ|elle a bu
+الْعَصِيرَ|le jus
+غَسَلَتْ|elle a lavé
+الثَّوْبَ|le vêtement
+قَتَلَتِ|elle(s) a tué
+الْحَيَّةَ|le serpent
+أَذَهَبْتِ|es-tu partie ? (à une femme)
+أَفَهِمْتَ|as-tu compris ?
+فَهِمْتُهُ|je l'ai compris
+أَرَأَيْتَ|as-tu vu ?
+رَأَيْتُهَا|je l'ai vue
+رَأَيْتُهُمْ|je les ai vus
+أَظُنُّ|je pense
+يَاسِرًا|Yasir
+أَنَّكَ|que tu
+غَضْبَانُ|en colère (homme)
+غَضْبَى|en colère (femme)
+الْمَدِينَةِ|la ville
+الْمُدِيرَةُ|la directrice
+مَكْتَبِهَا|son bureau (à elle)
+مُجْتَهِدًا|travailleur, sérieux
+قَرَأْتُ|j'ai lu
+اطَّلَعْتُ|j'ai consulté
+أَقَرَأْتُمُ|avez-vous lu ?
+هَاتِ|donne-moi ! (à un homme)
+أَحْمَدُ|Ahmad
+هَاتِي|donne-moi ! (à une femme)
+الدَّفْتَرَ|le cahier
+السُّوقِ|le marché
+ذَهَبْتُمْ|vous êtes allés
+ذَهَبْتُنَّ|vous êtes allées
+أَفَهِمْتُمُوهُ|l'avez-vous compris ?
+ذَاتُ|qui a, dotée de (féminin)
+الْغِلَافِ|la couverture
+الْأَحْمَرِ|rouge
+أَجْمَلَ|comme… est beau !
+الْوَرْدَةَ|la rose
+أَحْسَنَ|comme… est bon !
+أَسْهَلَ|comme… est facile !
+سَائِقَ|chauffeur de
+رَأَيْتُ|j'ai vu
+دَخَلَتْ|elle est entrée
+مِمَّ|de quoi ?
+الْإِنْسَانُ|l'homme, l'être humain
+يَذْهَبُ|il va
+الْجَامِعَةِ|l'université
+يَسْجُدُ|il se prosterne
+يَغْسِلُ|il lave
+ثَوْبَهُ|son vêtement
+يَقْرَأُ|il lit
+يَفْهَمُ|il comprend
+أَرْبَعُونَ|quarante
+طَالِبًا|étudiant
+وَعِشْرُونَ|et vingt
+ثَمَنُ|le prix de
+وَثَلَاثُونَ|et trente
+رِيَالًا|riyal
+أَذْهَبُ|je vais
+نَذْهَبُ|nous allons
+تَذْهَبِينَ|tu vas (à une femme)
+يَدْرُسُونَ|ils étudient
+يَكْتُبْنَ|elles écrivent
+أَشْرَبُ|je bois
+سَأَذْهَبُ|j'irai
+الْقَادِمَ|prochain
+سَهْلٌ|facile
+غَائِبٌ|absent
+أَشْهَدُ|j'atteste
+مُحَمَّدًا|Mohammed
+سَمِعْتُ|j'ai entendu
+أَتَدْرُسُونَ|étudiez-vous ?
+تَدْرُسِينَ|tu étudies (à une femme)
+الْأَخَوَاتُ|les sœurs
+يَدْرُسْنَ|elles étudient
+اِجْلِسْ|assieds-toi !
+اِقْرَئِي|lis ! (à une femme)
+اِشْرَبُوا|buvez !
+اِفْهَمِ|comprends !
+الْخُبْزَ|le pain
+خُذْ|prends !
+اِجْلِسْنَ|asseyez-vous ! (à des femmes)
+تَأْكُلْ|(ne) mange (pas)
+تُهْمِلِي|(ne) néglige (pas) (à une femme)
+دُرُوسَكِ|tes leçons (à une femme)
+تَخْرُجُوا|(ne) sortez (pas)
+الْمُجْتَهِدُ|le travailleur, le sérieux
+يَنَامُ|il dort
+الْمُرَاقِبُ|le surveillant
+كَادَ|il a failli
+يَسْقُطُ|il tombe
+يَرْكَعُ|il s'incline
+أُرِيدُ|je veux
+تُرِيدُ|tu veux
+يُرِيدُونَ|ils veulent
+الْحَمْرَاءُ|rouge (féminin)
+لِحْيَةُ|la barbe de
+بَيْضَاءُ|blanche
+الْخَضْرَاءُ|verte
+أَزْرَقُ|bleu
+عُمَرُ|Omar
+أَسْأَلَكَ|que je te demande
+أَتْرُكَ|que je laisse, abandonne
+أَبَدًا|jamais
+جِئْتُ|je suis venu
+لِأَتَعَلَّمَ|pour apprendre
+نَدْرُسُ|nous étudions
+لِنَفْهَمَ|pour que nous comprenions
+يَجِبُ|il faut
+تَذْهَبُوا|que vous alliez
+أَيُمْكِنُنِي|est-ce que je peux ?
+الْجُلُوسُ|s'asseoir
+هُنَا|ici
+رَأَيْتُهُ|je l'ai vu
+مُنْذُ|depuis
+يَوْمَيْنِ|deux jours
+آخَرُ|un autre
+تُرِيدُونَ|vous voulez
+تَشْتَرُوا|que vous achetiez
+هِنْدُ|Hind
+تَخْرُجِي|que tu sortes (à une femme)
+أَرْجُو|j'espère
+تَدْخُلَ|que tu entres
+كَالْأَسَدِ|comme le lion
+سَاعَتِي|ma montre
+كَسَاعَتِكَ|comme ta montre
+كَزَمِيلِهِ|comme son camarade
+غَدًا|demain
+أُخْلِفَ|que je manque (une promesse)
+مَوْعِدِي|mon rendez-vous
+يَخْرُجُوا|qu'ils sortent
+أَمْسِ|hier
+الْخَمْرَ|l'alcool, le vin
+أَتْرُكَهُ|que je le laisse
+الْمُدَرِّسَانِ|les deux professeurs
+الْمُدَرِّسَيْنِ|les deux professeurs
+أَحَدُهُمَا|l'un des deux
+وَالْآخَرُ|et l'autre
+أُخْتَانِ|deux sœurs
+سَيَّارَتَانِ|deux voitures
+اللَّوْنَيْنِ|les deux couleurs
+الْوَاجِبَ|le devoir
+يَذْهَبُوا|qu'ils aillent
+تَذْهَبِي|que tu ailles (à une femme)
+أَكَتَبْتَ|as-tu écrit ?
+لَهُ|à lui
+كُفُوًا|égal
+يَشْرَبُ|il boit
+الشَّايَ|le thé
+مُجْتَهِدٌ|travailleur, sérieux
+اللَّاتِي|celles qui
+خَرَجْنَ|elles sont sorties
+الْمُسْلِمِينَ|les musulmans
+يُحِبُّ|il aime
+الْمُهَنْدِسُونَ|les ingénieurs
+تِسْعُونَ|quatre-vingt-dix
+صَفْحَةً|page
+اشْتَرَيْتُ|j'ai acheté
+كُتُبًا|des livres
+بِسِتِّينَ|pour soixante
+صَدَّقَ|il a cru
+صَلَّى|il a prié
+أَيَّامٍ|jours
+لَيَالٍ|nuits
+كَوْكَبًا|étoile, astre
+عِشْرُونَ|vingt
+آلَافِ|milliers
+زَالَ|(ne) cesser (ما زال = toujours, encore)
+الْمَطَرُ|la pluie
+نَازِلًا|qui tombe, qui descend
+الْجَوُّ|le temps (météo)
+أَبُوكَ|ton père
+أَبَاكَ|ton père
+أَبِيكَ|ton père
+أَخُوكَ|ton frère
+الرِّسَالَةُ|la lettre
+لِأَخِيكَ|pour ton frère
+وَجَدْتُ|j'ai trouvé
+أَجِدُ|je trouve
+قَلَمِي|mon stylo
+مَتَى|quand ?
+وَصَلْتَ|tu es arrivé
+يَصِلُ|il arrive
+الْقِطَارُ|le train
+قِفْ|arrête-toi !
+ضَعِ|pose !
+قُلْتُ|j'ai dit
+تَقُولُ|tu dis
+بَاعَ|il a vendu
+بِعْتُ|j'ai vendu
+تَخَفْ|(n')aie (pas) peur
+خِفْتُ|j'ai eu peur
+يَقُولُونَ|ils disent
+أَدْعُو|j'invoque, j'appelle
+اُدْعُ|appelle !
+مَشَى|il a marché
+أَمْشِي|je marche
+نَسِيتُ|j'ai oublié
+تَنْسَ|(n')oublie (pas)
+وَاجِبَكَ|ton devoir
+يَدْعُونَ|ils invoquent
+يَنْسَ|(il n'a pas) oublié
+عَدَّ|il a compté
+عَدَدْتُ|j'ai compté
+النُّقُودَ|l'argent
+يَعُدُّ|il compte
+الْأَيَّامَ|les jours
+شَمَمْتُ|j'ai senti (une odeur)
+مِثْلَهُ|son pareil
+أَنْسَاكَ|que je t'oublie
+طَعَامٌ|nourriture
+طَيِّبٌ|bon
+ذَهَبَا|ils sont partis (eux deux)
+ذَهَبَتَا|elles sont parties (elles deux)
+يَذْهَبَانِ|ils vont (eux deux)
+أَنْتُمَا|vous deux
+تَذْهَبَانِ|vous allez (vous deux)
+يَذْهَبَا|qu'ils aillent (eux deux)
+اِذْهَبَا|allez ! (vous deux)
+الْوَلَدَانِ|les deux garçons
+يَلْعَبَانِ|ils jouent (eux deux)
+جَدِيدًا|neuf, nouveau
+صَالِحَةٌ|vertueuse
+سَأَلْتُ|j'ai demandé, interrogé
+رَجُلًا|un homme
+صَالِحًا|vertueux
+كِتَابَانِ|deux livres
+جَدِيدَانِ|neufs (deux)
+جَدِيدَةٌ|neuve(s)
+سَلَّمْتُ|j'ai salué
+حَضَرَ|il est venu, présent
+كُلُّهُمْ|eux tous
+نَفْسَهُ|lui-même
+وَسَعِيدٌ|et Saïd
+يَضْحَكُ|il rit
+لَعَلَّكَ|peut-être que tu
+نَاجِحٌ|qui a réussi
+رَحِمَهُ|il lui a fait miséricorde
+عَنْهُ|de lui
+جَاءَنَا|il nous est venu
+بَشِيرٍ|annonciateur
+كُنْتَ|tu étais
+لَدَيْهِمْ|auprès d'eux
+صَلَّيْتُ|j'ai prié
+عَلَيْكُمُ|sur vous
+الصِّيَامُ|le jeûne
+ضَعِيفًا|faible
+قُرِئَ|il a été lu, récité
+فَاسْتَمِعُوا|alors écoutez
+عَرَبِيٌّ|arabe
+إِنَّمَا|ne… que, seulement
+إِخْوَةٌ|frères
+الْمَغْضُوبِ|ceux qui ont encouru la colère
+وَمُسْلِمَةٌ|et une musulmane
+مَدْخَلٌ|une entrée
+وَمَخْرَجٌ|et une sortie
+مَطْلَعِ|le lever de
+مَهْبِطُ|le lieu de descente de
+الْوَحْيِ|la révélation
+مَدِينَةٌ|une ville
+مُبَارَكَةٌ|bénie
+خَلَقَنِي|il m'a créé
+يَهْدِينِ|il me guide
+مُدَرِّسُو|les professeurs de
+مُدَرِّسِي|les professeurs de
+يَدَا|les deux mains de
+نَظِيفَتَانِ|propres (les deux)
+الطَّالِبَيْنِ|les deux étudiants
+كِلْتَا|toutes les deux
+الْجَنَّتَيْنِ|les deux jardins
+آتَتْ|elle a donné
+أُكُلَهَا|ses fruits
+تَبَّتْ|qu'elles périssent
+لَهَبٍ|flamme (Abou Lahab)
+فَأْتُوا|apportez donc
+بِسُورَةٍ|une sourate
+شَرِبَ|il a bu
+بَدَأَ|il a commencé
+يَشْرَحُ|il explique
+يَبْكِي|il pleure
+وَطَفِقَا|et ils se mirent (eux deux)
+يَخْصِفَانِ|ils se couvrent (eux deux)
+عَلَيْهِمَا|sur eux deux
+وَرَقِ|feuilles de
+أَيْضًا|aussi
+أَخُوهُ|son frère
+مُسْتَقَرٌّ|une demeure
+مُجْتَهِدُونَ|travailleurs
+سَافَرْتُ|j'ai voyagé
+لَيْلًا|de nuit
+جَلَسْتُ|je me suis assis
+الشَّجَرَةِ|l'arbre
+الْجُمُعَةِ|le vendredi
+وَقَفْتُ|je me suis tenu debout
+وَجَاءُوا|et ils vinrent
+أَبَاهُمْ|leur père
+عِشَاءً|le soir
+يَبْكُونَ|en pleurant, ils pleurent
+اجْتَهَدْتَ|tu as travaillé
+لَنَجَحْتَ|tu aurais réussi
+يَدْخُلِ|(n'est pas) entré
+الْإِيمَانُ|la foi
+قُلُوبِكُمْ|vos cœurs
+تَحْزَنْ|(ne) t'attriste (pas)
+مَعَنَا|avec nous
+فَلْيَعْبُدُوا|qu'ils adorent donc
+لِيُنْفِقْ|qu'il dépense
+سَعَةٍ|aisance
+سَعَتِهِ|ses moyens
+اُدْعُونِي|invoquez-Moi
+أَسْتَجِبْ|Je réponds
+اِجْتَهِدْ|travaille !
+تَنْجَحْ|tu réussiras
+رَمَضَانُ|Ramadan
+عَلَيْهِ|sur lui
+انْشَقَّتْ|il s'est fendu
+سَكَتَ|il s'est tu
+مَرِضْتُ|je suis malade
+يَشْفِينِ|il me guérit
+تَجْتَهِدْ|(si) tu travailles
+يَعْمَلْ|(quiconque) fait
+مِثْقَالَ|le poids de
+ذَرَّةٍ|un atome
+خَيْرًا|du bien
+يَرَهُ|il le verra
+تَفْعَلُوا|vous faites
+يَعْلَمْهُ|il le sait
+أَيْنَمَا|où que
+تَكُونُوا|vous soyez
+يُدْرِكْكُمُ|il vous atteindra
+فِئَةٍ|troupe, groupe
+قَلِيلَةٍ|petite, peu nombreuse
+غَلَبَتْ|elle a vaincu
+أَكْرَمَ|il a honoré
+الضَّيْفَ|l'invité
+أَعْطَيْتُ|j'ai donné
+مَالًا|de l'argent
+فَأَصْبَحْتُمْ|et vous êtes devenus
+بِنِعْمَتِهِ|par Sa grâce
+إِخْوَانًا|frères
+أَوْشَكَ|il est sur le point de
+يَنْزِلَ|descendre, tomber
+وَلَلْآخِرَةُ|et certes l'au-delà
+عَلَيْنَا|sur nous
+فَهِمْتُ|j'ai compris
+نَزَّلْنَا|Nous avons fait descendre
+الْأَصْنَامَ|les idoles
+غَلَّقَتِ|elle a bien fermé
+يَخْشَى|il craint
+عِبَادِهِ|Ses serviteurs
+الْعُلَمَاءُ|les savants
+إِيَّاكَ|toi (mis en avant) / gare !
+أَفْلَحَ|il a réussi
+يَصْدُقُ|il dit vrai
+الْكَذُوبُ|le grand menteur
+نَرَى|nous voyons
+تَقَلُّبَ|le fait de tourner
+وَجْهِكَ|ton visage
+وَقَاتِلُوا|et combattez
+شَارَكْتُ|j'ai participé
+الْمُسَابَقَةِ|le concours
+يَتَذَكَّرُ|il réfléchit, se rappelle
+أُولُو|doués de
+تَشْعُرُونَ|vous avez conscience
+تَعَلَّمْتُ|j'ai appris
+خَيْرُكُمْ|le meilleur d'entre vous
+تَعَلَّمَ|il a appris
+وَعَلَّمَهُ|et l'a enseigné
+تَكَسَّرَ|il s'est brisé
+الزُّجَاجُ|le verre
+تَنَزَّلُ|elle descend
+الْمَلَائِكَةُ|les anges
+قَامَ|il s'est levé
+رَأَى|il a vu
+بَازِغًا|qui se lève
+نُحِبُّ|nous aimons
+رَيْبَ|doute
+إِكْرَاهَ|contrainte
+وَتَعَاوَنُوا|et entraidez-vous
+الْبِرِّ|la bonté
+وَالتَّقْوَى|et la piété
+تَشَاوَرَ|ils se sont consultés
+لَيْتَنِي|si seulement je
+تُرَابًا|poussière
+لَيْتَ|si seulement
+الشَّبَابَ|la jeunesse
+يَعُودُ|il revient
+اِنْكَسَرَ|il s'est cassé
+اِنْفَتَحَ|il s'est ouvert
+انْفَطَرَتْ|il s'est rompu
+اِنْطَلَقَ|il est parti
+اهْتَدَيْنَا|nous avons été guidés
+الزَّرْعُ|les cultures
+أَبَوَيْكَ|tes parents
+اِجْتَمَعَ|il s'est réuni
+اِسْتَمَعْتُ|j'ai écouté
+اِحْتَرَمَ|il a respecté
+مُدَرِّسَهُ|son professeur
+ظَنَنْتُ|j'ai pensé
+غَائِبًا|absent
+فَأَلْقَاهَا|il le jeta
+حَيَّةٌ|un serpent
+تَسْعَى|qui rampe, qui se déplace
+غَفَّارًا|qui pardonne beaucoup
+اِحْمَرَّ|il a rougi
+وَجْهُهُ|son visage
+تَبْيَضُّ|il blanchit
+وُجُوهٌ|des visages
+وَتَسْوَدُّ|et il noircit
+اِخْضَرَّتِ|elle a verdi
+الْهِلَالَ|le croissant de lune
+عَسَى|il se peut que
+يَرْحَمَكُمْ|qu'il vous fasse miséricorde
+تَكْرَهُوا|que vous détestiez
+أَعْجَبَنِي|il m'a plu
+فَعَلْتَ|tu as fait
+وَإِيَّاكَ|et c'est Toi
+اِسْتَخْرَجَ|il a extrait, tiré
+الْبِئْرِ|le puits
+تَسْتَطِيعَ|que tu puisses
+صَبْرًا|patience
+كَيْ|pour que
+أَتَعَلَّمَ|que j'apprenne
+أُكْرِمَكَ|que je t'honore
+وَجَعَلْنَا|et Nous avons fait
+مَعَاشًا|moyen de vivre
+زُلْزِلَتِ|elle a été secouée
+زِلْزَالَهَا|son tremblement
+زَلْزَلَةَ|le tremblement de
+تَرْجَمَ|il a traduit
+فَوَسْوَسَ|il chuchota (tentation)
+الشَّيْطَانُ|le diable
+شَرِّ|le mal de
+الْوَسْوَاسِ|le tentateur
+الْخَنَّاسِ|qui se dérobe, furtif
+تَدَحْرَجَتِ|elle a roulé
+الْكُرَةُ|la balle
+تَعْبُدُوا|que vous adoriez
+إِيَّاهُ|Lui (mis en avant)
+أَعْطَيْتُكَ|je t'ai donné
+خَلَقَكُمْ|il vous a créés
+نَقُصُّ|nous racontons
+عَلَيْكَ|à toi, sur toi
+الْقَصَصِ|les récits
+كِتَابِي|mon livre
+وَكِتَابُكَ|et ton livre
+وَكَلَّمَ|et il a parlé
+تَكْلِيمًا|réellement (parler)
+وَرَتِّلِ|et récite lentement
+تَرْتِيلًا|lentement, distinctement
+فَهْمًا|compréhension
+جَيِّدًا|bien, bon
+سُبْحَانَ|gloire à
+وَتُحِبُّونَ|et vous aimez
+حُبًّا|amour
+جَمًّا|immense
+رَغْبَةً|par désir
+تَقْتُلُوا|(ne) tuez (pas)
+أَوْلَادَكُمْ|vos enfants
+خَشْيَةَ|par crainte de
+إِمْلَاقٍ|pauvreté
+يُنْفِقُونَ|ils dépensent
+أَمْوَالَهُمُ|leurs biens
+ابْتِغَاءَ|en recherchant
+مَرْضَاةِ|l'agrément de
+قُمْتُ|je me suis levé
+احْتِرَامًا|par respect
+تُحِبُّونَ|vous aimez
+يَغْفِرَ|qu'il pardonne
+مِنْكَ|que toi, de toi
+وَاشْتَعَلَ|et s'est embrasé
+الرَّأْسُ|la tête
+شَيْبًا|de cheveux blancs
+وَفَجَّرْنَا|et Nous avons fait jaillir
+عُيُونًا|des sources
+طَابَ|il est apaisé, bon
+نَفْسًا|l'âme
+أَسْمِعْ|comme il entend !
+وَأَبْصِرْ|et comme il voit !
+ضَاحِكًا|en riant
+فَتَبَسَّمَ|et il sourit
+قَوْلِهَا|ses paroles (à elle)
+مِنْهَا|d'elle, en
+خَائِفًا|craintif
+يَتَرَقَّبُ|sur ses gardes
+التُّفَّاحَ|la pomme
+نَاضِجًا|mûre
+الْجُنُودُ|les soldats
+مُنْتَصِرِينَ|victorieux
+ارْجِعِي|retourne ! (à une femme)
+رَاضِيَةً|satisfaite
+مَرْضِيَّةً|agréée
+نَجَحَ|il a réussi
+فَشَرِبُوا|et ils burent
+مِنْهُ|de lui, en
+قَلِيلًا|un peu, peu
+مِنْهُمْ|d'entre eux
+خُسْرٍ|perdition
+لَأَجْتَهِدَنَّ|je travaillerai assurément
+وَلَنَبْلُوَنَّكُمْ|et Nous vous éprouverons certes
+الْخَوْفِ|la peur
+لَتَرْكَبُنَّ|vous passerez certes
+طَبَقًا|un état
+طَبَقٍ|un état
+تُؤْثِرُونَ|vous préférez
+الْحَيَاةَ|la vie
+تَطْمَئِنُّ|ils s'apaisent
+مَرَرْتُ|je suis passé
+صَحْرَاءَ|un désert
+وَاسِعَةٍ|vaste
+وَعِنْدَهُ|et auprès de Lui
+مَفَاتِحُ|les clés de
+`;

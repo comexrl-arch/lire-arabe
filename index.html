@@ -65,8 +65,54 @@ nav.tabs .n{background:var(--red);color:#fff;border-radius:10px;padding:0 6px;fo
 .tile{background:var(--card);border-radius:14px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
 .tile .ar{font-size:64px;line-height:1.35;color:var(--ink)}
 .tile.w .ar{font-size:40px;line-height:1.6}
-.tile .pic{font-size:44px;line-height:1.1}.q .prompt .pic{font-size:96px;line-height:1}.tile b{font-weight:500}.tile .rq{font-size:13px;color:var(--lap);font-weight:500}.tile span{font-size:14px;color:var(--mut)}
+.tile .pic{font-size:44px;line-height:1.1}.pic.sc{display:block;font-size:0;line-height:0}.pic.sc svg{width:100%;height:auto;border-radius:12px;display:block}.tile .pic.sc{width:100%;max-width:220px;margin:0 auto 4px}.q .prompt .pic.sc{width:min(320px,82vw);margin:0 auto}.wsent .pic.sc{width:min(220px,60vw);margin:0 auto 6px}.q .prompt .pic{font-size:96px;line-height:1}.tile b{font-weight:500}.tile .rq{font-size:13px;color:var(--lap);font-weight:500}.tile span{font-size:14px;color:var(--mut)}
 .tile.play{outline:3px solid var(--lap)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin:0 0 14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}
+.k-known{--kc:#15803d}.k-learn{--kc:#d97706}.k-new{--kc:#94a3b8}
+.surl{display:grid;gap:10px}.surl .row2{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:10px 12px;text-align:start;width:100%}
+.surl .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--sc2);color:var(--sc);font-weight:700}
+.surl .nm b{display:block}.surl .nm span{font-size:13px;color:var(--mut)}.surl .nm .bar{height:6px;margin-top:6px}
+.surl .ar{font-size:26px;line-height:1.2}
+.star{font-size:22px;background:none;min-height:auto;padding:6px;color:var(--mut)}.star.on{color:#f59e0b}
+.mushaf{background:var(--card);border-radius:20px;padding:14px 10px;direction:rtl;text-align:center}
+.mushaf .vs{display:inline;line-height:2.6}
+.qw{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 3px 6px;cursor:pointer;border-radius:10px;padding:0 3px;font-family:inherit;background:none;color:inherit;min-height:auto}
+.qw .w{font-size:32px;line-height:1.55;color:var(--kc);font-family:'HW Naskh','Scheherazade New',serif}
+.qw .g{font-size:11px;line-height:1.15;color:var(--mut);max-width:92px;direction:ltr;font-family:system-ui,sans-serif}
+.qw.play{background:color-mix(in srgb,var(--lap) 18%,transparent)}
+.vnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--sc,var(--lap));color:var(--sc,var(--lap));font-size:13px;font-weight:700;margin:0 4px 10px;vertical-align:top;background:none;min-height:auto;padding:0}
+.vtr{direction:ltr;text-align:start;font-size:14px;color:var(--mut);margin:0 6px 14px;display:block}
+.fam{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;direction:rtl}.fam span{background:var(--bg);border-radius:8px;padding:2px 8px;font-size:13px;direction:ltr}.fam .ar-i{font-size:20px}
+.wpop.big{flex-direction:column;align-items:stretch;gap:4px}.wpop.big .top2{display:flex;align-items:center;gap:12px}
+.wd{cursor:pointer;border-radius:8px;padding:0 3px;transition:background .15s}.wd:hover,.wd.on{background:color-mix(in srgb,var(--lap) 18%,transparent)}
+.wpop{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 10px 40px rgb(0 0 0/.25);padding:14px 16px;display:flex;align-items:center;gap:14px;z-index:60;animation:popIn .2s ease-out;pointer-events:none}.wpop .x{pointer-events:auto}
+.wpop .ar{font-size:40px;line-height:1.4}.wpop b{display:block}.wpop .x{margin-inline-start:auto;font-size:22px;color:var(--mut);background:none;min-height:auto;padding:4px 8px}
+.sentence{font-size:34px;line-height:1.8;text-align:center;margin:8px 0}
+.tapnote{font-size:13px;color:var(--mut);text-align:center;margin:0 0 6px}
+.ordAns{min-height:70px;border:2px dashed color-mix(in srgb,var(--lap) 50%,transparent);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;direction:rtl;margin-bottom:12px}
+.ordBank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;margin-bottom:12px}
+.ordAns button,.ordBank button{font-family:inherit;background:var(--card);border-radius:12px;padding:4px 12px;font-size:30px;line-height:1.5;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 15%,transparent)}
+.ordBank button.used{visibility:hidden}
+.ordAns.ok{border-color:var(--ok);background:var(--okbg)}.ordAns.ko{border-color:var(--red);background:var(--kobg)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pairs .col{display:grid;gap:10px}
+.pairs button{min-height:58px;border-radius:14px;background:var(--card);border:2px solid transparent;padding:6px;font-size:16px}
+.pairs button .ar{font-size:30px;line-height:1.4}
+.pairs button.sel{border-color:var(--lap)}.pairs button.ok{background:var(--okbg);border-color:var(--ok);opacity:.6}.pairs button.ko{background:var(--kobg);border-color:var(--red)}
+.retry{display:inline-block;background:var(--kobg);color:var(--red);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;margin-bottom:6px}
+.fb{margin-top:12px;background:var(--card);border-radius:16px;padding:10px 12px}
+.daily{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--sh,var(--lap));color:#fff;border-radius:22px;padding:18px;margin-bottom:24px}
+.daily .ring{width:92px;height:92px;position:relative}.daily .ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.daily .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;line-height:1.05;text-align:center}.daily .ring b small{display:block;font-size:11px;font-weight:400;opacity:.85}
+.daily h2{margin:0 0 4px;font-size:20px;color:#fff}.daily ol{margin:0 0 10px;padding-inline-start:20px;color:rgb(255 255 255/.9);font-size:15px}.daily ol li.ok{text-decoration:line-through;opacity:.7}
+.daily .btn{background:#fff;color:var(--sh,var(--lap))}
+.quran{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:22px}.quran .bar{height:12px;border-radius:99px}.quran b{font-size:26px;color:var(--lap);white-space:nowrap}
+.uiset{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.uiset button{min-height:40px;padding:6px 14px;border-radius:10px;background:var(--card);border:2px solid transparent}.uiset button.on{border-color:var(--lap);color:var(--lap);font-weight:600}
+:root{--arz:1}.ar,.ar-i,.sentence,.ordAns button,.ordBank button{zoom:var(--arz)}
+@keyframes popIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes okPop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes koShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.opt.ok,.ordAns.ok{animation:okPop .35s}.opt.ko,.ordAns.ko,.pairs button.ko{animation:koShake .3s}#body>*,.q,.card,.daily,.secgrid>*{animation:fadeUp .28s ease-out both}.secgrid>*:nth-child(2){animation-delay:.04s}.secgrid>*:nth-child(3){animation-delay:.08s}.secgrid>*:nth-child(4){animation-delay:.12s}.secgrid>*:nth-child(5){animation-delay:.16s}.secgrid>*:nth-child(6){animation-delay:.2s}}
 .detail{background:var(--card);border-radius:16px;padding:16px;margin-top:16px}
 .forms{display:flex;flex-direction:row-reverse;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .forms div{background:var(--bg);border-radius:10px;padding:4px 14px;text-align:center}
@@ -117,7 +163,7 @@ nav.tabs .n{background:var(--red);color:#fff;border-radius:10px;padding:0 6px;fo
 .abc .m2{background:var(--lap);color:#fff}
 .done-box{background:var(--okbg);border-radius:16px;padding:18px;text-align:center}
 .done-box b{font-size:40px;display:block;color:var(--ok)}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90vw}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;max-width:90vw}
 .toast:empty{display:none}
 .hide{display:none!important}
 @media(max-width:420px){.les{grid-template-columns:60px minmax(0,1fr)}.les .st{grid-column:2}.les .g{height:56px;font-size:28px}}
@@ -155,6 +201,7 @@ body.th .q .opt.ok{border-color:var(--ok)}
 .vpal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .vpal button{min-height:64px;border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mut)}
 .vpal button .ar{font-size:40px;line-height:1.2;color:var(--ink)}.vpal button.on{background:var(--lap);color:#fff}.vpal button.on .ar{color:#fff}
+.sec-coran{--sh:#3730a3;--sc:light-dark(#3730a3,#a5b4fc);--sc2:light-dark(#e0e7ff,#1e1b4b)}
 .sec-rev{--sh:#be123c;--sc:light-dark(#be123c,#fb7185);--sc2:light-dark(#ffe4e6,#3f1420)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .chip{background:rgb(255 255 255/.14);color:#fff;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
@@ -215,6 +262,11 @@ header.top.secHead{background:var(--sh);color:#fff}
 <script src="data9.js"></script>
 <script src="data6.js"></script>
 <script src="hw.js"></script>
+<script src="scenes.js"></script>
+<script src="pics.js"></script>
+<script src="gloss.js"></script>
+<script src="quran.js"></script>
+<script src="schemes.js"></script>
 <script>{ const C = window.COURSES, i = C.findIndex(c => c.id === 'medine1'); C.unshift(C.splice(i, 1)[0]); }</script>
 <script>
 {
@@ -254,6 +306,8 @@ function mergeS(a, b) {
   for (const k of keys(a.cards, b.cards)) { const x = a.cards?.[k], y = b.cards?.[k];
     o.cards[k] = !x ? y : !y ? x : ((x.t || 0) !== (y.t || 0) ? ((x.t || 0) > (y.t || 0) ? x : y) : (x.due >= y.due ? x : y)); }
   o.days = [...new Set([...(a.days || []), ...(b.days || [])])].sort();
+  o.my = Object.assign({}, a.my || {}, b.my || {});
+  o.xp = {}; for (const k of keys(a.xp, b.xp)) o.xp[k] = Math.max(a.xp?.[k] || 0, b.xp?.[k] || 0);
   o.wipe = Math.max(a.wipe || 0, b.wipe || 0);
   return o;
 }
@@ -269,7 +323,7 @@ async function sync(force) {
       if (r.status === 404) SY.gist = null; else { if (!r.ok) throw r.status; const f = (await r.json()).files[GF]; if (f) { let t = f.content; if (f.truncated) t = await (await fetch(f.raw_url, { cache: 'no-store' })).text(); remote = JSON.parse(t); } } }
     if (remote && (S.wipe || 0) > (remote.wipe || 0)) remote = null;
     if (remote) { if ((remote.wipe || 0) > (S.wipe || 0)) S = { v: 1, lessons: {}, cards: {}, days: [], wipe: remote.wipe }; S = mergeS(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
+    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
     const w = await fetch(SY.gist ? GH + '/gists/' + SY.gist : GH + '/gists', { method: SY.gist ? 'PATCH' : 'POST', headers: H, body: SY.gist ? body : body.replace(/^\{/, '{"public":false,') });
     if (!w.ok) throw w.status; if (!SY.gist) SY.gist = (await w.json()).id;
     SY.last = Date.now(); SY.err = '';
@@ -280,12 +334,70 @@ async function sync(force) {
 addEventListener('online', () => sync());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); else if (SY.token) { clearTimeout(save.h); sync(); } });
 const markDay = () => { const t = today(); if (!S.days.includes(t)) { S.days.push(t); save(); } };
+/* Objectif du jour : des points gagnés en apprenant */
+const GOAL = 30;
+const xpToday = () => (S.xp || {})[today()] || 0;
+function addXP(n) { S.xp = S.xp || {}; const t = today(); S.xp[t] = (S.xp[t] || 0) + n; const before = S.xp[t] - n; save(); markDay(); if (before < GOAL && S.xp[t] >= GOAL) { setTimeout(() => { toast('🎯 Objectif du jour atteint, bravo Rony !'); confetti(); sfx('goal'); }, 400); } }
+/* Réglages d'affichage et de son (propres à l'appareil) */
+const UIK = 'lire-arabe.ui'; let UI = { arz: 1, snd: 1 }; try { UI = Object.assign(UI, JSON.parse(localStorage.getItem(UIK) || '{}')); } catch (e) {}
+const applyUI = () => document.documentElement.style.setProperty('--arz', UI.arz); applyUI();
+const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (e) {} applyUI(); };
+let sctx = null;
+function sfx(kind) {
+  if (!UI.snd) return;
+  try {
+    sctx = sctx || new (window.AudioContext || window.webkitAudioContext)(); if (sctx.state === 'suspended') sctx.resume();
+    const notes = { ok: [[660, 0], [880, .09]], ko: [[220, 0], [196, .12]], goal: [[523, 0], [659, .1], [784, .2], [1047, .3]], tap: [[520, 0]] }[kind] || [];
+    notes.forEach(([f, t]) => { const o = sctx.createOscillator(), g = sctx.createGain(), t0 = sctx.currentTime + t; o.type = kind === 'ko' ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(kind === 'tap' ? .05 : .12, t0 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + (kind === 'ko' ? .25 : .22)); o.connect(g); g.connect(sctx.destination); o.start(t0); o.stop(t0 + .3); });
+    if (navigator.vibrate && kind === 'ko') navigator.vibrate(60);
+  } catch (e) {}
+}
 
 const allLessons = C.flatMap(c => c.lessons.map(l => Object.assign(l, { course: c.id })));
 const lessonById = id => allLessons.find(l => l.id === id);
 const itemMap = {}; allLessons.forEach(l => l.items.forEach(it => { itemMap[it.ar] = Object.assign({ lesson: l.id }, it); }));
 const INT = [1, 2, 4, 8, 16, 32, 64];
 const dueCards = () => Object.entries(S.cards).filter(([k, c]) => c.due <= today() && itemMap[k]).map(([k]) => k);
+
+/* ---------- Toucher un mot : son sens et sa voix ---------- */
+const nrm = s => s.replace(/[\u064B-\u065F\u0670\u06E1\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/[^\u0621-\u064A]/g, '');
+const DICT = {};
+['voc1', 'voc2', 'voc3', 'grammaire', 'bases'].concat(C.map(c => c.id)).forEach(id => { const c = C.find(x => x.id === id); if (c) c.lessons.forEach(l => l.items.forEach(it => { if (it.ar && it.fr && !/\s/.test(it.ar.trim()) && l.kind !== 'letters' && l.kind !== 'forms' && l.kind !== 'write') { const k = nrm(it.ar); if (k && !DICT[k]) DICT[k] = { ar: it.ar, fr: it.fr }; } })); });
+(window.GLOSS_TXT || '').trim().split('\n').forEach(line => { const [ar, fr] = line.split('|'); if (ar && fr) { const k = nrm(ar); if (!DICT[k]) DICT[k] = { ar, fr }; } });
+const PFX = [['وال', 'et le/la'], ['فال', 'et le/la'], ['بال', 'avec / par le'], ['كال', 'comme le'], ['لل', 'pour le'], ['ال', 'le/la'], ['و', 'et'], ['ف', 'et, alors'], ['ب', 'avec, par'], ['ل', 'pour, à'], ['ك', 'comme'], ['س', '(futur)']];
+const SFX = [['هما', 'leur (à eux deux)'], ['كم', 'votre'], ['هم', 'leur'], ['هن', 'leur (f.)'], ['ها', 'sa / la (elle)'], ['نا', 'notre / nous'], ['ه', 'son / le'], ['ك', 'ton / te'], ['ي', 'mon / me']];
+function lookup(w) {
+  const n = nrm(w); if (!n) return null; if (DICT[n]) return DICT[n];
+  for (const [p, pf] of PFX) if (n.startsWith(p) && n.length > p.length + 1) {
+    const r = n.slice(p.length), d = DICT[r] || (p === 'لل' && DICT['ال' + r]) || (p.endsWith('ال') && DICT[r]);
+    if (d) return { ar: w, fr: (p === 'ال' ? '' : pf + ' ') + d.fr, part: true };
+  }
+  for (const [p, pf] of [['', '']].concat(PFX)) { const b = p && n.startsWith(p) ? n.slice(p.length) : p ? null : n; if (!b) continue;
+    for (const [x, xf] of SFX) if (b.endsWith(x) && b.length > x.length + 1) { const r = b.slice(0, -x.length), d = DICT[r] || DICT[r.replace(/ت$/, 'ة')] || DICT['ال' + r]; if (d) return { ar: w, fr: (pf ? pf + ' ' : '') + d.fr.replace(/^(le|la|les|l')\s?/, '') + ' + ' + xf, part: true }; } }
+  return null;
+}
+const arWords = t => esc(t).split(/(\s+)/).map(w => /\S/.test(w) && /[\u0600-\u06FF]/.test(w) ? `<span class="wd" data-wd="${w}">${w}</span>` : w).join('');
+function showWord(el) {
+  document.querySelectorAll('.wd.on').forEach(x => x.classList.remove('on')); el.classList.add('on');
+  const w = el.dataset.wd.replace(/[؟!،.:«»]/g, ''), d = lookup(w);
+  let p = $('#wpop'); if (!p) { p = document.createElement('div'); p.id = 'wpop'; document.body.appendChild(p); }
+  p.className = 'wpop'; p.innerHTML = `<span class="ar" lang="ar">${esc(w)}</span><div>${d ? `<b>${esc(d.fr)}</b>` : '<b>Mot non répertorié</b><span class="note">Écoute-le et regarde la traduction de la phrase.</span>'}</div><button class="x" aria-label="Fermer">×</button>`;
+  clearTimeout(showWord.h); showWord.h = setTimeout(() => p.remove(), 6000);
+  speak(w);
+}
+document.addEventListener('click', e => {
+  const w = e.target.closest('.wd'); if (w) { e.stopPropagation(); e.preventDefault(); showWord(w); return; }
+  const qw = e.target.closest('[data-qw]'); if (qw) { e.stopPropagation(); e.preventDefault(); playSura.tok = null; if ($('#wpop')) $('#wpop').remove(); showQWord(qw); return; }
+  if ($('#wpop')) $('#wpop').remove();
+}, true);
+
+/* ---------- Part du Coran comprise (mots du vocabulaire appris) ---------- */
+const QWORDS = 77430;
+function quranPct() {
+  const v = C.filter(c => c.id.startsWith('voc')).flatMap(c => c.lessons.flatMap(l => l.items));
+  const known = v.filter(it => S.cards[it.ar]).reduce((s, it) => s + (it.n || 0), 0), all = v.reduce((s, it) => s + (it.n || 0), 0);
+  return { pct: Math.round(known / QWORDS * 100), max: Math.round(all / QWORDS * 100), words: v.filter(it => S.cards[it.ar]).length, total: v.length };
+}
 
 /* ---------- Audio : voix de référence ---------- */
 let ctts = null;
@@ -417,13 +529,14 @@ function recognize(key, row) {
 /* ---------- Navigation ---------- */
 let V = { view: 'parcours', lesson: null, step: 0 };
 const go = (patch) => { V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0); };
-function route() { const h = location.hash.slice(1); if (['parcours', 'reviser', 'progres'].includes(h)) go({ view: h, lesson: null, sec: h === 'parcours' ? V.sec : null }); }
+function route() { const h = location.hash.slice(1); if (h !== 'reviser') V.session = false; if (['parcours', 'reviser', 'progres'].includes(h)) go({ view: h, lesson: null, sec: h === 'parcours' ? V.sec : null }); }
 addEventListener('hashchange', route);
 
 function unlocked(l) {
   const ls = C.find(c => c.id === l.course).lessons, i = ls.indexOf(l);
   return true; /* niveau intermédiaire : tout est ouvert, les bases servent de révision */
 }
+function nextSessionLesson() { for (const k of Object.keys(S.my || {}).sort((a, b) => (S.my[a] - S.my[b]))) { if (!window.QURAN || !QURAN.q[k]) continue; const l = suraLesson(+k); if (l.items.length) return l; } return nextLesson(); }
 function nextLesson() { return allLessons.find(l => l.course !== 'bases' && !S.lessons[l.id]?.done) || allLessons.find(l => !S.lessons[l.id]?.done) || allLessons[0]; }
 
 function render() {
@@ -439,6 +552,7 @@ function render() {
 }
 
 const SECS = [
+  { id: 'coran', em: '🌙', bg: 'ق', name: 'Lire le Coran', ds: 'Fatiha et Juz Amma, mot à mot, en couleurs', test: c => c === 'sourates', tab: () => '' },
   { id: 'medine', em: '📖', bg: 'م', name: 'Méthode de Médine', ds: 'Le livre, leçon par leçon, avec images', test: c => c.startsWith('medine'), tab: i => 'Tome ' + (i + 1) },
   { id: 'vocab', em: '🗂️', bg: 'ك', name: 'Vocabulaire du Coran', ds: 'Les 300 mots les plus fréquents, en 3 niveaux', test: c => c.startsWith('voc'), tab: i => 'Niveau ' + (i + 1) },
   { id: 'gram', em: '🧩', bg: 'ن', name: 'Grammaire du Coran', ds: 'Les structures de chaque verset', test: c => c === 'grammaire', tab: () => '' },
@@ -449,18 +563,15 @@ const secOf = cid => SECS.find(x => x.test(cid)) || SECS[0];
 const secCourses = sc => C.filter(c => sc.test(c.id));
 const secLessons = sc => secCourses(sc).flatMap(c => c.lessons);
 function renderHome() {
-  const n = nextLesson(), started = Object.keys(S.lessons).length, st = streak(), d = dueCards().length;
+  const n = nextSessionLesson(), started = Object.keys(S.lessons).length, st = streak(), d = dueCards().length;
   const doneAll = allLessons.filter(l => S.lessons[l.id]?.done).length;
   const h = new Date().getHours(), hi = h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour';
   const nsc = secOf(n.course);
   app.innerHTML = `
   <header class="top homeHead"><div class="in"><div class="hello">${hi} Rony 👋</div><h1>Lire l’arabe</h1>
     <div class="chips"><span class="chip">🔥 ${st} jour${st > 1 ? 's' : ''}</span><span class="chip">⭐ ${doneAll} leçon${doneAll > 1 ? 's' : ''} réussie${doneAll > 1 ? 's' : ''}</span><span class="chip">🔁 ${d} à réviser</span></div></div></header>
-  <section class="hero sec-${nsc.id}">
-    <div><small>${started ? 'On continue ? · ' + esc(nsc.name) : 'Pour commencer · ' + esc(nsc.name)}</small><h2>${esc(n.title)}</h2>
-    <button class="btn ghost" data-open="${n.id}" style="background:#fff;color:var(--sh)">▶ ${started ? 'Continuer' : 'Commencer'}</button></div>
-    <div class="ar" aria-hidden="true">${esc(n.glyph)}</div>
-  </section>
+  ${dailyCard(n, nsc, d)}
+  ${(() => { const q = quranPct(); return `<a class="quran" href="#progres" style="display:block;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span>📖 Mots du Coran que tu reconnais</span><b>${q.pct} %</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></div><span class="note">${q.words} mots fréquents appris sur ${q.total}. Les 300 couvrent ${q.max} % du texte.</span></a>`; })()}
   <h2 class="ttl">Tes parcours</h2>
   <div class="secgrid">
   ${SECS.map(sc => { const ls = secLessons(sc), dn = ls.filter(l => S.lessons[l.id]?.done).length, pc = ls.length ? Math.round(dn / ls.length * 100) : 0;
@@ -469,7 +580,78 @@ function renderHome() {
   </div>
   <p class="note" style="margin-top:24px">Ta progression est enregistrée sur cet appareil.</p>`;
 }
+function dailyCard(n, nsc, d) {
+  const x = xpToday(), pc = Math.min(1, x / GOAL), C2 = 2 * Math.PI * 40, st = streak();
+  const lessonDone = S.lessons[n.id]?.done, revDone = !d;
+  return `<section class="daily sec-${nsc.id}">
+    <div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgb(255 255 255/.25)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2 * (1 - pc)}"/></svg><b>${x >= GOAL ? '🎯' : x}<small>${x >= GOAL ? 'objectif atteint' : 'sur ' + GOAL + ' pts'}</small></b></div>
+    <div><h2>Ta séance du jour</h2><ol>${d ? `<li>Réviser ${d} carte${d > 1 ? 's' : ''} (2 min)</li>` : '<li class="ok">Révisions à jour</li>'}<li>${esc(n.title)} <span style="opacity:.8">· ${esc(nsc.name)}</span></li></ol>
+    <button class="btn" data-a="session">▶ ${x ? 'Continuer la séance' : 'Commencer la séance'}</button>
+    <div style="font-size:13px;opacity:.85;margin-top:8px">🔥 ${st} jour${st > 1 ? 's' : ''} de suite</div></div>
+  </section>`;
+}
+/* ---------- Lire le Coran en couleurs ---------- */
+const QD = window.QURAN || { lem: [], q: {}, rt: {}, names: {} };
+const SURS = Object.keys(QD.q).map(Number).sort((a, b) => a - b);
+const lemSt = (i, wt) => { const L = QD.lem[i]; const key = L ? L[0] : wt && (lookup(wt) || {}).ar; if (!key) return 'k-new'; const c = S.cards[key]; return !c ? 'k-new' : c.box >= 1 ? 'k-known' : 'k-learn'; };
+function suraStats(s) { let n = 0, k = 0, g = 0; QD.q[s].forEach(([ws]) => ws.forEach(w => { n++; const t = lemSt(w[2], w[0]); if (t === 'k-known') k++; else if (t === 'k-learn') g++; })); return { n, k, g, pct: n ? Math.round(k / n * 100) : 0 }; }
+const audf = (s, a, w) => [s, a, w].map(x => String(x).padStart(3, '0')).join('_');
+function suraLesson(s) {
+  const seen = new Set(), items = [];
+  QD.q[s].forEach(([ws], ai) => ws.forEach((w, wi) => { const L = QD.lem[w[2]]; if (!L || seen.has(w[2]) || !L[1]) return; seen.add(w[2]); if (S.cards[L[0]]) return; items.push({ idx: w[2], L, f: audf(s, ai + 1, wi + 1), w: w[0] }); }));
+  items.sort((a, b) => b.L[3] - a.L[3]);
+  const pick = items.slice(0, 10).map(x => { if (!AUD[x.L[0]]) AUD[x.L[0]] = [x.f]; return { ar: x.L[0], tr: x.L[5], fr: x.L[1], n: x.L[3], heard: x.w }; });
+  const nm = QD.names[s] || [s, ''], c = C.find(x => x.id === 'sourates');
+  const l = { id: 'su-' + s, title: 'Mots de ' + nm[0], glyph: (QD.q[s][0][0][0] || [''])[0], kind: 'vocab', course: 'sourates', items: pick, rest: items.length - pick.length,
+    intro: ['Voici les mots de <b>' + nm[0] + '</b> que tu ne connais pas encore, les plus fréquents du Coran d’abord.', 'Le nombre sous chaque mot dit combien de fois il revient dans le Coran. Tu entends le vrai récitateur, à l’endroit exact de la sourate.', 'Réussis le quiz : ces mots passent en <b>orange</b> dans la sourate, puis en <b>vert</b> quand tu les as révisés.'] };
+  const old = c.lessons.findIndex(x => x.id === l.id); if (old >= 0) c.lessons[old] = l; else c.lessons.push(l);
+  const k = allLessons.findIndex(x => x.id === l.id); if (k >= 0) allLessons[k] = l; else allLessons.push(l);
+  return l;
+}
+function renderCoran() {
+  const my = S.my || {}, mine = SURS.filter(s => my[s]), rest = SURS.filter(s => !my[s]);
+  const row = s => { const st = suraStats(s), nm = QD.names[s] || ['', '']; return `<div style="position:relative"><button class="row2" data-sura="${s}"><span class="num">${s}</span><span class="nm"><b>${esc(nm[0])}</b><span>${esc(nm[1])} · ${QD.q[s].length} versets · ${st.pct} % des mots connus</span><span class="bar"><i style="width:${st.pct}%;background:#15803d"></i></span></span><span style="width:34px"></span></button><button class="star ${my[s] ? 'on' : ''}" data-my="${s}" aria-label="Je la récite" style="position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%)">${my[s] ? '★' : '☆'}</button></div>`; };
+  app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Accueil</button><h1>🌙 Lire le Coran</h1><p>La Fatiha et le Juz Amma, mot à mot</p></div></header>
+  <div class="legend"><span><i style="background:#15803d"></i>connu</span><span><i style="background:#d97706"></i>en cours</span><span><i style="background:#94a3b8"></i>pas encore</span></div>
+  <p class="note">Touche ☆ pour les sourates que tu récites : elles passent en haut, et l’appli t’apprend leurs mots en premier.</p>
+  ${mine.length ? `<h2 class="ttl">⭐ Mes sourates</h2><div class="surl">${mine.map(row).join('')}</div>` : ''}
+  <h2 class="ttl" style="margin-top:20px">${mine.length ? 'Les autres sourates' : 'Toutes les sourates'}</h2><div class="surl">${rest.map(row).join('')}</div>
+  <h2 class="ttl" style="margin-top:20px">Pour aller plus loin</h2><div class="surl"><button class="row2" data-open="g-schemes"><span class="num">ف</span><span class="nm"><b>Racines et schèmes</b><span>Deviner le sens d’un mot jamais vu</span></span><span></span></button></div></div>`;
+}
+function renderSura() {
+  const s = V.sura, nm = QD.names[s] || ['', ''], st = suraStats(s), gm = UI.gm ?? 1, lesson = suraLesson(s);
+  const gloss = (w, k) => { const L = QD.lem[w[2]], f = L && L[1] ? L[1] : (lookup(w[0]) || {}).fr; if (!f) return ''; if (gm === 0 || (gm === 1 && k === 'k-known')) return ''; return `<span class="g">${esc(f.split(/[,;]/)[0])}</span>`; };
+  app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="coranlist">${I.back} Lire le Coran</button><h1>${esc(nm[0])}</h1><p>${esc(nm[1])} · ${st.pct} % des mots connus${st.g ? ', ' + st.g + ' en cours' : ''}</p></div></header>
+  <div class="legend"><span><i style="background:#15803d"></i>connu</span><span><i style="background:#d97706"></i>en cours</span><span><i style="background:#94a3b8"></i>pas encore</span></div>
+  <div class="row" style="margin-bottom:12px"><button class="btn" data-a="playsura">${I.spk} Écouter</button>${lesson.items.length ? `<button class="btn ghost" data-open="${lesson.id}">📚 Apprendre ses mots (${lesson.items.length + lesson.rest})</button>` : '<span class="note">🎉 Tous ses mots sont appris ou en cours.</span>'}</div>
+  <div class="uiset"><span>Sens sous les mots :</span>${[[2, 'Tous'], [1, 'Mots pas encore connus'], [0, 'Aucun']].map(([v, n]) => `<button data-gm="${v}" class="${gm == v ? 'on' : ''}">${n}</button>`).join('')}</div>
+  <p class="tapnote">Touche un mot pour son sens, sa racine et sa voix. Touche le numéro d’un verset pour l’écouter.</p>
+  <div class="mushaf" lang="ar">${QD.q[s].map(([ws, trd], ai) => `<span class="vs">${ws.map((w, wi) => { const k = lemSt(w[2], w[0]); return `<button class="qw ${k}" data-qw="${s}:${ai + 1}:${wi + 1}"><span class="w">${esc(w[0])}</span>${gloss(w, k)}</button>`; }).join('')}<button class="vnum" data-qv="${ai + 1}">${ai + 1}</button></span><span class="vtr">${ai + 1}. ${esc(trd)}</span>`).join('')}</div>
+  <p class="note" style="margin-top:12px">Traduction des versets : Muhammad Hamidullah (révisée). Analyse des mots : Quranic Arabic Corpus. Récitation mot à mot : Quran.com.</p></div>`;
+}
+function showQWord(el) {
+  const [s, a, w] = el.dataset.qw.split(':').map(Number), W = QD.q[s][a - 1][0][w - 1], L = QD.lem[W[2]];
+  document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play')); el.classList.add('play');
+  const fam = L && L[2] ? (QD.rt[L[2]] || []).filter(i => i !== W[2]).map(i => QD.lem[i]).filter(Boolean).sort((x, y) => (!!y[1] - !!x[1]) || y[3] - x[3]) : [];
+  const st = { 'k-known': '✓ connu', 'k-learn': 'en cours', 'k-new': 'pas encore appris' }[lemSt(W[2], W[0])], lf = L && L[1] ? L[1] : (lookup(W[0]) || {}).fr;
+  let p = $('#wpop'); if (!p) { p = document.createElement('div'); p.id = 'wpop'; document.body.appendChild(p); }
+  p.className = 'wpop big';
+  p.innerHTML = `<div class="top2"><span class="ar" lang="ar" style="font-family:'HW Naskh',serif">${esc(W[0])}</span><div><b>${lf ? esc((W[3] ? W[3] + ' + ' : '') + lf + (W[4] ? ' + ' + W[4] : '')) : 'Mot outil'}</b><span class="note">${esc(W[1] || '')} · ${st}${L ? ' · ' + L[3] + ' fois dans le Coran' : ''}</span></div><button class="x" aria-label="Fermer">×</button></div>
+    ${L && L[2] ? `<div class="note">Racine <span class="ar-i" style="font-size:20px">${esc(L[2].split('').join(' '))}</span>${fam.length ? ' · la même famille :' : ''}</div>${fam.length ? `<div class="fam">${fam.slice(0, 6).map(f => `<span><span class="ar-i">${esc(f[0])}</span> ${f[1] ? esc(f[1].split(',')[0]) : ''} <small>×${f[3]}</small></span>`).join('')}</div>` : ''}` : ''}`;
+  clearTimeout(showWord.h); showWord.h = setTimeout(() => p.remove(), 9000);
+  playFiles([audf(s, a, w)]).catch(() => speak(W[0])).finally(() => el.classList.remove('play'));
+}
+async function playSura(from = 1) {
+  const s = V.sura, stop = playSura.tok = {};
+  for (let a = from; a <= QD.q[s].length; a++) for (let w = 1; w <= QD.q[s][a - 1][0].length; w++) {
+    if (playSura.tok !== stop || V.sura !== s) return;
+    const el = document.querySelector(`[data-qw="${s}:${a}:${w}"]`); document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play')); el && el.classList.add('play'); el && el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    try { await playFiles([audf(s, a, w)]); } catch (e) { await speak(QD.q[s][a - 1][0][w - 1][0]); }
+  }
+  document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play'));
+}
 function renderSection() {
+  if (V.sec === 'coran') return V.sura ? renderSura() : renderCoran();
   const sc = SECS.find(x => x.id === V.sec), cs = secCourses(sc);
   let ci = Math.min(V.sub ?? -1, cs.length - 1);
   if (ci < 0) { ci = Math.max(0, cs.findIndex(c => c.lessons.some(l => !S.lessons[l.id]?.done))); }
@@ -505,7 +687,7 @@ function renderWrite(l) {
   if (l.mode === 'vowel') return writeVowel(l, el, it, head);
   const prompt = l.mode === 'letter' ? `<div class="wq">Écris la lettre <b>${esc(it.tr)}</b></div>`
     : l.mode === 'word' ? `<div class="wq">Écris <b>${esc(it.tr)}</b> · ${esc(it.fr)}</div>`
-    : `<div class="wsent">${it.pic ? `<div style="font-size:44px">${it.pic}</div>` : ''}<div class="ar">${esc(it.before)} <span class="blank"></span></div><div class="note">${esc(it.fr)}</div></div>`;
+    : `<div class="wsent">${it.pic ? (typeof it.pic === 'object' ? picHTML(it.pic) : `<div style="font-size:44px">${it.pic}</div>`) : ''}<div class="ar">${esc(it.before)} <span class="blank"></span></div><div class="note">${esc(it.fr)}</div></div>`;
   el.innerHTML = head + prompt + `<div class="pad" id="pad"><div class="model ${WQ.model ? '' : 'hide'}" style="font-size:${l.mode === 'letter' ? 220 : 130}px">${esc(it.w)}</div><canvas id="cv"></canvas></div>
     <div class="row" style="margin-top:10px"><button class="btn ghost" data-w="undo">↶ Annuler</button><button class="btn ghost" data-w="clear">Effacer</button><button class="btn ghost" data-w="model">👁 Modèle</button><button class="btn" data-w="check" style="margin-inline-start:auto">Vérifier</button></div><div id="wres"></div>`;
   const cv = $('#cv'), pad = $('#pad'), dpr = devicePixelRatio || 1, r = pad.getBoundingClientRect();
@@ -530,7 +712,7 @@ function renderWrite(l) {
       if (cands.length < 4) cands = [it.w, ...shuffle([...new Set(l.items.filter(x => x.w !== it.w).map(x => x.w))]).slice(0, 5)];
       const rk = HW.rank(HW.fromStrokes(WQ.strokes), cands);
       const good = rk[0].t === it.w || (l.mode === 'letter' && rk[1]?.t === it.w && rk[1].s - rk[0].s < 0.25);
-      if (!WQ.tried) { WQ.tried = true; if (good) WQ.ok++; }
+      if (!WQ.tried) { WQ.tried = true; if (good) { WQ.ok++; addXP(2); } } sfx(good ? 'ok' : 'ko');
       b.disabled = false;
       $('#wres').innerHTML = `<div class="wres ${good ? 'ok' : 'ko'}"><span class="ar">${esc(it.w)}</span><div>${good ? '<b>✓ Bien écrit !</b>' : `<b>Pas tout à fait.</b><br>On dirait plutôt <span class="ar-i">${esc(rk[0].t)}</span>\u200E. Voici le modèle.`}${l.mode === 'gap' ? `<div class="note" style="margin-top:4px">${esc(it.ar)}</div>` : ''}</div></div>
         <div class="row">${good ? '' : '<button class="btn ghost" data-w="clear">Réessayer</button>'}<button class="btn" data-w="next">Suivant</button></div>`;
@@ -601,7 +783,7 @@ function stepListen(l, el) {
   }
   const words = l.kind !== 'letters' && l.kind !== 'forms';
   el.innerHTML = `${l.full ? '<p class="detail" style="margin-top:0">Les cases marquées <b>récitation</b> sont lues par un vrai récitateur, avec leur terminaison (audio de Quran.com). Les autres sont lues par la voix de synthèse, qui coupe la fin du mot : pour celles-là, fie-toi à l’écriture pour <b>-oun, -an, -in, -ou, -a, -i</b>.</p>' : ''}<p class="note">Touche une ${words ? 'case' : 'lettre'} pour l’entendre${l.kind === 'letters' ? ' et voir sa prononciation' : ''}.</p>
-  <div class="grid">${l.items.map((it, i) => `<button class="tile ${words && it.ar.length > 2 ? 'w' : ''}" data-i="${i}">${it.pic ? `<span class="pic" aria-hidden="true">${it.pic}</span>` : ''}<span class="ar" lang="ar">${esc(it.ar)}</span><b>${esc(it.tr)}</b>${it.fr && words ? `<span>${esc(it.fr)}</span>` : ''}${it.heard ? `<span>entendu : <span class="ar-i">${esc(it.heard)}</span></span>` : ''}${it.n ? `<span>${it.n.toLocaleString('fr-FR')} fois</span>` : ''}${AUD[it.ar] ? '<span class="rq">récitation</span>' : ''}</button>`).join('')}</div>
+  <div class="grid">${l.items.map((it, i) => `<button class="tile ${words && it.ar.length > 2 ? 'w' : ''}" data-i="${i}">${picHTML(it.pic)}<span class="ar" lang="ar">${esc(it.ar)}</span><b>${esc(it.tr)}</b>${it.fr && words ? `<span>${esc(it.fr)}</span>` : ''}${it.heard ? `<span>entendu : <span class="ar-i">${esc(it.heard)}</span></span>` : ''}${it.n ? `<span>${it.n.toLocaleString('fr-FR')} fois</span>` : ''}${AUD[it.ar] ? '<span class="rq">récitation</span>' : ''}</button>`).join('')}</div>
   <div id="det"></div>
   <div class="row"><button class="btn" data-step="2">S’entraîner à prononcer</button></div>`;
   el.onclick = e => {
@@ -626,7 +808,7 @@ function showDetail(l, it) {
   } else if (l.kind === 'forms') {
     const n = ['isolée', 'début', 'milieu', 'fin'];
     d.innerHTML = `<div class="detail"><h3>${esc(it.tr)}</h3><div class="forms">${it.forms.map((a, i) => `<div><span class="ar">${esc(a)}</span><small>${it.nc ? ['isolée', 'fin'][i] : n[i]}</small></div>`).join('')}</div><p class="note">${esc(it.fr)}</p></div>`;
-  } else d.innerHTML = `<div class="detail"><div class="ex"><span class="ar" lang="ar" style="font-size:56px">${esc(it.ar)}</span><span><b>${esc(it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.fr)}</span>` : ''}</span><button class="btn ghost" data-say="${esc(it.say || it.ar)}" data-slow="1">${I.slow} Lentement</button></div></div>`;
+  } else d.innerHTML = `${/\s/.test(it.ar.trim()) ? '<p class="tapnote">Touche un mot pour voir son sens.</p>' : ''}<div class="detail"><div class="ex"><span class="ar" lang="ar" style="font-size:${/\s/.test(it.ar.trim()) ? 40 : 56}px;line-height:1.7">${arWords(it.ar)}</span><span><b>${esc(it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.fr)}</span>` : ''}</span><button class="btn ghost" data-say="${esc(it.say || it.ar)}" data-slow="1">${I.slow} Lentement</button></div></div>`;
 }
 function stepSay(l, el) {
   const list = l.kind === 'verse' ? l.verses.map(v => ({ ar: v[0], tr: v[1] })).concat(l.items) : l.items;
@@ -651,52 +833,105 @@ function makeQuiz(l) {
   const uniq = (arr, f) => [...new Map(arr.map(x => [f(x), x])).values()];
   const items = shuffle(l.items).slice(0, 10);
   while (items.length < 8) items.push(l.items[items.length % l.items.length]);
-  return items.map((it, n) => {
+  const qs = items.map((it, n) => {
     let type = ['listen', 'read', 'mean'][n % 3];
     if (type === 'mean' && (!it.fr || l.kind === 'forms')) type = 'read';
     if (l.kind === 'forms') type = n % 2 ? 'form' : 'read';
     if (l.full && type === 'listen' && !AUD[it.ar]) type = 'read';
     if (type === 'listen' && it.heard) type = 'read';
     if (it.pic && n % 4 === 0) type = 'pic';
+    const nw = it.ar.trim().split(/\s+/).length;
+    if (type !== 'pic' && n % 4 === 2 && nw >= 3 && nw <= 7 && it.fr && !['letters', 'forms', 'syll', 'verse', 'write'].includes(l.kind)) return { it, type: 'order', words: it.ar.trim().split(/\s+/) };
     const field = type === 'listen' || type === 'pic' ? 'ar' : type === 'mean' ? 'fr' : 'tr';
     const others = shuffle(uniq(pool.filter(p => p[field] && p[field] !== it[field]), p => p[field])).slice(0, 3);
     const form = type === 'form' ? it.forms[1 + Math.floor(Math.random() * (it.forms.length - 1))] : null;
     return { it, type, form, opts: shuffle([it, ...others]), field: type === 'form' ? 'tr' : field };
   });
+  const pp = uniq(l.items.filter(x => x.fr && x.ar.length <= 28 && !['letters', 'forms', 'syll'].includes(l.kind)), x => x.fr);
+  if (pp.length >= 4) qs.splice(Math.min(4, qs.length), 0, { type: 'pairs', it: pp[0], set: shuffle(pp).slice(0, 4) });
+  return qs;
 }
 let Q = null;
+function quizAnswered(l, el, q, right) {
+  if (!q.retry) { if (right) { Q.ok++; addXP(2); } }
+  sfx(right ? 'ok' : 'ko');
+  if (!right && !q.retry) { const c = Object.assign({}, q, { retry: true }); if (c.opts) c.opts = shuffle(c.opts); if (c.set) c.set = shuffle(c.set); Q.qs.push(c); }
+  const fb = q.type === 'pairs' ? '' : `<div class="fb"><p class="tapnote">${right ? '✓ Bravo !' : 'La bonne réponse :'} touche un mot pour voir son sens.</p><div class="sentence ar" lang="ar">${arWords(q.it.ar)}</div><div class="note">${esc(q.it.tr || '')}${q.it.fr ? ' · ' + esc(q.it.fr) : ''}</div></div>`;
+  $('#qfb').innerHTML = fb + (!right && !q.retry ? '<p class="note" style="margin-top:8px">↻ Cette question reviendra à la fin.</p>' : '');
+  $('#nx').classList.remove('hide'); $('#nx').focus();
+}
 function stepQuiz(l, el) {
-  if (!Q || Q.l !== l.id) Q = { l: l.id, qs: makeQuiz(l), i: 0, ok: 0, ans: null };
+  if (!Q || Q.l !== l.id) { const qs = makeQuiz(l); Q = { l: l.id, qs, base: qs.length, i: 0, ok: 0, ans: null }; }
   if (Q.i >= Q.qs.length) return quizEnd(l, el);
   const q = Q.qs[Q.i], big = q.it.ar.length > 3;
-  const prompt = q.type === 'pic' ? `<span class="pic" aria-hidden="true">${q.it.pic}</span>` : q.type === 'listen' ? `<button class="btn" data-a="play" style="min-height:70px;padding:0 28px">${I.spk} Écouter</button>`
+  const head = `<div class="note">${q.retry ? '<span class="retry">↻ À revoir</span><br>' : ''}Question ${Math.min(Q.i + 1, Q.qs.length)} sur ${Q.qs.length}</div><div class="bar"><i style="width:${Q.i / Q.qs.length * 100}%"></i></div>`;
+  const tail = `<div id="qfb"></div><div class="row" style="justify-content:center"><button class="btn hide" id="nx">Suivant</button></div>`;
+  if (q.type === 'order') {
+    const bank = q.bank || (q.bank = shuffle(q.words.map((w, k) => ({ w, k }))));
+    if (JSON.stringify(bank.map(x => x.k)) === JSON.stringify(q.words.map((_, k) => k)) && bank.length > 1) bank.reverse();
+    let ans = [];
+    el.innerHTML = `<div class="q">${head}<h2>Remets les mots dans l’ordre</h2><p style="margin:-4px 0 12px">${esc(q.it.fr)}</p>
+      <div class="ordAns" id="oa" lang="ar"></div><div class="ordBank" lang="ar">${bank.map((x, j) => `<button class="ar" data-b="${j}">${esc(x.w)}</button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="btn" id="ochk" disabled>Vérifier</button></div>${tail}</div>`;
+    const paint = () => { $('#oa').innerHTML = ans.map((j, m) => `<button class="ar" data-a2="${m}">${esc(bank[j].w)}</button>`).join(''); el.querySelectorAll('[data-b]').forEach(b => b.classList.toggle('used', ans.includes(+b.dataset.b))); $('#ochk').disabled = ans.length !== bank.length; };
+    el.onclick = e => {
+      if (Q.ans !== null) { if (e.target.closest('#nx')) { Q.i++; Q.ans = null; stepQuiz(l, el); } return; }
+      const b = e.target.closest('[data-b]'); if (b && !ans.includes(+b.dataset.b)) { ans.push(+b.dataset.b); sfx('tap'); paint(); return; }
+      const r = e.target.closest('[data-a2]'); if (r) { ans.splice(+r.dataset.a2, 1); paint(); return; }
+      if (e.target.closest('#ochk')) {
+        Q.ans = 1; const right = ans.map(j => bank[j].w).join(' ') === q.words.join(' ');
+        $('#oa').classList.add(right ? 'ok' : 'ko'); $('#ochk').classList.add('hide'); speak(q.it.say || q.it.ar);
+        quizAnswered(l, el, q, right);
+      }
+    };
+    return;
+  }
+  if (q.type === 'pairs') {
+    const L2 = q.set, R2 = q.r || (q.r = shuffle(q.set)); let sel = null, miss = 0, found = 0;
+    el.innerHTML = `<div class="q">${head}<h2>Relie chaque mot à son sens</h2>
+      <div class="pairs"><div class="col">${L2.map((x, j) => `<button data-pl="${j}"><span class="ar">${esc(x.ar)}</span></button>`).join('')}</div>
+      <div class="col">${R2.map((x, j) => `<button data-pr="${j}">${esc(x.fr)}</button>`).join('')}</div></div>${tail}</div>`;
+    el.onclick = e => {
+      if (e.target.closest('#nx')) { Q.i++; Q.ans = null; stepQuiz(l, el); return; }
+      if (Q.ans !== null) return;
+      const a = e.target.closest('[data-pl]'), b = e.target.closest('[data-pr]');
+      if (a && !a.classList.contains('ok')) { el.querySelectorAll('[data-pl]').forEach(x => x.classList.remove('sel')); a.classList.add('sel'); sel = +a.dataset.pl; speak(L2[sel].say || L2[sel].ar); return; }
+      if (b && sel !== null && !b.classList.contains('ok')) {
+        const A = el.querySelector(`[data-pl="${sel}"]`);
+        if (R2[+b.dataset.pr] === L2[sel]) { A.classList.remove('sel'); A.classList.add('ok'); b.classList.add('ok'); sel = null; found++; sfx('tap');
+          if (found === L2.length) { Q.ans = 1; quizAnswered(l, el, q, miss === 0); }
+        } else { miss++; b.classList.add('ko'); sfx('ko'); setTimeout(() => b.classList.remove('ko'), 450); }
+      }
+    };
+    return;
+  }
+  const prompt = q.type === 'pic' ? picHTML(q.it.pic) : q.type === 'listen' ? `<button class="btn" data-a="play" style="min-height:70px;padding:0 28px">${I.spk} Écouter</button>`
     : `<span class="ar ${big ? 'w' : ''}" lang="ar">${esc(q.form || q.it.ar)}</span>`;
   const ask = { listen: 'Qu’as-tu entendu ?', read: 'Comment se lit ceci ?', mean: l.kind === 'letters' ? 'Quel son fait cette lettre ?' : 'Que veut dire ce mot ?', form: 'Quelle est cette lettre ?', pic: 'Quelle phrase correspond à l’image ?' }[q.type];
-  el.innerHTML = `<div class="q"><div class="note">Question ${Q.i + 1} sur ${Q.qs.length}</div><div class="bar"><i style="width:${Q.i / Q.qs.length * 100}%"></i></div>
+  el.innerHTML = `<div class="q">${head}
     <h2>${ask}</h2><div class="prompt">${prompt}</div>
-    <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-o="${k}">${q.field === 'ar' ? `<span class="ar">${esc(o.ar)}</span>` : esc(o[q.field])}</button>`).join('')}</div>
-    <div class="row" style="justify-content:center"><button class="btn hide" id="nx">Suivant</button></div></div>`;
+    <div class="opts">${q.opts.map((o, k) => `<button class="opt" data-o="${k}">${q.field === 'ar' ? `<span class="ar">${esc(o.ar)}</span>` : esc(o[q.field])}</button>`).join('')}</div>${tail}</div>`;
   if (q.type === 'listen') setTimeout(() => speak(q.it.say || q.it.ar), 250);
   el.onclick = e => {
     if (e.target.closest('[data-a=play]')) speak(q.it.say || q.it.ar);
     const o = e.target.closest('[data-o]');
     if (o && Q.ans === null) {
-      Q.ans = +o.dataset.o; const right = q.opts[Q.ans] === q.it; if (right) Q.ok++;
+      Q.ans = +o.dataset.o; const right = q.opts[Q.ans] === q.it;
       el.querySelectorAll('.opt').forEach((b, k) => { if (q.opts[k] === q.it) b.classList.add('ok'); else if (k === Q.ans) b.classList.add('ko'); });
       if (q.type !== 'listen') speak(q.it.say || q.it.ar);
-      $('#nx').classList.remove('hide'); $('#nx').focus();
+      quizAnswered(l, el, q, right);
     }
     if (e.target.closest('#nx')) { Q.i++; Q.ans = null; stepQuiz(l, el); }
   };
 }
 function quizEnd(l, el) {
-  const pct = Math.round(Q.ok / Q.qs.length * 100), pass = pct >= 70, s = S.lessons[l.id];
+  const pct = Math.round(Q.ok / Q.base * 100), pass = pct >= 70, s = S.lessons[l.id];
   if (!Q.saved) {
-    Q.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass) s.done = true; s.at = today();
+    Q.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass && !s.done) addXP(10); if (pass) s.done = true; s.at = today(); if (pass) sfx('goal');
     if (pass) l.items.forEach(it => { if (!S.cards[it.ar]) S.cards[it.ar] = { box: 0, due: addDays(1), t: Date.now() }; });
     save(); markDay(); if (pass) setTimeout(confetti, 150);
   }
-  el.innerHTML = `<div class="done-box"><b>${pct} %</b>${Q.ok} bonnes réponses sur ${Q.qs.length}.<br>${pass ? '🎉 Leçon réussie. Ses éléments rejoignent tes révisions de demain.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
+  el.innerHTML = `<div class="done-box"><b>${pct} %</b>${Q.ok} bonnes réponses du premier coup sur ${Q.base}.<br>${pass ? '🎉 Leçon réussie. Ses éléments rejoignent tes révisions de demain.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
   <div class="row"><button class="btn ghost" data-a="again">Refaire le quiz</button>${pass ? `<button class="btn" data-a="next">Leçon suivante</button>` : `<button class="btn" data-step="1">Réécouter</button>`}</div>`;
   el.onclick = e => {
     if (e.target.closest('[data-a=again]')) { Q = null; stepQuiz(l, el); }
@@ -714,14 +949,15 @@ function renderReview() {
   if (!k) {
     const total = Object.keys(S.cards).length;
     app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Répétition espacée : chaque carte revient juste avant que tu l’oublies.</p></div></header>
-    <div class="done-box">${total ? '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b>Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
+    ${V.session && total ? `<div class="done-box"><b>Révisions faites ✓</b>On passe à la leçon du jour.</div><div class="row"><button class="btn" data-a="sessnext">▶ Continuer la séance</button></div>` : ''}
+    <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b>Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
     ${total ? `<div class="row"><button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button></div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
-    app.onclick = e => { if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
+    app.onclick = e => { if (e.target.closest('[data-a=sessnext]')) { V.session = false; Q = null; WQ = null; go({ lesson: nextSessionLesson().id, step: 0 }); return; } if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
     return;
   }
   const it = itemMap[k], big = it.ar.length > 3;
   app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>${R.list.length - R.i} carte${R.list.length - R.i > 1 ? 's' : ''} restante${R.list.length - R.i > 1 ? 's' : ''}</p></div></header>
-  <div class="card"><span class="ar ${big ? 'w' : ''}" lang="ar">${esc(it.ar)}</span>
+  <div class="card">${it.pic ? picHTML(it.pic) : ''}<span class="ar ${big ? 'w' : ''}" lang="ar" style="${/\s/.test(it.ar.trim()) ? 'font-size:38px;line-height:1.8' : ''}">${R.show ? arWords(it.ar) : esc(it.ar)}</span>
     ${R.show ? `<div class="ans"><b>${esc(it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.fr)}</span>` : ''}</div>` : '<p class="note">Lis-le à voix haute, puis vérifie.</p>'}
     <button class="btn ghost" data-a="spk">${I.spk} Écouter</button></div>
   ${R.show ? `<div class="grades"><button class="btn red" data-g="0">À revoir</button><button class="btn ghost" data-g="1">Difficile</button><button class="btn" data-g="2">Facile</button></div>`
@@ -735,7 +971,7 @@ function renderReview() {
       if (v === 0) { c.box = 0; c.due = addDays(1); R.list.push(k); }
       else if (v === 1) { c.due = addDays(Math.max(1, Math.round(INT[c.box] / 2))); }
       else { c.box = Math.min(c.box + 1, INT.length - 1); c.due = addDays(INT[c.box]); }
-      save(); markDay(); R.i++; R.show = false; render();
+      save(); addXP(1); sfx(v === 0 ? 'ko' : 'ok'); R.i++; R.show = false; render();
     }
   };
 }
@@ -752,6 +988,11 @@ function renderProgress() {
     <div class="stat"><b>${known}</b><span>éléments bien mémorisés (sur ${cards.length} appris)</span></div>
     <div class="stat"><b>${dueCards().length}</b><span>cartes à réviser aujourd’hui</span></div>
   </div>
+  ${(() => { const q = quranPct(); return `<div class="quran"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>📖 Mots du Coran que tu reconnais</span><b>${q.pct} %</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></div><p class="note" style="margin:0">Calculé sur les ${QWORDS.toLocaleString('fr-FR')} mots du Coran : chaque mot du vocabulaire que tu as validé compte autant de fois qu’il apparaît. Valide les 300 mots pour atteindre ${q.max} %.</p></div>`; })()}
+  <h2>Réglages</h2>
+  <div class="uiset"><span>Taille de l’arabe :</span>${[[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']].map(([z, n]) => `<button data-arz="${z}" class="${UI.arz == z ? 'on' : ''}">${n}</button>`).join('')}</div>
+  <div class="uiset"><span>Sons de réussite :</span><button data-snd="1" class="${UI.snd ? 'on' : ''}">Oui</button><button data-snd="0" class="${UI.snd ? '' : 'on'}">Non</button></div>
+  <p class="note">Objectif du jour : ${GOAL} points (une bonne réponse = 2 points, une carte révisée = 1, une leçon réussie = 10).</p>
   ${syncBox()}
   <h2>L’alphabet</h2><p class="note">Bleu clair : appris. Bleu foncé : bien mémorisé.</p>
   <div class="abc">${window.LETTERS_ALL.map(a => `<div class="ar ${lvl(a)}">${a}</div>`).join('')}</div>
@@ -760,6 +1001,8 @@ function renderProgress() {
   <div class="row"><button class="btn ghost" data-a="reset">Tout remettre à zéro</button></div><div id="rz"></div>`;
   app.onclick = e => {
     if (e.target.closest('[data-a=synon]')) { const v = $('#tok').value.trim(); if (!v) return; SY = { token: v }; saveSY(); toast('Synchro en cours…'); sync(true); }
+    const z = e.target.closest('[data-arz]'); if (z) { UI.arz = +z.dataset.arz; saveUI(); render(); return; }
+    const sn = e.target.closest('[data-snd]'); if (sn) { UI.snd = +sn.dataset.snd; saveUI(); sfx('ok'); render(); return; }
     if (e.target.closest('[data-a=syncnow]')) { toast('Synchro en cours…'); sync(true); }
     if (e.target.closest('[data-a=syncoff]')) { SY = {}; saveSY(); render(); }
     if (e.target.closest('[data-a=reset]')) $('#rz').innerHTML = `<p>Effacer toute ta progression sur cet appareil ?</p><div class="row"><button class="btn red" data-a="yes">Oui, effacer</button><button class="btn ghost" data-a="no">Annuler</button></div>`;
@@ -782,12 +1025,19 @@ function syncBox() {
 
 /* ---------- Clics communs ---------- */
 document.addEventListener('click', e => {
+  const sura0 = e.target.closest('[data-sura]'); if (sura0) { go({ sura: +sura0.dataset.sura }); return; }
+  const my = e.target.closest('[data-my]'); if (my) { S.my = S.my || {}; const k = my.dataset.my; if (S.my[k]) delete S.my[k]; else S.my[k] = Date.now(); save(); sfx('tap'); render(); return; }
+  if (e.target.closest('[data-a=coranlist]')) { playSura.tok = null; go({ sura: null }); return; }
+  const gmb = e.target.closest('[data-gm]'); if (gmb) { UI.gm = +gmb.dataset.gm; saveUI(); render(); return; }
+  if (e.target.closest('[data-a=playsura]')) { playSura(1); return; }
+  const qv = e.target.closest('[data-qv]'); if (qv) { playSura(+qv.dataset.qv); return; }
+  if (e.target.closest('[data-a=session]')) { const d = dueCards().length; if (d) { R = null; V.session = true; location.hash = 'reviser'; if (V.view === 'reviser') render(); } else { Q = null; WQ = null; go({ lesson: nextSessionLesson().id, step: 0 }); } return; }
   const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } Q = null; WQ = null; go({ lesson: l.id, step: 0 }); return; }
   const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
   if (e.target.closest('[data-a=home]')) { stopRec(); const l = lessonById(V.lesson); if (location.hash !== '#parcours') history.replaceState(null, '', '#parcours'); go({ view: 'parcours', lesson: null, sec: l ? secOf(l.course).id : null, sub: l ? secCourses(secOf(l.course)).findIndex(c => c.id === l.course) : null }); return; }
   const sb = e.target.closest('[data-sec]'); if (sb) { go({ sec: sb.dataset.sec, sub: null }); return; }
   const su = e.target.closest('[data-sub]'); if (su) { go({ sub: +su.dataset.sub }); return; }
-  if (e.target.closest('[data-a=accueil]')) { go({ sec: null, sub: null }); return; }
+  if (e.target.closest('[data-a=accueil]')) { playSura.tok = null; go({ sec: null, sub: null, sura: null }); return; }
   const tb = e.target.closest('#tabs a'); if (tb) { stopRec(); if (location.hash === tb.getAttribute('href')) { e.preventDefault(); go({ view: tb.dataset.v, lesson: null, sec: null }); } else V.sec = null; }
 });
 
