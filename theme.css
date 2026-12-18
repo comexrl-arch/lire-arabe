@@ -1,0 +1,115 @@
+/* Style « Nuit de Médine + Manuscrit enluminé » (validé par Rony le 2026-12-18).
+   Mode sombre = nuit de Médine (bleu nuit et or) ; mode clair = papier crème.
+   Chargé après le style principal : il ne fait que le recouvrir. */
+@font-face{font-family:"Th Ruqaa";src:url(fonts/ArefRuqaa.woff2) format("woff2")}
+@font-face{font-family:"Th Amiri";src:url(fonts/Amiri.woff2) format("woff2")}
+:root{
+--bg:light-dark(#f4ead6,#0b1326);--ink:light-dark(#3b2a17,#f3ead6);--mut:light-dark(#7a6447,#a8a191);
+--card:light-dark(#fbf5e6,#111c33);--line:light-dark(#e3d3ae,#2a3654);
+--gold:light-dark(#a6782c,#d8b56a);--gold2:light-dark(rgb(166 120 44/.45),rgb(216 181 106/.4));
+--lap:light-dark(#1f5d50,#d8b56a);--lapd:light-dark(#1f5d50,#13223f);
+--ok:light-dark(#2f7d4a,#7fd3a3);--okbg:light-dark(#e4efd9,#143024);--red:light-dark(#9b2c2c,#ff8a7a);--kobg:light-dark(#f6dcd2,#3a1814);
+--serif:Georgia,"Times New Roman",serif;
+--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg fill='none' stroke='%23c9a24f' stroke-opacity='.2' stroke-width='1'%3E%3Crect x='12' y='12' width='20' height='20'/%3E%3Crect x='12' y='12' width='20' height='20' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E");
+--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='16'%3E%3Cpath d='M0 8 Q8 0 16 8 T32 8' fill='none' stroke='%23c9a24f' stroke-width='1.4'/%3E%3Ccircle cx='16' cy='8' r='2' fill='%233fbf6f'/%3E%3C/svg%3E")}
+body{background:var(--star),var(--bg);background-attachment:fixed}
+h1,h2,h3,.ttl{font-family:var(--serif);font-weight:700}
+
+/* Couleur de chaque parcours (Médine vert, vocabulaire ocre, grammaire violet…) */
+.sec-medine{--sh:light-dark(#2f7d4a,#1f8a4c);--sc:light-dark(#2f7d4a,#7fd3a3);--sc2:light-dark(#e4efd9,#12301f)}
+.sec-vocab{--sh:light-dark(#a86b12,#b7790d);--sc:light-dark(#a86b12,#f0c060);--sc2:light-dark(#f6e6c4,#3a2a0c)}
+.sec-gram{--sh:light-dark(#6d3bb5,#7c3aed);--sc:light-dark(#6d3bb5,#c4b5fd);--sc2:light-dark(#ece3f8,#251a45)}
+.sec-coran{--sh:light-dark(#1f5d50,#1f6b5a);--sc:light-dark(#1f5d50,#7fd3c3);--sc2:light-dark(#dcebe4,#0f2e2a)}
+.sec-bases{--sh:light-dark(#3d7a2a,#4d8f35);--sc:light-dark(#3d7a2a,#a6dd8a);--sc2:light-dark(#e6efd8,#1a2e12)}
+.sec-ecrit{--sh:light-dark(#9b2c2c,#be123c);--sc:light-dark(#9b2c2c,#fb8a9c);--sc2:light-dark(#f6dcd2,#3f1420)}
+.sec-rev{--sh:light-dark(#1d4f91,#1e40af);--sc:light-dark(#1d4f91,#93b4f5);--sc2:light-dark(#dde7f5,#14234a)}
+
+/* Boutons */
+.btn{border-radius:8px;background:var(--lap);color:light-dark(#fbf5e6,#1c1405);font-weight:600}
+body.th .btn:not(.ghost):not(.red){color:#fff}
+.btn.ghost{background:var(--card);border:1px solid var(--gold2);color:var(--ink)}
+
+/* En-têtes : ruban de couleur + filet doré + frise */
+header.top{position:relative;border-bottom:2px solid var(--gold);margin-bottom:30px}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:-20px;height:16px;background:var(--orn) repeat-x;opacity:.9}
+header.top.secHead{background:linear-gradient(160deg,var(--sh),color-mix(in srgb,var(--sh) 55%,#000))}
+header.top h1{font-family:var(--serif);font-weight:700}
+.ovh{background:linear-gradient(160deg,var(--sh,#1f5d50),color-mix(in srgb,var(--sh,#1f5d50) 55%,#000));border-bottom:2px solid var(--gold)}
+
+/* Accueil : mosquée de nuit, calligraphie dorée */
+header.top.homeHead{background-color:#0b1f3f}
+.homeHead h1{font-family:var(--serif);color:#f3ead6}
+.homeHead h1::before{content:"اقْرَأْ";display:block;font-family:"Th Ruqaa",serif;font-weight:400;font-size:1.25em;color:#e6c77d;line-height:1.35;direction:rtl;text-align:start;width:max-content}
+.homeHead .hello{color:#e6c77d;letter-spacing:.06em}
+.homeHead .chip{border:1px solid rgb(230 199 125/.45)}
+
+/* Cadres dorés doubles (comme un Mushaf) */
+.daily,.quran,.mushaf,.scard,.hfc,.fcard,.dtr{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:6px}
+.daily,.quran{margin-left:4px;margin-right:4px}
+.daily{background:linear-gradient(160deg,var(--sh,var(--lap)),color-mix(in srgb,var(--sh,var(--lap)) 50%,#0b1326))}
+.daily h2{font-family:var(--serif)}
+.daily .btn{background:linear-gradient(#e6c77d,#b98f3e);color:#231a06;border-radius:8px}
+.daily .ring circle:last-child{stroke:#e6c77d}
+.quran{background:var(--card)}.quran b{color:var(--gold);font-family:var(--serif)}
+.quran .bar i,.bar i{background:var(--gold)}
+.quran .bar{background:light-dark(#eadcbc,rgb(255 255 255/.12))}
+
+/* Tuiles des parcours : ruban calligraphié de la couleur du parcours */
+.secgrid{gap:14px}
+.stile{border-radius:6px;border:1.5px solid var(--gold);padding:38px 13px 12px;box-shadow:none;min-height:150px;
+  background-color:light-dark(var(--card),color-mix(in srgb,var(--sh) 22%,#0b1326));
+  background-image:linear-gradient(160deg,light-dark(transparent,color-mix(in srgb,var(--sh) 75%,transparent)),transparent 80%)}
+.stile::before{position:absolute;top:0;left:0;right:0;height:30px;background:var(--sh);color:#f7e7b6;font-family:"Th Ruqaa",serif;font-size:19px;line-height:24px;text-align:center;
+  clip-path:polygon(0 0,100% 0,100% 74%,58% 74%,50% 100%,42% 74%,0 74%)}
+.stile.sec-coran::before{content:"القرآن"}.stile.sec-medine::before{content:"المدينة"}.stile.sec-vocab::before{content:"الكلمات"}
+.stile.sec-gram::before{content:"النحو"}.stile.sec-ecrit::before{content:"الكتابة"}.stile.sec-bases::before{content:"الأساس"}.stile.sec-rev::before{content:"المراجعة"}
+.stile .em{display:none}
+.stile .nm{font-family:var(--serif);font-weight:700;font-size:17px;color:light-dark(var(--sc),#fff)}
+.stile .ds{color:light-dark(var(--mut),rgb(243 234 214/.8))}
+.stile .ct{color:light-dark(var(--sc),#e6c77d)}
+.stile .bg{font-family:"Th Amiri",serif;top:auto;bottom:-8px;right:8px;left:auto;inset-inline-end:auto;font-size:62px;opacity:1;color:light-dark(color-mix(in srgb,var(--sc) 32%,transparent),rgb(255 236 190/.8))}
+.stile .pg{height:5px;background:light-dark(#eadcbc,rgb(255 255 255/.15));width:72%}
+.stile .pg i{background:var(--gold)}
+.stile .badge{background:var(--gold);color:light-dark(#fff,#231a06)}
+
+/* Listes et cartes : papier + filet doré */
+.les,.tile,.verse,.card,.stat,.rrow,.fvs,.surl .row2,.detail,.fb,.wsent,.q .prompt{border:1px solid var(--gold2);border-radius:10px}
+.opt,.pairs button,.vw button,.vpal button{border-radius:10px;border-color:var(--gold2)}
+.opt:not(.ok):not(.ko),.pairs button:not(.ok):not(.ko):not(.sel){border:1px solid var(--gold2)}
+.les .g{border-radius:6px}
+.steps button,.subtabs button,.fvtabs{border:1px solid var(--gold2)}
+.steps button.on,.subtabs button.on{border-color:var(--gold)}
+.node .c{border-color:var(--gold2);box-shadow:0 4px 0 var(--gold2)}
+.node.cur .c{border-color:var(--gold)}
+.surl .num{border-radius:6px;border:1.5px solid var(--gold);font-family:var(--serif)}
+
+/* Lire le Coran : page de Mushaf */
+.mushaf{background:var(--card);padding:16px 8px 10px;position:relative}
+.mushaf::before{content:"";position:absolute;inset:5px;border:1px solid var(--gold2);pointer-events:none;border-radius:2px}
+.qw{background:none;border:0;border-radius:0;border-bottom:3px solid var(--kc,#94a3b8);padding:2px 4px 3px}
+.qw .w{font-family:"Th Amiri","HW Naskh",serif;line-height:1.9}
+.qw.play{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.qw.sel{outline:2px solid var(--gold)}
+.k-known{--kc:light-dark(#2f7d4a,#7fd3a3)}.k-learn{--kc:light-dark(#c2700c,#f0b050)}.k-new{--kc:light-dark(#8a7350,#9aa5b8)}
+.qw.k-new .w{color:var(--ink)}
+.vnum{border-radius:6px;transform:rotate(45deg);border:1.5px solid var(--gold);color:var(--gold);width:28px;height:28px;font-family:"Th Amiri",serif;font-size:14px}
+.vtr{font-family:var(--serif);font-style:italic;color:light-dark(#5a4325,#c9c0aa)}
+.wpop{border:1.5px solid var(--gold);border-radius:8px;background:var(--card)}
+.qc-head .x{background:var(--bg)}
+.qc-root span{background:var(--bg);color:var(--gold);border:1px solid var(--gold2)}
+.qc-fam div,.fvs details p{background:var(--bg)}
+.qc-sec{border-top-color:var(--gold2)}
+.fplan>li>button{background:var(--bg);border:1px solid var(--gold2)}
+.fidee{background:linear-gradient(135deg,light-dark(#fbefd0,#3a2c10),light-dark(#f3dca5,#2a200c));color:light-dark(#5a3b0a,#f3dca5)}
+.fidee h3{color:var(--gold)}
+.spair button{background:var(--bg);color:var(--gold);border:1px solid var(--gold2)}
+.sverse{background:light-dark(#f6e6c4,#2a200c)}.sverse .note{color:light-dark(#78350f,#e6c77d)}
+.hffr{color:var(--gold)}
+.chip.again{background:var(--bg);color:var(--gold)}
+
+/* Barre d'onglets du bas */
+nav.tabs{background:light-dark(#efe3c8,#08101f);border-top:1.5px solid var(--gold)}
+nav.tabs a.on{color:var(--gold);font-weight:700}
+
+/* Cahier d'écriture : papier un peu plus chaud */
+.pad{background-color:light-dark(#fffaf0,#fbf5e6)}
