@@ -1,8 +1,8 @@
 /* Nouveautés 5, 7, 8 : défi du verset, subtilités, écoute mains libres. Chargé après le script principal. */
 (() => {
   const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast } = X;
-  const ov = (cls, html) => { closeOv(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
-  window.closeOv = () => { const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } };
+  const ov = (cls, html) => { const o = document.getElementById('ovl'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
+  window.closeOv = () => { const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
   const head = (t, sub) => `<header class="ovh"><button class="ovx" data-x="close" aria-label="Fermer">×</button><div><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></header>`;
   const dayNum = () => Math.floor(Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440);
 
@@ -51,13 +51,27 @@
   QD.lem.forEach(L => { if (L[1] && !FR[L[0]]) FR[L[0]] = L[1]; });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   function frVoice() { try { const v = speechSynthesis.getVoices(); return v.find(x => /^fr/i.test(x.lang) && /Thomas|Amélie|Audrey|Google/i.test(x.name)) || v.find(x => /^fr/i.test(x.lang)); } catch (e) { return null; } }
+  /* Un seul lecteur audio, débloqué au toucher (iPhone refuse les nouveaux lecteurs lancés sans toucher) */
+  const HA = new Audio(); HA.preload = 'auto';
+  const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+  function unlock() { try { HA.src = SILENT; const p = HA.play(); if (p) p.catch(() => {}); } catch (e) {} try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} }
+  let HAid = 0;
+  const playOne = f => new Promise(res => { const id = ++HAid; let t; const done = () => { clearTimeout(t); if (HAid === id) HA.onended = HA.onerror = null; res(); }; HA.onended = done; HA.onerror = done; HA.src = 'audio/' + f + '.mp3'; t = setTimeout(done, 6000); const p = HA.play(); if (p) p.catch(done); });
+  const withMax = (p, ms) => Promise.race([Promise.resolve(p).catch(() => {}), sleep(ms)]);
+  async function sayAr(k) {
+    const files = X.AUD && X.AUD[k];
+    if (files && files.length) { for (const f of files) { if (!HF.on) return; await playOne(f); } return; }
+    await withMax(speak(k), 2500 + k.length * 250);
+  }
   async function sayFr(t) {
-    if (X.ctts) { try { await X.ctts.speak(t, { language: 'fr', rate: 1 }); return; } catch (e) { if (e?.code === 'viewer_stopped') return; } }
-    await new Promise(res => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; const v = frVoice(); if (v) u.voice = v; u.onend = res; u.onerror = res; speechSynthesis.speak(u); } catch (e) { res(); } });
+    if (!t) return;
+    if (X.ctts) { try { await withMax(X.ctts.speak(t, { language: 'fr', rate: 1 }), 2500 + t.length * 120); return; } catch (e) {} }
+    await withMax(new Promise(res => { try { if (speechSynthesis.speaking) speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; const v = frVoice(); if (v) u.voice = v; u.onend = res; u.onerror = res; speechSynthesis.speak(u); } catch (e) { res(); } }), 2500 + t.length * 120);
   }
   function hfList() {
     const now = Date.now(), ks = Object.keys(X.S.cards).filter(k => FR[k]);
     let list = ks.sort((a, b) => (X.S.cards[a].box || 0) - (X.S.cards[b].box || 0));
+    const withAud = list.filter(k => X.AUD && X.AUD[k]); if (withAud.length >= 10) list = withAud;
     if (list.length < 10) { const v = C.find(c => c.id === 'voc1'); if (v) v.lessons.forEach(l => l.items.forEach(it => { if (it.ar && it.fr && !list.includes(it.ar)) list.push(it.ar); })); }
     return shuffle(list.slice(0, 60));
   }
@@ -73,7 +87,7 @@
     const tok = HF.tok = {};
     while (HF.on && HF.tok === tok && HF.i < HF.list.length) {
       const k = HF.list[HF.i]; HF.show = false; hfRender();
-      await speak(k); if (HF.tok !== tok || !HF.on) return;
+      await sayAr(k); if (HF.tok !== tok || !HF.on) return;
       await sleep(1800); if (HF.tok !== tok || !HF.on) return;
       HF.show = true; const e = document.getElementById('hffr'); if (e) e.textContent = FR[k] || '';
       await sayFr((FR[k] || '').split(/[;(]/)[0]); if (HF.tok !== tok || !HF.on) return;
@@ -81,7 +95,7 @@
     }
     if (HF.i >= HF.list.length) { HF.on = false; HF.i = 0; toast('🎧 Série terminée. Bravo !'); hfRender(); }
   }
-  function hfStart() { HF.list = hfList(); HF.i = 0; HF.on = true; HF.show = false; hfRender(); hfLoop(); }
+  function hfStart() { unlock(); HF.list = hfList(); HF.i = 0; HF.on = true; HF.show = false; hfRender(); hfLoop(); }
 
   window.openDefi = () => defiStart(0);
   window.openSubtil = () => { SI = 0; subRender(); };
@@ -100,7 +114,7 @@
     if (a === 'ssay') return speak(x.dataset.w);
     if (a === 'sprev') { SI = Math.max(0, SI - 1); return subRender(); }
     if (a === 'snext') { if (SI < SUBTIL.length - 1) { SI++; return subRender(); } addXP(3); return closeOv(); }
-    if (a === 'hfplay') { HF.on = !HF.on; if (HF.on) hfLoop(); else { HF.tok = null; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) X.curAudio.pause(); } return hfRender(); }
-    if (a === 'hfnext' || a === 'hfprev') { HF.tok = null; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) X.curAudio.pause(); HF.i = Math.max(0, Math.min(HF.list.length - 1, HF.i + (a === 'hfnext' ? 1 : -1))); HF.show = false; if (HF.on) hfLoop(); else hfRender(); return; }
+    if (a === 'hfplay') { HF.on = !HF.on; if (HF.on) { unlock(); hfLoop(); } else { HF.tok = null; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) X.curAudio.pause(); HA.pause(); } return hfRender(); }
+    if (a === 'hfnext' || a === 'hfprev') { HF.tok = null; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) X.curAudio.pause(); HA.pause(); HF.i = Math.max(0, Math.min(HF.list.length - 1, HF.i + (a === 'hfnext' ? 1 : -1))); HF.show = false; if (HF.on) { unlock(); hfLoop(); } else hfRender(); return; }
   });
 })();
