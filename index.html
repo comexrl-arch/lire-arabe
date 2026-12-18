@@ -96,6 +96,17 @@ nav.tabs .n{background:var(--red);color:#fff;border-radius:10px;padding:0 6px;fo
 .qc-root{display:flex;gap:8px;direction:rtl;justify-content:flex-start}.qc-root span{font-family:'HW Naskh',serif;font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:#eef2ff;color:#3730a3}
 .qc-fam{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qc-fam div{background:#f8fafc;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}.qc-fam .a{font-family:'HW Naskh',serif;font-size:calc(24px * var(--arz,1));direction:rtl;text-align:right;line-height:1.6}.qc-fam .f{font-size:14px;font-weight:600;overflow-wrap:anywhere}.qc-fam small{color:var(--mut);font-size:12px}
 body.qopen .sec-coran{padding-bottom:55vh}
+.ovl{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;animation:fadeUp .25s both;padding-bottom:calc(30px + env(safe-area-inset-bottom))}body.ovl-open{overflow:hidden}
+.ovh{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#3730a3;color:#fff}.ovh b{display:block;font-size:19px}.ovh span{font-size:13px;opacity:.85}.ovx{width:42px;height:42px;border-radius:50%;border:0;background:rgb(255 255 255/.18);color:#fff;font-size:26px;min-height:auto;flex:none}
+.ovb{max-width:560px;margin:0 auto;padding:16px}
+.dtr{background:var(--card);border-radius:16px;padding:14px;font-size:18px;line-height:1.45;text-align:center}
+.ordAns.good{border-color:#15803d;background:#dcfce7}.ordAns.bad{border-color:#dc2626;animation:koShake .3s}
+.dwords{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}.dwords span{background:var(--card);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center}.dwords b{font-family:'HW Naskh',serif;font-size:calc(26px * var(--arz,1));font-weight:400;line-height:1.8}.dwords small{direction:ltr;font-size:12px;color:var(--mut)}
+.scard{background:var(--card);border-radius:20px;padding:18px}.scard h3{margin:12px 0 6px;font-size:19px}.scard p{font-size:16px;line-height:1.55;margin:0}
+.spair{display:flex;justify-content:center;align-items:center;gap:12px;direction:rtl}.spair button{font-family:'HW Naskh',serif;font-size:calc(34px * var(--arz,1));line-height:1.7;border:0;border-radius:14px;background:#eef2ff;color:#3730a3;padding:2px 16px;min-height:auto}.spair span{font-size:24px;color:var(--mut)}
+.sverse{margin-top:14px;background:#fef3c7;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}.sverse .ar{font-family:'HW Naskh',serif;font-size:24px;direction:rtl;text-align:center;line-height:1.9}.sverse .note{text-align:center;color:#78350f}
+.hfc{background:var(--card);border-radius:24px;padding:30px 16px;margin:10px 0 14px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:220px;justify-content:center}.hfc .ar{font-family:'HW Naskh',serif;font-size:calc(54px * var(--arz,1));line-height:1.6}.hffr{font-size:22px;font-weight:700;text-align:center;color:#3730a3;min-height:30px}
+.xtra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.xtra button{border:0;border-radius:18px;padding:14px 12px;text-align:start;font:inherit;color:#fff;min-height:auto;display:flex;flex-direction:column;gap:2px}.xtra b{font-size:16px}.xtra span{font-size:12.5px;opacity:.9}.xtra .x1{background:linear-gradient(135deg,#7c3aed,#3730a3)}.xtra .x2{background:linear-gradient(135deg,#0ea5e9,#0369a1)}.xtra .x3{background:linear-gradient(135deg,#f59e0b,#b45309)}
 .qc-tip{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}.qw.sel{outline:2px solid #3730a3;border-radius:10px}
 .wpop.big{flex-direction:column;align-items:stretch;gap:4px}.wpop.big .top2{display:flex;align-items:center;gap:12px}
 .wd{cursor:pointer;border-radius:8px;padding:0 3px;transition:background .15s}.wd:hover,.wd.on{background:color-mix(in srgb,var(--lap) 18%,transparent)}
@@ -105,7 +116,7 @@ body.qopen .sec-coran{padding-bottom:55vh}
 .tapnote{font-size:13px;color:var(--mut);text-align:center;margin:0 0 6px}
 .ordAns{min-height:70px;border:2px dashed color-mix(in srgb,var(--lap) 50%,transparent);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;direction:rtl;margin-bottom:12px}
 .ordBank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;margin-bottom:12px}
-.ordAns button,.ordBank button{font-family:inherit;background:var(--card);border-radius:12px;padding:4px 12px;font-size:30px;line-height:1.5;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 15%,transparent)}
+.ordAns button,.ordBank button{font-family:'HW Naskh','Scheherazade New',serif;background:var(--card);border-radius:12px;padding:4px 12px;font-size:30px;line-height:1.5;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 15%,transparent)}
 .ordBank button.used{visibility:hidden}
 .ordAns.ok{border-color:var(--ok);background:var(--okbg)}.ordAns.ko{border-color:var(--red);background:var(--kobg)}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pairs .col{display:grid;gap:10px}
@@ -282,6 +293,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 <script src="gloss.js"></script>
 <script src="quran.js"></script>
 <script src="fiches.js"></script>
+<script src="subtil.js"></script>
 <script src="schemes.js"></script>
 <script>{ const C = window.COURSES, i = C.findIndex(c => c.id === 'medine1'); C.unshift(C.splice(i, 1)[0]); }</script>
 <script>
@@ -645,6 +657,7 @@ function renderCoran() {
   const my = S.my || {}, mine = SURS.filter(s => my[s]), rest = SURS.filter(s => !my[s]);
   const row = s => { const st = suraStats(s), nm = QD.names[s] || ['', '']; return `<div style="position:relative"><button class="row2" data-sura="${s}"><span class="num">${s}</span><span class="nm"><b>${esc(nm[0])}</b><span>${esc(nm[1])} · ${QD.q[s].length} versets · ${st.pct} % des mots connus</span><span class="bar"><i style="width:${st.pct}%;background:#15803d"></i></span></span><span style="width:34px"></span></button><button class="star ${my[s] ? 'on' : ''}" data-my="${s}" aria-label="Je la récite" style="position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%)">${my[s] ? '★' : '☆'}</button></div>`; };
   app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Accueil</button><h1>🌙 Lire le Coran</h1><p>La Fatiha et le Juz Amma, mot à mot</p></div></header>
+  <div class="xtra"><button class="x1" data-o="defi"><b>🧩 Défi du verset</b><span>${S.defiDay === today() ? '✓ Fait aujourd’hui · un autre ?' : 'Un verset par jour à remettre en ordre'}</span></button><button class="x3" data-o="subtil"><b>💎 Subtilités</b><span>Mots proches : la nuance en 1 minute</span></button></div>
   <div class="legend"><span><i style="background:#15803d"></i>connu</span><span><i style="background:#d97706"></i>en cours</span><span><i style="background:#94a3b8"></i>pas encore</span></div>
   <p class="note">Touche ☆ pour les sourates que tu récites : elles passent en haut, et l’appli t’apprend leurs mots en premier.</p>
   ${mine.length ? `<h2 class="ttl">⭐ Mes sourates</h2><div class="surl">${mine.map(row).join('')}</div>` : ''}
@@ -1003,6 +1016,7 @@ function renderReview() {
   if (!k) {
     const total = Object.keys(S.cards).length;
     app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Répétition espacée : chaque carte revient juste avant que tu l’oublies.</p></div></header>
+    <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-o="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
     ${V.session && total ? `<div class="done-box"><b>Révisions faites ✓</b>On passe à la leçon du jour.</div><div class="row"><button class="btn" data-a="sessnext">▶ Continuer la séance</button></div>` : ''}
     <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b>Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
     ${total ? `<div class="row"><button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button></div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
@@ -1011,6 +1025,7 @@ function renderReview() {
   }
   const it = itemMap[k], big = it.ar.length > 3;
   app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>${R.list.length - R.i} carte${R.list.length - R.i > 1 ? 's' : ''} restante${R.list.length - R.i > 1 ? 's' : ''}</p></div></header>
+  <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-o="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
   <div class="card">${it.pic ? picHTML(it.pic) : ''}<span class="ar ${big ? 'w' : ''}" lang="ar" style="${/\s/.test(it.ar.trim()) ? 'font-size:38px;line-height:1.8' : ''}">${R.show ? arWords(it.ar) : esc(it.ar)}</span>
     ${R.show ? `<div class="ans"><b>${esc(it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.fr)}</span>` : ''}</div>` : '<p class="note">Lis-le à voix haute, puis vérifie.</p>'}
     <button class="btn ghost" data-a="spk">${I.spk} Écouter</button></div>
@@ -1106,7 +1121,9 @@ setTimeout(() => sync(), 800);
 
 /* Hors ligne + installation quand l'appli est hébergée sur son propre site */
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active && r.active.postMessage('audio')).catch(() => {}); } catch (e) {}
+window.APPX = { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
+<script src="extras.js"></script>
 </body>
 </html>
