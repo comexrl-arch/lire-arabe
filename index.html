@@ -88,6 +88,15 @@ nav.tabs .n{background:var(--red);color:#fff;border-radius:10px;padding:0 6px;fo
 .fvs{background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 10px}.fvs .ar{font-family:'HW Naskh',serif;direction:rtl;text-align:right;font-size:calc(26px * var(--arz,1));line-height:2;display:block}.fvs .tr{font-size:15px;margin:4px 0}.fvs details{margin-top:6px;font-size:15px;line-height:1.5}.fvs summary{color:var(--sh,#3730a3);font-weight:700;cursor:pointer}.fvs details p{margin:6px 0 0;background:#f8fafc;border-radius:12px;padding:10px}
 .vtr{direction:ltr;text-align:start;font-size:14px;color:var(--mut);margin:0 6px 14px;display:block}
 .fam{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;direction:rtl}.fam span{background:var(--bg);border-radius:8px;padding:2px 8px;font-size:13px;direction:ltr}.fam .ar-i{font-size:20px}
+.wpop.qcard{display:block;pointer-events:auto;max-height:55vh;overflow:auto;padding:14px 18px 16px;width:min(480px,calc(100vw - 16px))}
+.qc-head{display:flex;align-items:center;gap:10px}.qc-head .x{margin:0;font-size:26px;width:40px;height:40px;border-radius:50%;background:#f1f5f9}.qc-ar{flex:1;text-align:right;font-family:'HW Naskh',serif;font-size:calc(46px * var(--arz,1));line-height:1.5;direction:rtl}
+.qc-mean{font-size:21px;font-weight:800;line-height:1.3;margin:2px 0 8px}
+.qc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:var(--mut)}.qc-meta .chip{border-radius:99px;padding:3px 10px;font-weight:700;font-size:13px;border:0}.chip.ok{background:#dcfce7;color:#15803d}.chip.mid{background:#fef3c7;color:#b45309}.chip.no{background:#f1f5f9;color:#475569}.chip.again{background:#e0e7ff;color:#3730a3;font:inherit;font-weight:700;font-size:13px;min-height:auto}
+.qc-sec{margin-top:12px;border-top:1px solid #e2e8f0;padding-top:10px}.qc-sec h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.qc-root{display:flex;gap:8px;direction:rtl;justify-content:flex-start}.qc-root span{font-family:'HW Naskh',serif;font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:#eef2ff;color:#3730a3}
+.qc-fam{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qc-fam div{background:#f8fafc;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}.qc-fam .a{font-family:'HW Naskh',serif;font-size:calc(24px * var(--arz,1));direction:rtl;text-align:right;line-height:1.6}.qc-fam .f{font-size:14px;font-weight:600;overflow-wrap:anywhere}.qc-fam small{color:var(--mut);font-size:12px}
+body.qopen .sec-coran{padding-bottom:55vh}
+.qc-tip{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}.qw.sel{outline:2px solid #3730a3;border-radius:10px}
 .wpop.big{flex-direction:column;align-items:stretch;gap:4px}.wpop.big .top2{display:flex;align-items:center;gap:12px}
 .wd{cursor:pointer;border-radius:8px;padding:0 3px;transition:background .15s}.wd:hover,.wd.on{background:color-mix(in srgb,var(--lap) 18%,transparent)}
 .wpop{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 10px 40px rgb(0 0 0/.25);padding:14px 16px;display:flex;align-items:center;gap:14px;z-index:60;animation:popIn .2s ease-out;pointer-events:none}.wpop .x{pointer-events:auto}
@@ -237,6 +246,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 .node .lb b{font-weight:500}
 .node .lb span{font-size:13px;color:var(--mut)}
 .node.done .c{background:var(--sh);color:#fff;border-color:var(--sh);box-shadow:0 4px 0 color-mix(in srgb,var(--sc) 60%,#000)}
+.node.auto .c::after{content:"🧠"!important;background:#e0f2fe!important;font-size:12px!important}
 .node.done .c::after{content:"✓";position:absolute;bottom:-4px;inset-inline-end:-4px;background:#f5b301;color:#fff;font:700 13px/22px Rubik,sans-serif;width:22px;height:22px;border-radius:50%;text-align:center;border:2px solid var(--bg)}
 .node.cur .c{background:var(--sc2);color:var(--sc);border-color:var(--sc);width:80px;height:80px;box-shadow:0 5px 0 var(--sc)}
 .node.cur .lb b{color:var(--sc);font-weight:600}
@@ -308,7 +318,7 @@ function mergeS(a, b) {
   const o = Object.assign({}, a, { lessons: {}, cards: {}, days: [], recs: Math.max(a.recs || 0, b.recs || 0) });
   const keys = (x, y) => new Set([...Object.keys(x || {}), ...Object.keys(y || {})]);
   for (const k of keys(a.lessons, b.lessons)) { const x = a.lessons?.[k], y = b.lessons?.[k];
-    o.lessons[k] = !x ? y : !y ? x : Object.assign({}, x, y, { done: !!(x.done || y.done), best: Math.max(x.best || 0, y.best || 0), at: [x.at, y.at].filter(Boolean).sort().pop() }); }
+    o.lessons[k] = !x ? y : !y ? x : Object.assign({}, x, y, { done: !!(x.done || y.done), best: Math.max(x.best || 0, y.best || 0), at: [x.at, y.at].filter(Boolean).sort().pop() }); if (o.lessons[k] && x && y) { if ((x.done && !x.auto) || (y.done && !y.auto)) delete o.lessons[k].auto; } }
   for (const k of keys(a.cards, b.cards)) { const x = a.cards?.[k], y = b.cards?.[k];
     o.cards[k] = !x ? y : !y ? x : ((x.t || 0) !== (y.t || 0) ? ((x.t || 0) > (y.t || 0) ? x : y) : (x.due >= y.due ? x : y)); }
   o.days = [...new Set([...(a.days || []), ...(b.days || [])])].sort();
@@ -393,7 +403,9 @@ function showWord(el) {
 }
 document.addEventListener('click', e => {
   const w = e.target.closest('.wd'); if (w) { e.stopPropagation(); e.preventDefault(); showWord(w); return; }
-  const qw = e.target.closest('[data-qw]'); if (qw) { e.stopPropagation(); e.preventDefault(); playSura.tok = null; if ($('#wpop')) $('#wpop').remove(); showQWord(qw); return; }
+  const qw = e.target.closest('[data-qw]'); if (qw) { e.stopPropagation(); e.preventDefault(); playSura.tok = null; const op = $('#wpop.qcard'); if (op && op.dataset.k === qw.dataset.qw) { closeQ(); return; } if ($('#wpop')) $('#wpop').remove(); showQWord(qw); return; }
+  const qc = e.target.closest('#wpop.qcard'); if (qc) { e.stopPropagation(); const ag = e.target.closest('[data-again]'); if (ag) { const el = document.querySelector(`[data-qw="${qc.dataset.k}"]`); const [s, a, w] = qc.dataset.k.split(':').map(Number); playFiles([audf(s, a, w)]).catch(() => speak(QD.q[s][a - 1][0][w - 1][0])); return; } if (e.target.closest('.x')) closeQ(); return; }
+  if ($('#wpop.qcard')) return;
   if ($('#wpop')) $('#wpop').remove();
 }, true);
 
@@ -545,7 +557,22 @@ function unlocked(l) {
 function nextSessionLesson() { for (const k of Object.keys(S.my || {}).sort((a, b) => (S.my[a] - S.my[b]))) { if (!window.QURAN || !QURAN.q[k]) continue; const l = suraLesson(+k); if (l.items.length) return l; } return nextLesson(); }
 function nextLesson() { return allLessons.find(l => l.course !== 'bases' && !S.lessons[l.id]?.done) || allLessons.find(l => !S.lessons[l.id]?.done) || allLessons[0]; }
 
+/* Leçon cochée toute seule quand tous ses mots sont déjà connus (cartes vertes) ; le quiz reste proposé */
+function syncAuto() {
+  const n2 = s => s.trim().replace(/\u0640/g, '').replace(/\u06E1/g, '\u0652').replace(/ٱ/g, 'ا'), K = new Set(Object.entries(S.cards).filter(([, c]) => c.box >= 1).map(([k]) => n2(k)));
+  let ch = 0;
+  allLessons.forEach(l => {
+    if (/^(letters|forms|syll|verse|write)$/.test(l.kind || '') || l.items.length < 3) return;
+    const single = l.items.filter(it => it.ar && !/\s/.test(it.ar.trim()));
+    if (single.length < l.items.length * .8) return;
+    const ok = single.every(it => K.has(n2(it.ar))), s = S.lessons[l.id];
+    if (ok && !s?.done) { S.lessons[l.id] = Object.assign(s || {}, { done: true, auto: 1, best: s?.best || 0, at: today() }); ch = 1; }
+    else if (!ok && s?.auto && s.done) { s.done = false; delete s.auto; ch = 1; }
+  });
+  if (ch) save();
+}
 function render() {
+  syncAuto(); closeQ();
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === V.view && !V.lesson));
   const d = dueCards().length, b = $('#due'); b.textContent = d; b.classList.toggle('hide', !d);
   app.onclick = null;
@@ -647,16 +674,25 @@ function renderSura() {
   <div class="mushaf" lang="ar">${QD.q[s].map(([ws, trd], ai) => `<span class="vs">${ws.map((w, wi) => { const k = lemSt(w[2], w[0]); return `<button class="qw ${k}" data-qw="${s}:${ai + 1}:${wi + 1}"><span class="w">${esc(w[0])}</span>${gloss(w, k)}</button>`; }).join('')}<button class="vnum" data-qv="${ai + 1}">${ai + 1}</button></span><span class="vtr">${ai + 1}. ${esc(trd)}</span>`).join('')}</div>
   <p class="note" style="margin-top:12px">Traduction des versets : Muhammad Hamidullah (révisée). Analyse des mots : Quranic Arabic Corpus. Récitation mot à mot : Quran.com.</p></div>`;
 }
+function closeQ() { const q = document.querySelector('#wpop.qcard'); if (q) q.remove(); document.body.classList.remove('qopen'); document.querySelectorAll('.qw.sel').forEach(x => x.classList.remove('sel')); }
 function showQWord(el) {
   const [s, a, w] = el.dataset.qw.split(':').map(Number), W = QD.q[s][a - 1][0][w - 1], L = QD.lem[W[2]];
   document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play')); el.classList.add('play');
   const fam = L && L[2] ? (QD.rt[L[2]] || []).filter(i => i !== W[2]).map(i => QD.lem[i]).filter(Boolean).sort((x, y) => (!!y[1] - !!x[1]) || y[3] - x[3]) : [];
   const st = { 'k-known': '✓ connu', 'k-learn': 'en cours', 'k-new': 'pas encore appris' }[lemSt(W[2], W[0])], lf = L && L[1] ? L[1] : (lookup(W[0]) || {}).fr;
   let p = $('#wpop'); if (!p) { p = document.createElement('div'); p.id = 'wpop'; document.body.appendChild(p); }
-  p.className = 'wpop big';
-  p.innerHTML = `<div class="top2"><span class="ar" lang="ar" style="font-family:'HW Naskh',serif">${esc(W[0])}</span><div><b>${lf ? esc((W[3] ? W[3] + ' + ' : '') + lf + (W[4] ? ' + ' + W[4] : '')) : 'Mot outil'}</b><span class="note">${esc(W[1] || '')} · ${st}${L ? ' · ' + L[3] + ' fois dans le Coran' : ''}</span></div><button class="x" aria-label="Fermer">×</button></div>
-    ${L && L[2] ? `<div class="note">Racine <span class="ar-i" style="font-size:20px">${esc(L[2].split('').join(' '))}</span>${fam.length ? ' · la même famille :' : ''}</div>${fam.length ? `<div class="fam">${fam.slice(0, 6).map(f => `<span><span class="ar-i">${esc(f[0])}</span> ${f[1] ? esc(f[1].split(',')[0]) : ''} <small>×${f[3]}</small></span>`).join('')}</div>` : ''}` : ''}`;
-  clearTimeout(showWord.h); showWord.h = setTimeout(() => p.remove(), 9000);
+  p.className = 'wpop qcard'; p.dataset.k = el.dataset.qw; document.body.classList.add('qopen');
+  document.querySelectorAll('.qw.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
+  const mean = lf ? (W[3] ? W[3] + ' + ' : '') + lf + (W[4] ? ' + ' + W[4] : '') : 'Mot outil';
+  const stc = { 'k-known': 'ok', 'k-learn': 'mid', 'k-new': 'no' }[lemSt(W[2], W[0])];
+  p.innerHTML = `<div class="qc-head"><button class="x" aria-label="Fermer">×</button><span class="qc-ar" lang="ar">${esc(W[0])}</span></div>
+    <div class="qc-mean">${esc(mean)}</div>
+    <div class="qc-meta">${W[1] ? `<span>${esc(W[1])}</span>` : ''}<span class="chip ${stc}">${st}</span>${L ? `<span>${L[3]} fois dans le Coran</span>` : ''}<button class="chip again" data-again="1">🔊 Réécouter</button></div>
+    ${L && L[2] ? `<div class="qc-sec"><h4>Racine</h4><div class="qc-root" lang="ar">${L[2].split('').map(c => `<span>${esc(c)}</span>`).join('')}</div></div>` : ''}
+    ${fam.some(f => f[1]) ? `<div class="qc-sec"><h4>La même famille</h4><div class="qc-fam">${fam.filter(f => f[1]).slice(0, 6).map(f => `<div><span class="a" lang="ar">${esc(f[0])}</span><span class="f">${esc(f[1].split(',')[0])}</span><small>${f[3]} fois</small></div>`).join('')}</div></div>` : ''}
+    <p class="qc-tip">Touche à nouveau le mot (ou ×) pour fermer.</p>`;
+  clearTimeout(showWord.h);
+  requestAnimationFrame(() => { const r = el.getBoundingClientRect(), top = p.getBoundingClientRect().top; if (r.bottom > top - 12) scrollBy({ top: r.bottom - top + 24, behavior: 'smooth' }); else if (r.top < 70) scrollBy({ top: r.top - 90, behavior: 'smooth' }); });
   playFiles([audf(s, a, w)]).catch(() => speak(W[0])).finally(() => el.classList.remove('play'));
 }
 async function playSura(from = 1, to = 0) {
@@ -680,8 +716,8 @@ function renderSection() {
     <h1>${sc.em} ${esc(sc.name)}</h1><p>${dn} leçon${dn > 1 ? 's' : ''} réussie${dn > 1 ? 's' : ''} sur ${ls.length}</p></div></header>
   ${cs.length > 1 ? `<div class="subtabs">${cs.map((x, i) => `<button class="${i === ci ? 'on' : ''}" data-sub="${i}">${esc(sc.tab(i))}${x.lessons.length ? '' : ' 🔒'}</button>`).join('')}</div>` : ''}
   <p class="note" style="margin-bottom:14px">${esc(c.sub)}</p>
-  ${c.lessons.length ? `<div class="path">${c.lessons.map((l, i) => { const s = S.lessons[l.id], k = s?.done ? 'done' : l === cur ? 'cur' : s ? 'part' : '';
-    return `<button class="node ${k}" data-open="${l.id}" style="--x:${wave[i % 5]}px"><span class="c ${/[\u0600-\u06FF]/.test(l.glyph) ? 'ar' : ''}">${esc(l.glyph)}</span><span class="lb"><b>${/^Leçon/.test(l.title) ? '' : (i + 1) + '. '}${esc(l.title)}</b><span>${s?.done ? '⭐ ' + s.best + ' %' : s ? 'En cours' : l.items.length + ' éléments'}</span>${k === 'cur' ? '<span class="go">▶ C’est parti</span>' : ''}</span></button>`; }).join('')}</div>`
+  ${c.lessons.length ? `<div class="path">${c.lessons.map((l, i) => { const s = S.lessons[l.id], k = s?.auto ? 'done auto' : s?.done ? 'done' : l === cur ? 'cur' : s ? 'part' : '';
+    return `<button class="node ${k}" data-open="${l.id}" style="--x:${wave[i % 5]}px"><span class="c ${/[\u0600-\u06FF]/.test(l.glyph) ? 'ar' : ''}">${esc(l.glyph)}</span><span class="lb"><b>${/^Leçon/.test(l.title) ? '' : (i + 1) + '. '}${esc(l.title)}</b><span>${s?.auto ? '🧠 Mots déjà connus · quiz conseillé' : s?.done ? '⭐ ' + s.best + ' %' : s ? 'En cours' : l.items.length + ' éléments'}</span>${k === 'cur' ? '<span class="go">▶ C’est parti</span>' : ''}</span></button>`; }).join('')}</div>`
     : `<div class="soon">📦 Ce ${sc.id === 'medine' ? 'tome' : 'niveau'} arrive bientôt.</div>`}
   </div>`;
 }
@@ -945,7 +981,7 @@ function stepQuiz(l, el) {
 function quizEnd(l, el) {
   const pct = Math.round(Q.ok / Q.base * 100), pass = pct >= 70, s = S.lessons[l.id];
   if (!Q.saved) {
-    Q.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass && !s.done) addXP(10); if (pass) s.done = true; s.at = today(); if (pass) sfx('goal');
+    Q.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass && (!s.done || s.auto)) addXP(10); if (pass) { s.done = true; delete s.auto; } s.at = today(); if (pass) sfx('goal');
     if (pass) l.items.forEach(it => { if (!S.cards[it.ar]) S.cards[it.ar] = { box: 0, due: addDays(1), t: Date.now() }; });
     save(); markDay(); if (pass) setTimeout(confetti, 150);
   }
