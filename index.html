@@ -81,6 +81,11 @@ nav.tabs .n{background:var(--red);color:#fff;border-radius:10px;padding:0 6px;fo
 .qw .g{font-size:11px;line-height:1.15;color:var(--mut);max-width:92px;direction:ltr;font-family:system-ui,sans-serif}
 .qw.play{background:color-mix(in srgb,var(--lap) 18%,transparent)}
 .vnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--sc,var(--lap));color:var(--sc,var(--lap));font-size:13px;font-weight:700;margin:0 4px 10px;vertical-align:top;background:none;min-height:auto;padding:0}
+.fvtabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:16px;margin:0 0 14px}.fvtabs button{flex:1;border:0;background:none;padding:10px 6px;border-radius:12px;font:inherit;font-weight:700;color:var(--mut)}.fvtabs button.on{background:var(--sh,#3730a3);color:#fff}
+.fcard{background:var(--card);border-radius:20px;padding:16px;margin:0 0 14px;animation:fadeUp .35s both}.fcard h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--sh,#3730a3)}.fcard p{margin:0;font-size:17px;line-height:1.5}
+.fidee{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#78350f}.fidee h3{color:#92400e}
+.fplan{list-style:none;margin:0;padding:0;counter-reset:b}.fplan li{counter-increment:b;margin:0 0 8px}.fplan>li>button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;border:0;background:#eef2ff;border-radius:14px;padding:10px 12px;font:inherit;color:inherit}.fplan>li>button::before{content:counter(b);flex:none;width:26px;height:26px;border-radius:50%;background:var(--sh,#3730a3);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}.fplan small{display:block;color:var(--mut);font-size:13px}.fplan>li.on>button{outline:2px solid var(--sh,#3730a3)}
+.fvs{background:var(--card);border-radius:18px;padding:12px 14px;margin:0 0 10px}.fvs .ar{font-family:'HW Naskh',serif;direction:rtl;text-align:right;font-size:calc(26px * var(--arz,1));line-height:2;display:block}.fvs .tr{font-size:15px;margin:4px 0}.fvs details{margin-top:6px;font-size:15px;line-height:1.5}.fvs summary{color:var(--sh,#3730a3);font-weight:700;cursor:pointer}.fvs details p{margin:6px 0 0;background:#f8fafc;border-radius:12px;padding:10px}
 .vtr{direction:ltr;text-align:start;font-size:14px;color:var(--mut);margin:0 6px 14px;display:block}
 .fam{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;direction:rtl}.fam span{background:var(--bg);border-radius:8px;padding:2px 8px;font-size:13px;direction:ltr}.fam .ar-i{font-size:20px}
 .wpop.big{flex-direction:column;align-items:stretch;gap:4px}.wpop.big .top2{display:flex;align-items:center;gap:12px}
@@ -266,6 +271,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 <script src="pics.js"></script>
 <script src="gloss.js"></script>
 <script src="quran.js"></script>
+<script src="fiches.js"></script>
 <script src="schemes.js"></script>
 <script>{ const C = window.COURSES, i = C.findIndex(c => c.id === 'medine1'); C.unshift(C.splice(i, 1)[0]); }</script>
 <script>
@@ -618,11 +624,23 @@ function renderCoran() {
   <h2 class="ttl" style="margin-top:20px">${mine.length ? 'Les autres sourates' : 'Toutes les sourates'}</h2><div class="surl">${rest.map(row).join('')}</div>
   <h2 class="ttl" style="margin-top:20px">Pour aller plus loin</h2><div class="surl"><button class="row2" data-open="g-schemes"><span class="num">ف</span><span class="nm"><b>Racines et schèmes</b><span>Deviner le sens d’un mot jamais vu</span></span><span></span></button></div></div>`;
 }
+let FV = { s: 0, on: 0, b: -1 };
+function ficheHTML(s, F) {
+  const T = (window.TAFSIR || {})[s] || [], b = FV.b, blk = F.plan[b];
+  const verses = blk ? QD.q[s].slice(blk[0] - 1, blk[1]).map(([ws, trd], i) => { const a = blk[0] + i; return `<div class="fvs"><span class="ar" lang="ar">${esc(ws.map(w => w[0]).join(' '))} <button class="vnum" data-qv="${a}">${a}</button></span><div class="tr">${a}. ${esc(trd)}</div>${T[a - 1] ? `<details><summary>💡 Explication simple</summary><p>${esc(T[a - 1])}</p></details>` : ''}</div>`; }).join('') : '';
+  return `<div class="fcard"><h3>🎯 Thème central</h3><p>${esc(F.th)}</p></div>
+  <div class="fcard"><h3>🧭 Le plan en ${F.plan.length} parties</h3><ol class="fplan">${F.plan.map(([x, y, t], i) => `<li class="${i === b ? 'on' : ''}"><button data-fb="${i}"><span>${esc(t)}<small>${x === y ? 'Verset ' + x : 'Versets ' + x + ' à ' + y} · touche pour lire et comprendre</small></span></button>${i === b ? `<div style="margin-top:10px">${verses}</div>` : ''}</li>`).join('')}</ol></div>
+  <div class="fcard fidee"><h3>⭐ L’idée à retenir</h3><p>${esc(F.idee)}</p></div>
+  <p class="note">Thème, plan et idée : résumés écrits pour l’appli. Explication des versets : <i>Al-Mukhtasar fi Tafsir al-Quran</i> (Markaz Tafsir), traduction française, QuranEnc.com. Traduction : Muhammad Hamidullah.</p>`;
+}
 function renderSura() {
   const s = V.sura, nm = QD.names[s] || ['', ''], st = suraStats(s), gm = UI.gm ?? 1, lesson = suraLesson(s);
+  const F = window.FICHES && FICHES[s], fv = F && FV.s === s ? FV.on : 0;
+  const tabs = F ? `<div class="fvtabs"><button data-fv="0" class="${fv ? '' : 'on'}">📖 Lire en couleurs</button><button data-fv="1" class="${fv ? 'on' : ''}">📄 En une page</button></div>` : '';
   const gloss = (w, k) => { const L = QD.lem[w[2]], f = L && L[1] ? L[1] : (lookup(w[0]) || {}).fr; if (!f) return ''; if (gm === 0 || (gm === 1 && k === 'k-known')) return ''; return `<span class="g">${esc(f.split(/[,;]/)[0])}</span>`; };
+  if (fv) { app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="coranlist">${I.back} Lire le Coran</button><h1>${esc(nm[0])}</h1><p>${esc(nm[1])} · ${QD.q[s].length} versets</p></div></header>${tabs}${ficheHTML(s, F)}</div>`; return; }
   app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="coranlist">${I.back} Lire le Coran</button><h1>${esc(nm[0])}</h1><p>${esc(nm[1])} · ${st.pct} % des mots connus${st.g ? ', ' + st.g + ' en cours' : ''}</p></div></header>
-  <div class="legend"><span><i style="background:#15803d"></i>connu</span><span><i style="background:#d97706"></i>en cours</span><span><i style="background:#94a3b8"></i>pas encore</span></div>
+  ${tabs}  <div class="legend"><span><i style="background:#15803d"></i>connu</span><span><i style="background:#d97706"></i>en cours</span><span><i style="background:#94a3b8"></i>pas encore</span></div>
   <div class="row" style="margin-bottom:12px"><button class="btn" data-a="playsura">${I.spk} Écouter</button>${lesson.items.length ? `<button class="btn ghost" data-open="${lesson.id}">📚 Apprendre ses mots (${lesson.items.length + lesson.rest})</button>` : '<span class="note">🎉 Tous ses mots sont appris ou en cours.</span>'}</div>
   <div class="uiset"><span>Sens sous les mots :</span>${[[2, 'Tous'], [1, 'Mots pas encore connus'], [0, 'Aucun']].map(([v, n]) => `<button data-gm="${v}" class="${gm == v ? 'on' : ''}">${n}</button>`).join('')}</div>
   <p class="tapnote">Touche un mot pour son sens, sa racine et sa voix. Touche le numéro d’un verset pour l’écouter.</p>
@@ -641,9 +659,9 @@ function showQWord(el) {
   clearTimeout(showWord.h); showWord.h = setTimeout(() => p.remove(), 9000);
   playFiles([audf(s, a, w)]).catch(() => speak(W[0])).finally(() => el.classList.remove('play'));
 }
-async function playSura(from = 1) {
+async function playSura(from = 1, to = 0) {
   const s = V.sura, stop = playSura.tok = {};
-  for (let a = from; a <= QD.q[s].length; a++) for (let w = 1; w <= QD.q[s][a - 1][0].length; w++) {
+  for (let a = from; a <= (to || QD.q[s].length); a++) for (let w = 1; w <= QD.q[s][a - 1][0].length; w++) {
     if (playSura.tok !== stop || V.sura !== s) return;
     const el = document.querySelector(`[data-qw="${s}:${a}:${w}"]`); document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play')); el && el.classList.add('play'); el && el.scrollIntoView({ block: 'center', behavior: 'smooth' });
     try { await playFiles([audf(s, a, w)]); } catch (e) { await speak(QD.q[s][a - 1][0][w - 1][0]); }
@@ -1030,7 +1048,9 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-a=coranlist]')) { playSura.tok = null; go({ sura: null }); return; }
   const gmb = e.target.closest('[data-gm]'); if (gmb) { UI.gm = +gmb.dataset.gm; saveUI(); render(); return; }
   if (e.target.closest('[data-a=playsura]')) { playSura(1); return; }
-  const qv = e.target.closest('[data-qv]'); if (qv) { playSura(+qv.dataset.qv); return; }
+  const fvb = e.target.closest('[data-fv]'); if (fvb) { playSura.tok = null; FV = { s: V.sura, on: +fvb.dataset.fv, b: -1 }; render(); scrollTo(0, 0); return; }
+  const fbb = e.target.closest('[data-fb]'); if (fbb) { const i = +fbb.dataset.fb; FV.b = FV.b === i ? -1 : i; render(); const el = document.querySelectorAll('.fplan li')[i]; el && el.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  const qv = e.target.closest('[data-qv]'); if (qv) { const a = +qv.dataset.qv; playSura(a, FV.on && FV.s === V.sura ? a : 0); return; }
   if (e.target.closest('[data-a=session]')) { const d = dueCards().length; if (d) { R = null; V.session = true; location.hash = 'reviser'; if (V.view === 'reviser') render(); } else { Q = null; WQ = null; go({ lesson: nextSessionLesson().id, step: 0 }); } return; }
   const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } Q = null; WQ = null; go({ lesson: l.id, step: 0 }); return; }
   const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
