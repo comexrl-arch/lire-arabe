@@ -295,6 +295,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 <script src="quran.js"></script>
 <script src="fiches.js"></script>
 <script src="subtil.js"></script>
+<script src="voix.js"></script>
 <script src="schemes.js"></script>
 <script>{ const C = window.COURSES, i = C.findIndex(c => c.id === 'medine1'); C.unshift(C.splice(i, 1)[0]); }</script>
 <script>
@@ -450,6 +451,7 @@ function webSpeak(text, rate) {
   });
 }
 const AUD = window.AUDIO || {};
+Object.entries(window.VOIX || {}).forEach(([t, f]) => { if (!AUD[t]) AUD[t] = [f]; });
 C.forEach(c => c.lessons.forEach(l => (l.verses || []).forEach((v, i) => { AUD[v[0]] = v[0].split(' ').map((_, k) => [l.sura, i + 1, k + 1].map(n => String(n).padStart(3, '0')).join('_')); })));
 function playFiles(files, slow) {
   return files.reduce((p, f) => p.then(() => new Promise((res, rej) => {
@@ -850,7 +852,7 @@ function stepListen(l, el) {
     return;
   }
   const words = l.kind !== 'letters' && l.kind !== 'forms';
-  el.innerHTML = `${l.full ? '<p class="detail" style="margin-top:0">Les cases marquées <b>récitation</b> sont lues par un vrai récitateur, avec leur terminaison (audio de Quran.com). Les autres sont lues par la voix de synthèse, qui coupe la fin du mot : pour celles-là, fie-toi à l’écriture pour <b>-oun, -an, -in, -ou, -a, -i</b>.</p>' : ''}<p class="note">Touche une ${words ? 'case' : 'lettre'} pour l’entendre${l.kind === 'letters' ? ' et voir sa prononciation' : ''}.</p>
+  el.innerHTML = `${l.full ? '<p class="detail" style="margin-top:0">Les cases marquées <b>récitation</b> sont lues par un vrai récitateur, avec leur terminaison (audio de Quran.com). Les autres sont lues par une voix arabe qui suit les voyelles écrites.</p>' : ''}<p class="note">Touche une ${words ? 'case' : 'lettre'} pour l’entendre${l.kind === 'letters' ? ' et voir sa prononciation' : ''}.</p>
   <div class="grid">${l.items.map((it, i) => `<button class="tile ${words && it.ar.length > 2 ? 'w' : ''}" data-i="${i}">${picHTML(it.pic)}<span class="ar" lang="ar">${esc(it.ar)}</span><b>${esc(it.tr)}</b>${it.fr && words ? `<span>${esc(it.fr)}</span>` : ''}${it.heard ? `<span>entendu : <span class="ar-i">${esc(it.heard)}</span></span>` : ''}${it.n ? `<span>${it.n.toLocaleString('fr-FR')} fois</span>` : ''}${AUD[it.ar] ? '<span class="rq">récitation</span>' : ''}</button>`).join('')}</div>
   <div id="det"></div>
   <div class="row"><button class="btn" data-step="2">S’entraîner à prononcer</button></div>`;
