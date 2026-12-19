@@ -570,6 +570,12 @@ function unlocked(l) {
   return true; /* niveau intermédiaire : tout est ouvert, les bases servent de révision */
 }
 function nextSessionLesson() { for (const k of Object.keys(S.my || {}).sort((a, b) => (S.my[a] - S.my[b]))) { if (!window.QURAN || !QURAN.q[k]) continue; const l = suraLesson(+k); if (l.items.length) return l; } return nextLesson(); }
+/* Leçon suivante dans le même parcours (Médine, grammaire, vocabulaire…), sans changer de thème */
+function nextInSec(l) {
+  if (!l || /^su-/.test(l.id)) return nextSessionLesson();
+  const ls = secLessons(secOf(l.course)), i = ls.findIndex(x => x.id === l.id), after = ls.slice(i + 1);
+  return after.find(x => !S.lessons[x.id]?.done) || ls.find(x => x.id !== l.id && !S.lessons[x.id]?.done) || after[0] || l;
+}
 function nextLesson() { return allLessons.find(l => l.course !== 'bases' && !S.lessons[l.id]?.done) || allLessons.find(l => !S.lessons[l.id]?.done) || allLessons[0]; }
 
 /* Leçon cochée toute seule quand tous ses mots sont déjà connus (cartes vertes) ; le quiz reste proposé */
@@ -1005,7 +1011,7 @@ function quizEnd(l, el) {
   <div class="row"><button class="btn ghost" data-a="again">Refaire le quiz</button>${pass ? `<button class="btn" data-a="next">Leçon suivante</button>` : `<button class="btn" data-step="1">Réécouter</button>`}</div>`;
   el.onclick = e => {
     if (e.target.closest('[data-a=again]')) { Q = null; stepQuiz(l, el); }
-    if (e.target.closest('[data-a=next]')) { const n = nextLesson(); Q = null; go({ lesson: n.id, step: 0 }); }
+    if (e.target.closest('[data-a=next]')) { const n = nextInSec(l); Q = null; WQ = null; if (n.id === l.id) { go({ lesson: null, sec: secOf(l.course).id }); return; } V.sub = secCourses(secOf(n.course)).findIndex(c => c.id === n.course); go({ lesson: n.id, step: 0 }); }
   };
 }
 
@@ -1124,7 +1130,7 @@ setTimeout(() => sync(), 800);
 
 /* Hors ligne + installation quand l'appli est hébergée sur son propre site */
 try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active && r.active.postMessage('audio')).catch(() => {}); } catch (e) {}
-window.APPX = { QD, C, AUD, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>
