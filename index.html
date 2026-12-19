@@ -107,6 +107,7 @@ body.qopen .sec-coran{padding-bottom:55vh}
 .sverse{margin-top:14px;background:#fef3c7;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}.sverse .ar{font-family:'HW Naskh',serif;font-size:24px;direction:rtl;text-align:center;line-height:1.9}.sverse .note{text-align:center;color:#78350f}
 .hfc{background:var(--card);border-radius:24px;padding:30px 16px;margin:10px 0 14px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:220px;justify-content:center}.hfc .ar{font-family:'HW Naskh',serif;font-size:calc(54px * var(--arz,1));line-height:1.6}.hffr{font-size:22px;font-weight:700;text-align:center;color:#3730a3;min-height:30px}
 .xtra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.xtra button{border:0;border-radius:18px;padding:14px 12px;text-align:start;font:inherit;color:#fff;min-height:auto;display:flex;flex-direction:column;gap:2px}.xtra b{font-size:16px}.xtra span{font-size:12.5px;opacity:.9}.xtra .x1{background:linear-gradient(135deg,#7c3aed,#3730a3)}.xtra .x2{background:linear-gradient(135deg,#0ea5e9,#0369a1)}.xtra .x3{background:linear-gradient(135deg,#f59e0b,#b45309)}
+.prompt .ar.gapline,.gapline{font-size:calc(34px * var(--arz,1))!important;line-height:2!important}.gapb{display:inline-block;min-width:70px;border-bottom:3px dashed currentColor;color:var(--mut);padding:0 8px;text-align:center}.gapb.ok{color:#15803d;border-color:#15803d}.gapb.ko{color:#dc2626;border-color:#dc2626}
 .qc-tip{margin:10px 0 0;font-size:12px;color:var(--mut);text-align:center}.qw.sel{outline:2px solid #3730a3;border-radius:10px}
 .wpop.big{flex-direction:column;align-items:stretch;gap:4px}.wpop.big .top2{display:flex;align-items:center;gap:12px}
 .wd{cursor:pointer;border-radius:8px;padding:0 3px;transition:background .15s}.wd:hover,.wd.on{background:color-mix(in srgb,var(--lap) 18%,transparent)}
@@ -666,7 +667,7 @@ function renderCoran() {
   const my = S.my || {}, mine = SURS.filter(s => my[s]), rest = SURS.filter(s => !my[s]);
   const row = s => { const st = suraStats(s), nm = QD.names[s] || ['', '']; return `<div style="position:relative"><button class="row2" data-sura="${s}"><span class="num">${s}</span><span class="nm"><b>${esc(nm[0])}</b><span>${esc(nm[1])} · ${QD.q[s].length} versets · ${st.pct} % des mots connus</span><span class="bar"><i style="width:${st.pct}%;background:#15803d"></i></span></span><span style="width:34px"></span></button><button class="star ${my[s] ? 'on' : ''}" data-my="${s}" aria-label="Je la récite" style="position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%)">${my[s] ? '★' : '☆'}</button></div>`; };
   app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Accueil</button><h1>🌙 Lire le Coran</h1><p>La Fatiha et le Juz Amma, mot à mot</p></div></header>
-  <div class="xtra"><button class="x1" data-o="defi"><b>🧩 Défi du verset</b><span>${S.defiDay === today() ? '✓ Fait aujourd’hui · un autre ?' : 'Un verset par jour à remettre en ordre'}</span></button><button class="x3" data-o="subtil"><b>💎 Subtilités</b><span>Mots proches : la nuance en 1 minute</span></button></div>
+  <div class="xtra"><button class="x1" data-ox="defi"><b>🧩 Défi du verset</b><span>${S.defiDay === today() ? '✓ Fait aujourd’hui · un autre ?' : 'Un verset par jour à remettre en ordre'}</span></button><button class="x3" data-ox="subtil"><b>💎 Subtilités</b><span>Mots proches : la nuance en 1 minute</span></button></div>
   <div class="legend"><span><i style="background:#15803d"></i>connu</span><span><i style="background:#d97706"></i>en cours</span><span><i style="background:#94a3b8"></i>pas encore</span></div>
   <p class="note">Touche ☆ pour les sourates que tu récites : elles passent en haut, et l’appli t’apprend leurs mots en premier.</p>
   ${mine.length ? `<h2 class="ttl">⭐ Mes sourates</h2><div class="surl">${mine.map(row).join('')}</div>` : ''}
@@ -907,8 +908,12 @@ function makeQuiz(l) {
   const ls = C.find(c => c.id === l.course).lessons, idx = ls.indexOf(l);
   const pool = l.items.concat(ls.slice(Math.max(0, idx - 3), idx).filter(x => x.kind === l.kind || (l.kind === 'forms' && x.kind === 'letters')).flatMap(x => x.items));
   const uniq = (arr, f) => [...new Map(arr.map(x => [f(x), x])).values()];
-  const items = shuffle(l.items).slice(0, 10);
-  while (items.length < 8) items.push(l.items[items.length % l.items.length]);
+  const QN = 20, items = [];
+  while (items.length < QN && l.items.length) items.push(...shuffle(l.items));
+  items.length = Math.min(items.length, QN);
+  const SENT = !['letters', 'forms', 'syll', 'verse', 'write'].includes(l.kind);
+  const strip = w => w.replace(/[^\u0621-\u064A]/g, '');
+  const wordPool = uniq(pool.filter(p => p.ar).flatMap(p => p.ar.trim().split(/\s+/)).filter(w => strip(w).length >= 2), w => strip(w));
   const qs = items.map((it, n) => {
     let type = ['listen', 'read', 'mean'][n % 3];
     if (type === 'mean' && (!it.fr || l.kind === 'forms')) type = 'read';
@@ -917,21 +922,28 @@ function makeQuiz(l) {
     if (type === 'listen' && it.heard) type = 'read';
     if (it.pic && n % 4 === 0) type = 'pic';
     const nw = it.ar.trim().split(/\s+/).length;
-    if (type !== 'pic' && n % 4 === 2 && nw >= 3 && nw <= 7 && it.fr && !['letters', 'forms', 'syll', 'verse', 'write'].includes(l.kind)) return { it, type: 'order', words: it.ar.trim().split(/\s+/) };
+    const ws = it.ar.trim().split(/\s+/);
+    if (SENT && it.fr && type !== 'pic' && n % 4 === 2 && nw >= 3 && nw <= 8) return { it, type: 'order', words: ws };
+    if (SENT && it.fr && nw >= 2 && (n % 4 === 1 || (n % 4 === 3 && n % 8 === 3))) {
+      const cand = ws.map((w, k) => k).filter(k => strip(ws[k]).length >= 2 && !/^[؟?!.،]+$/.test(ws[k]));
+      const k = cand.sort((a, b) => strip(ws[b]).length - strip(ws[a]).length)[Math.floor(Math.random() * Math.min(2, cand.length))];
+      const dis = shuffle(wordPool.filter(w => strip(w) !== strip(ws[k]) && !ws.some(x => strip(x) === strip(w)))).slice(0, 3);
+      if (k !== undefined && dis.length === 3) return { it, type: 'gap', ws, k, gopts: shuffle([ws[k], ...dis]) };
+    }
     const field = type === 'listen' || type === 'pic' ? 'ar' : type === 'mean' ? 'fr' : 'tr';
     const others = shuffle(uniq(pool.filter(p => p[field] && p[field] !== it[field]), p => p[field])).slice(0, 3);
     const form = type === 'form' ? it.forms[1 + Math.floor(Math.random() * (it.forms.length - 1))] : null;
     return { it, type, form, opts: shuffle([it, ...others]), field: type === 'form' ? 'tr' : field };
   });
   const pp = uniq(l.items.filter(x => x.fr && x.ar.length <= 28 && !['letters', 'forms', 'syll'].includes(l.kind)), x => x.fr);
-  if (pp.length >= 4) qs.splice(Math.min(4, qs.length), 0, { type: 'pairs', it: pp[0], set: shuffle(pp).slice(0, 4) });
+  if (pp.length >= 4) { qs.splice(Math.min(4, qs.length), 0, { type: 'pairs', it: pp[0], set: shuffle(pp).slice(0, 4) }); if (qs.length > QN) qs.pop(); }
   return qs;
 }
 let Q = null;
 function quizAnswered(l, el, q, right) {
   if (!q.retry) { if (right) { Q.ok++; addXP(2); } }
   sfx(right ? 'ok' : 'ko');
-  if (!right && !q.retry) { const c = Object.assign({}, q, { retry: true }); if (c.opts) c.opts = shuffle(c.opts); if (c.set) c.set = shuffle(c.set); Q.qs.push(c); }
+  if (!right && !q.retry) { const c = Object.assign({}, q, { retry: true }); if (c.opts) c.opts = shuffle(c.opts); if (c.gopts) c.gopts = shuffle(c.gopts); delete c.bank; if (c.set) c.set = shuffle(c.set); Q.qs.push(c); }
   const fb = q.type === 'pairs' ? '' : `<div class="fb"><p class="tapnote">${right ? '✓ Bravo !' : 'La bonne réponse :'} touche un mot pour voir son sens.</p><div class="sentence ar" lang="ar">${arWords(q.it.ar)}</div><div class="note">${esc(q.it.tr || '')}${q.it.fr ? ' · ' + esc(q.it.fr) : ''}</div></div>`;
   $('#qfb').innerHTML = fb + (!right && !q.retry ? '<p class="note" style="margin-top:8px">↻ Cette question reviendra à la fin.</p>' : '');
   $('#nx').classList.remove('hide'); $('#nx').focus();
@@ -959,6 +971,20 @@ function stepQuiz(l, el) {
         $('#oa').classList.add(right ? 'ok' : 'ko'); $('#ochk').classList.add('hide'); speak(q.it.say || q.it.ar);
         quizAnswered(l, el, q, right);
       }
+    };
+    return;
+  }
+  if (q.type === 'gap') {
+    el.innerHTML = `<div class="q">${head}<h2>Trouve le mot qui manque</h2><p style="margin:-4px 0 12px">${esc(q.it.fr)}</p>
+      <div class="prompt"><span class="ar gapline" lang="ar">${q.ws.map((w, k) => k === q.k ? '<span class="gapb">…</span>' : esc(w)).join(' ')}</span></div>
+      <div class="opts">${q.gopts.map((o, j) => `<button class="opt" data-g2="${j}"><span class="ar">${esc(o)}</span></button>`).join('')}</div>${tail}</div>`;
+    el.onclick = e => {
+      if (e.target.closest('#nx')) { Q.i++; Q.ans = null; stepQuiz(l, el); return; }
+      const o = e.target.closest('[data-g2]'); if (!o || Q.ans !== null) return;
+      Q.ans = +o.dataset.g2; const right = q.gopts[Q.ans] === q.ws[q.k];
+      el.querySelectorAll('[data-g2]').forEach((b, j) => { if (q.gopts[j] === q.ws[q.k]) b.classList.add('ok'); else if (j === Q.ans) b.classList.add('ko'); });
+      const gb = el.querySelector('.gapb'); if (gb) { gb.textContent = q.ws[q.k]; gb.classList.add(right ? 'ok' : 'ko'); }
+      speak(q.it.say || q.it.ar); quizAnswered(l, el, q, right);
     };
     return;
   }
@@ -1025,7 +1051,7 @@ function renderReview() {
   if (!k) {
     const total = Object.keys(S.cards).length;
     app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Répétition espacée : chaque carte revient juste avant que tu l’oublies.</p></div></header>
-    <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-o="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
+    <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
     ${V.session && total ? `<div class="done-box"><b>Révisions faites ✓</b>On passe à la leçon du jour.</div><div class="row"><button class="btn" data-a="sessnext">▶ Continuer la séance</button></div>` : ''}
     <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b>Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
     ${total ? `<div class="row"><button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button></div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
@@ -1034,7 +1060,7 @@ function renderReview() {
   }
   const it = itemMap[k], big = it.ar.length > 3;
   app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>${R.list.length - R.i} carte${R.list.length - R.i > 1 ? 's' : ''} restante${R.list.length - R.i > 1 ? 's' : ''}</p></div></header>
-  <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-o="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
+  <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
   <div class="card">${it.pic ? picHTML(it.pic) : ''}<span class="ar ${big ? 'w' : ''}" lang="ar" style="${/\s/.test(it.ar.trim()) ? 'font-size:38px;line-height:1.8' : ''}">${R.show ? arWords(it.ar) : esc(it.ar)}</span>
     ${R.show ? `<div class="ans"><b>${esc(it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.fr)}</span>` : ''}</div>` : '<p class="note">Lis-le à voix haute, puis vérifie.</p>'}
     <button class="btn ghost" data-a="spk">${I.spk} Écouter</button></div>

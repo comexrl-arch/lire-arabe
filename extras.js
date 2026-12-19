@@ -102,7 +102,7 @@
   window.openHF = hfStart;
 
   document.addEventListener('click', e => {
-    const o = e.target.closest('[data-o]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ defi: openDefi, subtil: openSubtil, hf: openHF })[o.dataset.o](); return; }
+    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ defi: openDefi, subtil: openSubtil, hf: openHF })[o.dataset.ox](); return; }
     const x = e.target.closest('#ovl [data-x]'); if (!x) return;
     e.preventDefault(); e.stopPropagation(); const a = x.dataset.x, j = +x.dataset.j;
     if (a === 'close') return closeOv();
