@@ -111,6 +111,17 @@ header.top:has(.back){padding-top:calc(8px + env(safe-area-inset-top));padding-b
 body.quiz nav.tabs{display:none}body.quiz .steps,body.quiz header.top::after{display:none}body.quiz header.top{margin-bottom:12px}body.quiz #body>*,body.quiz .q{animation:none}body.quiz .q h2{font-size:20px;margin:8px 0 10px}body.quiz .q .bar{margin:4px 0 8px}
 body.quiz .q .prompt{min-height:110px;padding:8px;margin-bottom:10px}body.quiz .q .prompt .pic.sc{width:min(230px,58vw)}body.quiz .q .prompt .ar{font-size:64px}body.quiz .q .prompt .ar.w{font-size:44px}body.quiz .opt{min-height:58px;padding:4px 8px}body.quiz .opt .ar{font-size:32px;line-height:1.45}
 #qfoot.on{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:2px solid var(--gold,#d6a84b);box-shadow:0 -8px 28px rgb(0 0 0/.22);padding:10px 16px calc(12px + env(safe-area-inset-bottom));max-height:56vh;overflow:auto}#qfoot #nx{width:100%;max-width:560px;min-height:50px}#qfoot .fb{border:0;background:none;padding:0;margin:0 auto 8px;max-width:560px}#qfoot .fb .sentence{line-height:1.6}#qfoot p{margin:0 0 4px}body.quiz:has(#qfoot.on) #body{padding-bottom:46vh}
+.ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em}.ic svg{width:100%;height:100%;display:block}.btn .ic,.chip .ic{--icg:currentColor}
+#app.in-r{animation:inR .26s cubic-bezier(.2,.7,.2,1)}#app.in-l{animation:inL .26s cubic-bezier(.2,.7,.2,1)}#app.in-r *,#app.in-l *{animation-duration:0s!important;animation-delay:0s!important}@keyframes inR{from{opacity:.2;transform:translateX(34px)}}@keyframes inL{from{opacity:.2;transform:translateX(-34px)}}
+.spk{position:fixed;z-index:70;pointer-events:none}.spk i{position:absolute;width:7px;height:7px;margin:-3px;border-radius:50%;background:#d8b56a;animation:spk .7s ease-out both}.spk i.st{width:12px;height:12px;margin:-6px;border-radius:0;background:#e6c77d;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}@keyframes spk{0%{transform:scale(.2);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
+.bravo{margin-inline-end:6px;color:light-dark(#2f7d4a,#7fd3a3);font-size:17px;display:inline-block;animation:okPop .4s}
+.bar i.grow{animation:grow .5s ease-out}@keyframes grow{from{width:var(--w0)}}
+.sring{position:relative;width:150px;height:150px;margin:4px auto 6px}.sring svg{width:100%;height:100%;transform:rotate(-90deg)}.sring circle{fill:none;stroke:color-mix(in srgb,var(--gold,#d6a84b) 22%,transparent);stroke-width:9}.sring .v{stroke:var(--gold,#d6a84b);stroke-linecap:round;stroke-dashoffset:var(--o);animation:ring .95s cubic-bezier(.2,.7,.2,1)}@keyframes ring{from{stroke-dashoffset:var(--l)}}.sring b,.done-box .sring b{position:absolute;inset:0;display:grid;place-items:center;font-size:32px;margin:0}
+.sst{display:flex;justify-content:center;gap:8px;margin:0 0 12px}.sst i{font-style:normal;font-size:34px;line-height:1;color:color-mix(in srgb,var(--mut) 35%,transparent)}.sst i.on{color:var(--gold,#d6a84b);animation:starIn .5s cubic-bezier(.3,1.7,.5,1) both}.sst i:nth-child(1){animation-delay:.55s}.sst i:nth-child(2){animation-delay:.75s}.sst i:nth-child(3){animation-delay:.95s}@keyframes starIn{from{transform:scale(0) rotate(-60deg);opacity:0}}
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:96}.confetti svg{position:absolute;top:-28px;animation:gold 2.2s cubic-bezier(.3,.2,.6,1) both}@keyframes gold{0%{opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),108vh) rotate(var(--r));opacity:.3}}
+.qline{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:18px 0 8px;color:var(--ink);text-decoration:none;font-size:16px}.qline b{color:var(--gold);font-size:18px}.qline .bar{grid-column:1/-1;margin:0}
+button:active,.stile:active,.btn:active{transition:transform .08s}.btn:active:not(:disabled),.opt:active,.wkc:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.sring .v,.sst i.on,.bravo,.bar i.grow{animation:none}}
 .waq{font-style:normal;font-size:.55em;opacity:.75}.ovl{--sh:#1f5d50}.ovl .fvs summary{color:light-dark(#1f5d50,#8fd3bf)}
 .ovl-open .wpop{z-index:90;bottom:calc(12px + env(safe-area-inset-bottom))}body.qopen .ovl{padding-bottom:60vh}
 .xtra .x4{background:linear-gradient(135deg,#0f766e,#134e4a)}
@@ -277,7 +288,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 .node .lb b{font-weight:500}
 .node .lb span{font-size:14px;color:var(--mut)}
 .node.done .c{background:var(--sh);color:#fff;border-color:var(--sh);box-shadow:0 4px 0 color-mix(in srgb,var(--sc) 60%,#000)}
-.node.auto .c::after{content:"🧠"!important;background:#e0f2fe!important;font-size:13px!important}
+.node.auto .c::after{content:"★"!important;background:#e0f2fe!important;font-size:13px!important}
 .node.done .c::after{content:"✓";position:absolute;bottom:-4px;inset-inline-end:-4px;background:#f5b301;color:#fff;font:700 13px/22px Rubik,sans-serif;width:22px;height:22px;border-radius:50%;text-align:center;border:2px solid var(--bg)}
 .node.cur .c{background:var(--sc2);color:var(--sc);border-color:var(--sc);width:80px;height:80px;box-shadow:0 5px 0 var(--sc)}
 .node.cur .lb b{color:var(--sc);font-weight:600}
@@ -285,7 +296,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 .node.part .c{border-color:var(--sc)}
 @media(prefers-reduced-motion:no-preference){.node.cur .c{animation:pulse 1.8s ease-in-out infinite}.stile{transition:transform .12s}.stile:active{transform:translateY(3px)}
 @keyframes pulse{50%{transform:scale(1.07)}}
-.confetti{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:20;animation:fall 1.8s ease-in forwards}
+
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.6}}}
 </style>
 <link rel="stylesheet" href="theme.css">
@@ -313,6 +324,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 <script src="pics.js"></script>
 <script src="gloss.js"></script>
 <script src="quran.js"></script>
+<script src="icons.js"></script>
 <script src="themes.js"></script>
 <script src="fiches.js"></script>
 <script src="subtil.js"></script>
@@ -592,12 +604,28 @@ function recognize(key, row) {
 /* ---------- Navigation ---------- */
 let V = { view: 'parcours', lesson: null, step: 0 };
 const go = (patch) => {
-  const was = V; V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0);
+  const was = V, d0 = lvl0(V); V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0); slide(lvl0(V) - d0);
   if (V.lesson || V.view !== 'parcours' || !V.sec) return;
   /* On rouvre la liste là où on en était : la leçon quittée, sinon la leçon en cours */
   const at = (was.lesson && document.querySelector(`.path [data-open="${was.lesson}"]`)) || (was.sura && !V.sura && document.querySelector(`[data-sura="${was.sura}"]`)) || (!V.sura && document.querySelector('.path .node.cur'));
   if (at && at.getBoundingClientRect().bottom > innerHeight - 90) at.scrollIntoView({ block: 'center' });
 };
+/* Passage d'écran : on avance vers la gauche, on revient vers la droite */
+const lvl0 = v => v.lesson ? 3 : v.view !== 'parcours' ? 1 : v.sec ? (v.sura ? 2 : 1) : 0;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function slide(k) { if (!k || calm()) return; app.classList.remove('in-r', 'in-l'); void app.offsetWidth; const c = k > 0 ? 'in-r' : 'in-l'; app.classList.add(c); clearTimeout(slide.h); slide.h = setTimeout(() => app.classList.remove(c), 300); }
+/* Étincelles dorées autour de la bonne réponse */
+function sparkle(el) {
+  if (!el || calm()) return; const r = el.getBoundingClientRect(), box = document.createElement('div'); box.className = 'spk'; box.style.left = r.left + r.width / 2 + 'px'; box.style.top = r.top + r.height / 2 + 'px';
+  for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + Math.random() * .3, e = document.createElement('i'); e.style.setProperty('--x', Math.cos(a) * (r.width / 2 + 14 + Math.random() * 22) + 'px'); e.style.setProperty('--y', Math.sin(a) * (r.height / 2 + 12 + Math.random() * 20) + 'px'); if (i % 3 === 0) e.className = 'st'; box.appendChild(e); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 800);
+}
+/* Fin de quiz : anneau qui se remplit, pourcentage qui monte, une à trois étoiles */
+function scoreRing(p) {
+  const L = 2 * Math.PI * 52, n = p >= 95 ? 3 : p >= 85 ? 2 : p >= 70 ? 1 : 0, still = calm();
+  setTimeout(() => { const b = document.querySelector('.sring b'); if (!b || still) return; const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 900), v = 1 - Math.pow(1 - k, 3); if (!b.isConnected) return; b.textContent = Math.round(p * v) + ' %'; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, 0);
+  return `<div class="sring" role="img" aria-label="${p} %"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${L}" style="--l:${L};--o:${L * (1 - p / 100)}"/></svg><b>${p} %</b></div><div class="sst">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</div>`;
+}
 /* Geste retour de l'iPhone : chaque niveau ouvert ajoute une entrée, le retour remonte d'un niveau */
 const depth = () => (window.ovDepth ? ovDepth() : 0) + (V.view !== 'parcours' && !V.lesson ? 1 : 0) + (V.lesson ? (V.sec || V.view !== 'parcours' ? 2 : 1) : 0) + (!V.lesson && V.view === 'parcours' && V.sec ? (V.sura ? 2 : 1) : 0);
 let guards = 0, quiet = false;
@@ -711,40 +739,39 @@ function render() {
 
 const SECS = [
   { id: 'coran', em: '🌙', bg: 'ق', name: 'Lire le Coran', ds: 'Sourates, grands thèmes et récits des prophètes', test: c => c === 'sourates', tab: () => '' },
-  { id: 'medine', em: '📖', bg: 'م', name: 'Méthode de Médine', ds: 'Le livre, leçon par leçon, avec images', test: c => c.startsWith('medine'), tab: i => 'Tome ' + (i + 1) },
-  { id: 'vocab', em: '🗂️', bg: 'ك', name: 'Vocabulaire du Coran', ds: 'Les 300 mots les plus fréquents, en 3 niveaux', test: c => c.startsWith('voc'), tab: i => 'Niveau ' + (i + 1) },
-  { id: 'gram', em: '🧩', bg: 'ن', name: 'Grammaire du Coran', ds: 'Les structures de chaque verset', test: c => c === 'grammaire', tab: () => '' },
-  { id: 'ecrit', em: '✍️', bg: 'ق', name: 'Cahier d’écriture', ds: 'Écris au doigt ou au stylet, l’appli corrige', test: c => c === 'ecriture', tab: () => '' },
-  { id: 'bases', em: '✏️', bg: 'ب', name: 'Révision des bases', ds: 'Alphabet, voyelles, premières sourates', test: c => c === 'bases', tab: () => '' }
+  { id: 'medine', short: 'Médine', em: '📖', bg: 'م', name: 'Méthode de Médine', ds: 'Le livre, leçon par leçon, avec images', test: c => c.startsWith('medine'), tab: i => 'Tome ' + (i + 1) },
+  { id: 'vocab', short: 'Vocabulaire', em: '🗂️', bg: 'ك', name: 'Vocabulaire du Coran', ds: 'Les 300 mots les plus fréquents, en 3 niveaux', test: c => c.startsWith('voc'), tab: i => 'Niveau ' + (i + 1) },
+  { id: 'gram', short: 'Grammaire', em: '🧩', bg: 'ن', name: 'Grammaire du Coran', ds: 'Les structures de chaque verset', test: c => c === 'grammaire', tab: () => '' },
+  { id: 'ecrit', short: 'Écriture', em: '✍️', bg: 'ق', name: 'Cahier d’écriture', ds: 'Écris au doigt ou au stylet, l’appli corrige', test: c => c === 'ecriture', tab: () => '' },
+  { id: 'bases', short: 'Bases', em: '✏️', bg: 'ب', name: 'Révision des bases', ds: 'Alphabet, voyelles, premières sourates', test: c => c === 'bases', tab: () => '' }
 ];
 const secOf = cid => SECS.find(x => x.test(cid)) || SECS[0];
 const secCourses = sc => C.filter(c => sc.test(c.id));
 const secLessons = sc => secCourses(sc).flatMap(c => c.lessons);
 function renderHome() {
   const nid = planNext(), n = nid ? planInfo(nid) : null, started = Object.keys(S.lessons).length, st = streak(), d = dueCards().length;
-  const doneAll = allLessons.filter(l => S.lessons[l.id]?.done).length;
   const h = new Date().getHours(), hi = h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour';
+  const q = quranPct(), big = SECS[0];
   app.innerHTML = `
-  <header class="top homeHead"><div class="in"><div class="hello">${hi} Rony 👋</div><h1>Lire l’arabe</h1>
-    <div class="chips"><span class="chip">🔥 ${st} jour${st > 1 ? 's' : ''}</span><span class="chip">⭐ ${doneAll} leçon${doneAll > 1 ? 's' : ''} réussie${doneAll > 1 ? 's' : ''}</span><span class="chip">🔁 ${d} à réviser</span></div></div></header>
+  <header class="top homeHead"><div class="in"><div class="hello">${hi} Rony</div><h1>Lire l’arabe</h1></div></header>
   ${dailyCard(n, d)}
   ${planCard()}
-  ${(() => { const q = quranPct(); return `<a class="quran" href="#progres" style="display:block;text-decoration:none;color:inherit"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span>📖 Mots du Coran que tu reconnais</span><b>${q.pct} %</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></div><span class="note">${q.words} mots fréquents appris sur ${q.total}. Les 300 couvrent ${q.max} % du texte.</span></a>`; })()}
   <h2 class="ttl">Tes parcours</h2>
-  <div class="secgrid">
-  ${SECS.map(sc => { const ls = secLessons(sc), dn = ls.filter(l => S.lessons[l.id]?.done).length, pc = ls.length ? Math.round(dn / ls.length * 100) : 0;
-    return `<button class="stile sec-${sc.id}" data-sec="${sc.id}"><span class="bg ar" aria-hidden="true">${sc.bg}</span><span class="em">${sc.em}</span><span class="nm">${esc(sc.name)}</span><span class="ds">${esc(sc.ds)}</span><span class="ct">${sc.id === 'coran' ? SURS.length + ' sourates' : dn + '/' + ls.length + ' leçons'}</span>${sc.id === 'coran' ? '' : `<span class="pg"><i style="width:${pc}%"></i></span>`}</button>`; }).join('')}
-  <a class="stile sec-rev" href="#reviser" style="text-decoration:none"><span class="bg ar" aria-hidden="true">ر</span><span class="em">🔁</span><span class="nm">Réviser mes cartes</span><span class="ds">Ce que tu as appris revient au bon moment</span><span class="badge" style="align-self:flex-start">${d} à revoir</span></a>
+  <button class="stile wide sec-coran" data-sec="coran"><span class="em">${big.em}</span><span class="stx"><span class="nm">${esc(big.name)}</span><span class="ds">${esc(big.ds)}</span></span></button>
+  <div class="secgrid s3">
+  ${SECS.slice(1).map(sc => { const ls = secLessons(sc), dn = ls.filter(l => S.lessons[l.id]?.done).length, pc = ls.length ? Math.round(dn / ls.length * 100) : 0;
+    return `<button class="stile sec-${sc.id}" data-sec="${sc.id}" aria-label="${esc(sc.name)}, ${dn} leçons sur ${ls.length}"><span class="em">${sc.em}</span><span class="nm">${esc(sc.short)}</span><span class="pg"><i style="width:${pc}%"></i></span></button>`; }).join('')}
+  <a class="stile sec-rev" href="#reviser"><span class="em">🔁</span><span class="nm">Réviser</span><span class="ct">${d ? d + ' à revoir' : 'À jour'}</span></a>
   </div>
-  <p class="note" style="margin-top:24px">Ta progression est enregistrée sur cet appareil.</p>`;
+  <a class="qline" href="#progres"><span>📖 Mots du Coran reconnus</span><b>${q.pct} %</b><span class="bar"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></span></a>`;
 }
 function dailyCard(n, d) {
   const x = xpToday(), pc = Math.min(1, x / GOAL), C2 = 2 * Math.PI * 40, st = streak();
   return `<section class="daily sec-${n ? n.sec : 'coran'}">
-    <div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgb(255 255 255/.25)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2 * (1 - pc)}"/></svg><b>${x >= GOAL ? '🎯' : x}<small>${x >= GOAL ? 'objectif atteint' : 'sur ' + GOAL + ' pts'}</small></b></div>
+    <div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgb(255 255 255/.25)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2 * (1 - pc)}"/></svg><b>${x}<small>${x >= GOAL ? 'atteint' : 'sur ' + GOAL + ' pts'}</small></b></div>
     <div><h2>Ta séance du jour</h2><ol>${d ? `<li>Réviser ${d} carte${d > 1 ? 's' : ''} (2 min)</li>` : '<li class="ok">Révisions à jour</li>'}${n ? `<li>${esc(n.t)} <span style="opacity:.8">· ${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol>
-    <button class="btn" data-a="session">▶ ${x ? 'Continuer la séance' : 'Commencer la séance'}</button>
-    <div style="font-size:14px;opacity:.9;margin-top:8px">🔥 ${st} jour${st > 1 ? 's' : ''} de suite</div></div>
+    <button class="btn" data-a="session">▶ ${x ? 'Continuer' : 'Commencer'}</button>
+    ${st ? `<div style="font-size:14px;opacity:.9;margin-top:8px">🔥 ${st} jour${st > 1 ? 's' : ''} de suite</div>` : ''}</div>
   </section>`;
 }
 /* ---------- Lire le Coran en couleurs ---------- */
@@ -853,8 +880,10 @@ function renderSection() {
   </div>`;
 }
 function confetti() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  for (let i = 0; i < 24; i++) { const e = document.createElement('span'); e.className = 'confetti'; e.textContent = ['🎉', '⭐', '✨', '🌙'][i % 4]; e.style.left = Math.random() * 100 + 'vw'; e.style.animationDelay = Math.random() * .6 + 's'; document.body.appendChild(e); setTimeout(() => e.remove(), 2600); }
+  if (calm()) return; const box = document.createElement('div'); box.className = 'confetti';
+  const sh = ['<path d="M12 2l2.900 6.500 7 .7-5.300 4.700 1.600 6.900L12 17.200l-6.200 3.600 1.600-6.900L2.100 9.200l7-.7z"/>', '<path d="M17 16A8.500 8.500 0 1 1 11 3a7 7 0 0 0 6 13z"/>', '<path d="M12 3l9 9-9 9-9-9z"/>'], col = ['#d8b56a', '#e6c77d', '#3fbf6f', '#f3ead6', '#a6782c'];
+  for (let i = 0; i < 34; i++) { const s = 9 + Math.random() * 13; box.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${col[i % 5]}" style="left:${Math.random() * 100}%;--dx:${Math.random() * 120 - 60}px;--r:${Math.random() * 720 - 360}deg;animation-delay:${Math.random() * .5}s;animation-duration:${1.700 + Math.random() * 1.200}s">${sh[i % 3]}</svg>`); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3600);
 }
 
 /* ---------- Cahier d'écriture ---------- */
@@ -1100,9 +1129,10 @@ function makeQuiz(l) {
 let Q = null;
 function quizAnswered(l, el, q, right) {
   if (!q.retry) { if (right) { Q.ok++; addXP(2); } }
-  sfx(right ? 'ok' : 'ko');
+  sfx(right ? 'ok' : 'ko'); Q.combo = right ? (Q.combo || 0) + 1 : 0;
+  if (right) sparkle(el.querySelector('.opt.ok,.ordAns,.gapb.ok') || el.querySelector('.pairs'));
   if (!right && !q.retry) { const c = Object.assign({}, q, { retry: true }); if (c.opts) c.opts = shuffle(c.opts); if (c.gopts) c.gopts = shuffle(c.gopts); delete c.bank; if (c.set) c.set = shuffle(c.set); Q.qs.push(c); }
-  const fb = q.type === 'pairs' ? '' : `<div class="fb"><p class="tapnote">${right ? '✓ Bravo !' : 'La bonne réponse :'} touche un mot pour voir son sens.</p><div class="sentence ar" lang="ar">${arWords(q.it.ar)}</div><div class="note">${esc(q.it.tr || '')}${q.it.fr ? ' · ' + esc(q.it.fr) : ''}</div></div>`;
+  const fb = q.type === 'pairs' ? '' : `<div class="fb"><p class="tapnote">${right ? `<b class="bravo">${Q.combo > 2 ? Q.combo + ' de suite !' : 'Bravo !'}</b>` : 'La bonne réponse.'} Touche un mot pour voir son sens.</p><div class="sentence ar" lang="ar">${arWords(q.it.ar)}</div><div class="note">${esc(q.it.tr || '')}${q.it.fr ? ' · ' + esc(q.it.fr) : ''}</div></div>`;
   $('#qfb').innerHTML = fb + (!right && !q.retry ? '<p class="note" style="margin-top:8px">↻ Cette question reviendra à la fin.</p>' : '');
   $('#nx').classList.remove('hide'); $('#qfoot').classList.add('on'); $('#nx').focus({ preventScroll: true });
 }
@@ -1110,7 +1140,7 @@ function stepQuiz(l, el) {
   if (!Q || Q.l !== l.id) { const qs = makeQuiz(l); Q = { l: l.id, qs, base: qs.length, i: 0, ok: 0, ans: null }; }
   if (Q.i >= Q.qs.length) return quizEnd(l, el);
   const q = Q.qs[Q.i], big = q.it.ar.length > 3;
-  const head = `<div class="note">${q.retry ? '<span class="retry">↻ À revoir</span><br>' : ''}Question ${Math.min(Q.i + 1, Q.qs.length)} sur ${Q.qs.length}</div><div class="bar"><i style="width:${Q.i / Q.qs.length * 100}%"></i></div>`;
+  const head = `<div class="note">${q.retry ? '<span class="retry">↻ À revoir</span><br>' : ''}Question ${Math.min(Q.i + 1, Q.qs.length)} sur ${Q.qs.length}</div><div class="bar"><i class="grow" style="--w0:${(Q.pw || 0)}%;width:${Q.pw = Q.i / Q.qs.length * 100}%"></i></div>`;
   const tail = `<div id="qfoot"><div id="qfb"></div><button class="btn hide" id="nx">Suivant</button></div>`; document.body.classList.add('quiz');
   if (q.type === 'order') {
     const bank = q.bank || (q.bank = shuffle(q.words.map((w, k) => ({ w, k }))));
@@ -1192,7 +1222,7 @@ function quizEnd(l, el) {
     if (pass) l.items.forEach(it => { if (!S.cards[it.ar]) S.cards[it.ar] = { box: 0, due: addDays(1), t: Date.now() }; });
     save(); markDay(); if (pass) setTimeout(confetti, 150);
   }
-  el.innerHTML = `<div class="done-box"><b>${pct} %</b>${Q.ok} bonnes réponses du premier coup sur ${Q.base}.<br>${pass ? '🎉 Leçon réussie. Ses éléments rejoignent tes révisions de demain.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
+  el.innerHTML = `<div class="done-box">${scoreRing(pct)}${Q.ok} bonnes réponses du premier coup sur ${Q.base}.<br>${pass ? '🎉 Leçon réussie. Ses éléments rejoignent tes révisions de demain.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
   <div class="row"><button class="btn ghost" data-a="again">Refaire le quiz</button>${pass && S.plan?.ids.includes(l.id) ? `<button class="btn ghost" data-a="next">Leçon suivante</button><button class="btn" data-a="plannext">▶ Suite du programme</button>` : pass ? `<button class="btn" data-a="next">Leçon suivante</button>` : `<button class="btn" data-step="1">Réécouter</button>`}</div>`;
   el.onclick = e => {
     if (e.target.closest('[data-a=again]')) { Q = null; stepQuiz(l, el); }
@@ -1328,7 +1358,7 @@ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || loc
     document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
     return navigator.serviceWorker.ready; }).then(r => r.active && r.active.postMessage('audio')).catch(() => {});
 } } catch (e) {}
-window.APPX = { mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>

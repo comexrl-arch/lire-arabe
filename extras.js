@@ -1,6 +1,6 @@
 /* Nouveautés 5, 7, 8 : défi du verset, subtilités, écoute mains libres. Chargé après le script principal. */
 (() => {
-  const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, lemSt, qvs, closeQ, wqm, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark } = X;
+  const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, sparkle, scoreRing, lemSt, qvs, closeQ, wqm, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark } = X;
   const ov = (cls, html) => { const o = document.getElementById('ovl'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; if (o) d.style.animation = 'none'; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
   window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); if (d) X.refresh(); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
   const head = (t, sub) => `<header class="ovh"><button class="ovx" data-x="close" aria-label="Fermer">×</button><div><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></header>`;
@@ -146,7 +146,7 @@
       const pc = Math.round(Z.ok / n * 100), good = pc >= 70, o = X.S.lessons[t.id] || {};
       if (!Z.saved) { Z.saved = 1; X.S.lessons[t.id] = Object.assign(o, { done: o.done || good, best: Math.max(o.best || 0, pc), at: today() }); if (good) planMark(t.id); addXP(good ? 10 : 4); save(); if (good) confetti(); }
       const l = TL.filter(x => x.k === t.k), nx = l[l.indexOf(t) + 1];
-      ov('themes thq', head(t.em + ' ' + esc(t.t), 'Résultat') + `<div class="ovb" style="text-align:center"><p style="font-size:44px;margin:20px 0 4px">${good ? '🎉' : '📖'}</p><p class="qq">${Z.ok} sur ${n}</p><p>${good ? 'Tu as compris l’essentiel de ces versets.' : 'Relis les versets, puis réessaie.'}</p>
+      ov('themes thq', head(t.em + ' ' + esc(t.t), 'Résultat') + `<div class="ovb" style="text-align:center">${scoreRing(pc)}<p class="qq">${Z.ok} sur ${n}</p><p>${good ? 'Tu as compris l’essentiel de ces versets.' : 'Relis les versets, puis réessaie.'}</p>
         <div class="row" style="flex-direction:column;gap:10px;margin-top:16px">${good && getPlan().ids.includes(t.id) ? '<button class="btn" data-x="pnext">▶ Suite du programme</button>' : ''}${nx && good ? `<button class="btn ${getPlan().ids.includes(t.id) ? 'ghost' : ''}" data-x="tho" data-j="${TL.indexOf(nx)}">Suivant : ${esc(nx.t)}</button>` : ''}<button class="btn ghost" data-x="tho" data-j="${TL.indexOf(t)}">Relire les versets</button><button class="btn ghost" data-x="thq">Refaire le test</button><button class="btn ghost" data-x="thb">${t.k === 't' ? 'Tous les thèmes' : 'Tous les récits'}</button></div></div>`); return;
     }
     const q = Z.qs[Z.i];
@@ -188,7 +188,7 @@
     const Z = TH.q; if (!Z.res) { Z.res = planClose(p); addXP(15); sfx('goal'); if (p >= 60) confetti(); }
     const { days, old, r } = Z.res;
     const why = r > old ? `Très bien et rapide (${days} jour${days > 1 ? 's' : ''}) : je t’ajoute quelques étapes la semaine prochaine.` : r < old ? (p < 60 ? 'La semaine prochaine sera plus légère, pour bien ancrer les mots.' : 'Cette semaine a pris plus de temps : la prochaine sera plus légère.') : 'Le rythme te va bien, on le garde.';
-    ov('themes thq', head('🏁 Bilan', 'Semaine terminée') + `<div class="ovb" style="text-align:center"><p style="font-size:44px;margin:20px 0 4px">${p >= 60 ? '🎉' : '📖'}</p><p class="qq">${p} %</p><p>${why}</p>${Z.ok < Z.qs.length ? '<p class="note">Les mots manqués reviennent dans tes révisions dès aujourd’hui.</p>' : ''}
+    ov('themes thq', head('🏁 Bilan', 'Semaine terminée') + `<div class="ovb" style="text-align:center">${scoreRing(p)}<p>${why}</p>${Z.ok < Z.qs.length ? '<p class="note">Les mots manqués reviennent dans tes révisions dès aujourd’hui.</p>' : ''}
       <div class="row" style="flex-direction:column;gap:10px;margin-top:16px"><button class="btn" data-x="pview">Voir la semaine ${getPlan().n}</button><button class="btn ghost" data-x="close">Accueil</button></div></div>`);
   }
   const lessonByIdX = X.lessonById;
@@ -214,7 +214,7 @@
     if (a === 'thb') return thList(TH.t ? TH.t.k : TH.k);
     if (a === 'thp') { closeQ(); return thPlay(x.dataset.r); }
     if (a === 'thq') return thQuiz(TH.t);
-    if (a === 'tha') { const q = TH.q.qs[TH.q.i]; if (TH.q.a !== null) return; TH.q.a = j; const ok = q.op[j] === q.ok; if (ok) TH.q.ok++; sfx(ok ? 'ok' : 'ko'); if (!ok && q.it && TH.q.end) { X.S.cards[q.it.ar] = { box: 0, due: today(), t: Date.now() }; save(); } thQ(); const c = document.querySelector('#ovl [data-x=thn]'); if (c) c.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
+    if (a === 'tha') { const q = TH.q.qs[TH.q.i]; if (TH.q.a !== null) return; TH.q.a = j; const ok = q.op[j] === q.ok; if (ok) TH.q.ok++; sfx(ok ? 'ok' : 'ko'); if (!ok && q.it && TH.q.end) { X.S.cards[q.it.ar] = { box: 0, due: today(), t: Date.now() }; save(); } thQ(); if (ok) sparkle(document.querySelector('.opts2 .good')); const c = document.querySelector('#ovl [data-x=thn]'); if (c) c.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
     if (a === 'thn') { TH.q.i++; TH.q.a = null; return thQ(); }
     if (a === 'din') { const b = D.bank[j]; if (!D.ans.includes(b)) { D.ans.push(b); sfx('tap'); D.ok = null; } return defiCheck(); }
     if (a === 'dout') { D.ans.splice(j, 1); D.ok = null; return defiRender(); }

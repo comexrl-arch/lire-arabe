@@ -63,7 +63,6 @@ header.top.homeHead{background-color:#0b1f3f}
   clip-path:polygon(0 0,100% 0,100% 74%,58% 74%,50% 100%,42% 74%,0 74%)}
 .stile.sec-coran::before{content:"القرآن"}.stile.sec-medine::before{content:"المدينة"}.stile.sec-vocab::before{content:"الكلمات"}
 .stile.sec-gram::before{content:"النحو"}.stile.sec-ecrit::before{content:"الكتابة"}.stile.sec-bases::before{content:"الأساس"}.stile.sec-rev::before{content:"المراجعة"}
-.stile .em{display:none}
 .stile .nm{font-family:var(--serif);font-weight:700;font-size:17px;color:light-dark(var(--sc),#fff)}
 .stile .ds{color:light-dark(var(--mut),rgb(243 234 214/.8))}
 .stile .ct{color:light-dark(var(--sc),#e6c77d)}
@@ -127,3 +126,21 @@ header.top.homeHead{padding-top:calc(10px + env(safe-area-inset-top));padding-bo
 .xtra .x3{background:linear-gradient(150deg,#94651a,#5f3f0d)}
 .xtra .x4{background:linear-gradient(150deg,#7d2d2d,#4a1717)}
 .xtra b{font-family:var(--serif)}
+
+/* Icônes : la touche d'or suit le mode clair ou sombre */
+:root{--icg:light-dark(#c9983f,#d8b56a)}
+.ovh .ic,header.top .ic,.xtra .ic,.stile .ic,.ryt .on .ic{--icg:#e6c77d}
+
+/* Accueil épuré : une grande porte (le Coran), puis six petites */
+header.top.homeHead{padding-bottom:min(84px,21vw);margin-bottom:28px}.homeHead .in{min-height:64px}
+.stile .em{display:block;font-size:30px;line-height:1;color:light-dark(var(--sc),#f3ead6)}.stile .em .ic{width:34px;height:34px;display:block;margin:0 auto;vertical-align:0}
+.secgrid.s3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.s3 .stile{min-height:0;padding:36px 6px 12px;align-items:center;text-align:center;gap:6px;text-decoration:none}.s3 .stile .nm{font-size:15.500px}.s3 .stile .pg{width:70%;height:4px}.s3 .stile .ct{font-size:14px;line-height:1}
+.s3 .stile::before{height:26px;font-size:16px;line-height:20px}
+.stile.wide{padding:40px 16px 14px;gap:14px}.stile.wide .em .ic{width:44px;height:44px}.stx{display:grid;gap:2px;text-align:start}.stile.wide .nm{font-size:20px}.stile.wide .ds{font-size:15px}
+.wkd i .ic,.wks .e .ic{width:21px;height:21px;vertical-align:0}.wkd i.ok,.wks .ok .e{font-weight:700}
+.daily .ring circle:last-child{animation:dring .9s ease-out}@keyframes dring{from{stroke-dashoffset:251}}@media(prefers-reduced-motion:reduce){.daily .ring circle:last-child{animation:none}}
+.thl .e .ic{width:32px;height:32px;display:block;margin:auto;color:light-dark(#1f5d50,#f3ead6)}
+.done-box .sring b{color:inherit;font-family:var(--serif)}
+.daily .ring b{align-content:center;font-size:24px;line-height:1.1}.daily .ring b small{font-size:12px}
+.stile.wide .em{width:44px;flex:none}
