@@ -1,8 +1,8 @@
 /* Nouveautés 5, 7, 8 : défi du verset, subtilités, écoute mains libres. Chargé après le script principal. */
 (() => {
-  const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, lemSt, qvs, closeQ, wqm } = X;
+  const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, lemSt, qvs, closeQ, wqm, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark } = X;
   const ov = (cls, html) => { const o = document.getElementById('ovl'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; if (o) d.style.animation = 'none'; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
-  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
+  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); if (d) X.refresh(); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
   const head = (t, sub) => `<header class="ovh"><button class="ovx" data-x="close" aria-label="Fermer">×</button><div><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></header>`;
   const dayNum = () => Math.floor(Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440);
 
@@ -137,37 +137,80 @@
     const seen = new Set(), W = []; t.v.forEach(r => vt(r)[0].forEach(w => { const L = QD.lem[w[2]], m = mean(w); if (L && m && !seen.has(m)) { seen.add(m); W.push({ w: w[0], ar: L[0], m, n: L[3], r }); } }));
     shuffle(W.filter(x => x.n < 300)).slice(0, 4).forEach(x => qs.push({ q: 'Que veut dire ce mot ?', ar: x.ar, ok: x.m, op: shuffle([x.m, ...shuffle(W.filter(y => y.m !== x.m)).slice(0, 2).map(y => y.m)]), r: x.r }));
     if (t.v.length > 2) { const c = shuffle(t.v.filter(r => vt(r)[0].length <= 14)); if (c.length > 2) qs.push({ q: 'Que dit ce verset ?', ar: vt(c[0])[0].map(w => w[0]).join(' '), long: 1, ok: vt(c[0])[1], op: shuffle(c.slice(0, 3).map(r => vt(r)[1])), r: c[0] }); }
-    TH.q = { qs, i: 0, ok: 0, a: null }; thQ();
+    TH.q = { qs, i: 0, ok: 0, a: null, title: t.t }; thQ();
   }
   function thQ() {
     const t = TH.t, Z = TH.q, n = Z.qs.length;
+    if (Z.i >= n && Z.end) return Z.end(Math.round(Z.ok / n * 100));
     if (Z.i >= n) {
       const pc = Math.round(Z.ok / n * 100), good = pc >= 70, o = X.S.lessons[t.id] || {};
-      if (!Z.saved) { Z.saved = 1; X.S.lessons[t.id] = Object.assign(o, { done: o.done || good, best: Math.max(o.best || 0, pc), at: today() }); addXP(good ? 10 : 4); save(); if (good) confetti(); }
+      if (!Z.saved) { Z.saved = 1; X.S.lessons[t.id] = Object.assign(o, { done: o.done || good, best: Math.max(o.best || 0, pc), at: today() }); if (good) planMark(t.id); addXP(good ? 10 : 4); save(); if (good) confetti(); }
       const l = TL.filter(x => x.k === t.k), nx = l[l.indexOf(t) + 1];
       ov('themes thq', head(t.em + ' ' + esc(t.t), 'Résultat') + `<div class="ovb" style="text-align:center"><p style="font-size:44px;margin:20px 0 4px">${good ? '🎉' : '📖'}</p><p class="qq">${Z.ok} sur ${n}</p><p>${good ? 'Tu as compris l’essentiel de ces versets.' : 'Relis les versets, puis réessaie.'}</p>
-        <div class="row" style="flex-direction:column;gap:10px;margin-top:16px">${nx && good ? `<button class="btn" data-x="tho" data-j="${TL.indexOf(nx)}">Suivant : ${esc(nx.t)}</button>` : ''}<button class="btn ghost" data-x="tho" data-j="${TL.indexOf(t)}">Relire les versets</button><button class="btn ghost" data-x="thq">Refaire le test</button><button class="btn ghost" data-x="thb">${t.k === 't' ? 'Tous les thèmes' : 'Tous les récits'}</button></div></div>`); return;
+        <div class="row" style="flex-direction:column;gap:10px;margin-top:16px">${good && getPlan().ids.includes(t.id) ? '<button class="btn" data-x="pnext">▶ Suite du programme</button>' : ''}${nx && good ? `<button class="btn ${getPlan().ids.includes(t.id) ? 'ghost' : ''}" data-x="tho" data-j="${TL.indexOf(nx)}">Suivant : ${esc(nx.t)}</button>` : ''}<button class="btn ghost" data-x="tho" data-j="${TL.indexOf(t)}">Relire les versets</button><button class="btn ghost" data-x="thq">Refaire le test</button><button class="btn ghost" data-x="thb">${t.k === 't' ? 'Tous les thèmes' : 'Tous les récits'}</button></div></div>`); return;
     }
     const q = Z.qs[Z.i];
-    ov('themes thq', head('✏️ ' + esc(t.t), `Question ${Z.i + 1} sur ${n}`) + `<div class="ovb"><p class="qq">${esc(q.q)}</p>${q.ar ? `<span class="qar" lang="ar" ${q.long ? 'style="font-size:calc(28px * var(--arz,1))"' : ''}>${esc(q.ar)}</span>` : ''}
-      <div class="opts2">${q.op.map((o, j) => `<button data-x="tha" data-j="${j}" ${Z.a !== null ? 'disabled' : ''} class="${Z.a === null ? '' : o === q.ok ? 'good' : j === Z.a ? 'bad' : ''}">${esc(o)}</button>`).join('')}</div>
-      ${Z.a !== null ? `<div class="fvs" style="margin-top:16px"><b>${q.op[Z.a] === q.ok ? '✓ Bien !' : '✗ La bonne réponse est en vert.'}</b><div class="tr"><small>Sourate ${ref(q.r)}</small><br>${esc(vt(q.r)[1])}</div></div><button class="btn" data-x="thn" style="width:100%;margin-top:6px">${Z.i + 1 < n ? 'Continuer' : 'Voir le résultat'}</button>` : ''}</div>`);
+    ov('themes thq', head('✏️ ' + esc(Z.title), `Question ${Z.i + 1} sur ${n}`) + `<div class="ovb"><p class="qq">${esc(q.q)}</p>${q.ar ? `<span class="qar" lang="ar" ${q.long ? 'style="font-size:calc(28px * var(--arz,1))"' : ''}>${esc(q.ar)}</span>` : ''}
+      <div class="opts2">${q.op.map((o, j) => `<button data-x="tha" data-j="${j}" ${Z.a !== null ? 'disabled' : ''} class="${q.oa ? 'oa ' : ''}${Z.a === null ? '' : o === q.ok ? 'good' : j === Z.a ? 'bad' : ''}">${esc(o)}</button>`).join('')}</div>
+      ${Z.a !== null ? `<div class="fvs" style="margin-top:16px"><b>${q.op[Z.a] === q.ok ? '✓ Bien !' : '✗ La bonne réponse est en vert.'}</b>${q.r ? `<div class="tr"><small>Sourate ${ref(q.r)}</small><br>${esc(vt(q.r)[1])}</div>` : `<span class="ar" lang="ar">${esc(q.it.ar)}</span><div class="tr">${esc(q.it.fr)}</div>`}</div><button class="btn" data-x="thn" style="width:100%;margin-top:6px">${Z.i + 1 < n ? 'Continuer' : 'Voir le résultat'}</button>` : ''}</div>`);
   }
+
+  /* ---- Programme de la semaine ---- */
+  function planView() {
+    const P = getPlan(), nx = planNext(), all = P.ids.length, dn = P.ids.filter(planOk).length;
+    const left = X.C.filter(c => /^(medine|voc|grammaire)/.test(c.id)).flatMap(c => c.lessons).filter(l => !X.S.lessons[l.id]?.done).length + TL.filter(t => !X.S.lessons[t.id]?.done).length;
+    const wk = Math.ceil(left / Object.values(RY[P.r][1]).reduce((a, b) => a + b, 0));
+    ov('themes', head('🗓️ Semaine ' + P.n, nx ? `${dn} sur ${all} étapes` : 'Programme terminé') + `<div class="ovb">
+      ${nx ? `<p class="note">Suis l’ordre, à ton rythme. Le bilan s’ouvre quand toutes les étapes sont faites, puis la semaine suivante se prépare selon tes résultats.</p>
+      <div class="wks">${P.ids.concat('bilan').map(id => { const i = planInfo(id), ok = id !== 'bilan' && planOk(id); return `<button data-x="pgo" data-id="${id}" class="sec-${i.sec} ${ok ? 'ok' : id === nx ? 'cur' : ''}" ${id === 'bilan' && nx !== 'bilan' ? 'disabled' : ''}><span class="e">${ok ? '✓' : i.em}</span><span><b>${esc(i.t)}</b><small>${esc(i.s)}</small></span></button>`; }).join('')}</div>
+      <button class="btn" data-x="pnext" style="width:100%;margin-bottom:22px">▶ ${nx === 'bilan' ? 'Faire le bilan' : 'Continuer'}</button>
+      <h3>Ton rythme</h3><div class="ryt">${RY.map(([n], j) => `<button data-x="pry" data-j="${j}" class="${j === P.r ? 'on' : ''}">${n}</button>`).join('')}</div>
+      <p class="note">${Object.values(RY[P.r][1]).reduce((a, b) => a + b, 0)} étapes par semaine. Il te reste environ ${wk} semaine${wk > 1 ? 's' : ''} pour tout parcourir. L’appli ajuste ce rythme après chaque bilan ; tu peux le changer ici.</p>` : '<p>Tu as réussi toutes les étapes. Garde tes mots vivants avec les révisions.</p>'}
+      ${P.h?.length ? `<h3>Tes semaines</h3><div class="fcard">${P.h.slice(-8).reverse().map(h => `<p style="margin:4px 0">Semaine ${h.n} : bilan ${h.p} %, ${h.c} étapes en ${h.j} jour${h.j > 1 ? 's' : ''}</p>`).join('')}</div>` : ''}</div>`);
+  }
+  const short = f => f.split(/[;(]/)[0].trim() || f;
+  function bilan() {
+    const P = getPlan(), W = [], seen = new Set(), add = it => { if (!it.ar || !it.fr) return; const f = short(it.fr); if (seen.has(f) || seen.has(it.ar)) return; seen.add(f); seen.add(it.ar); W.push({ ar: it.ar, fr: f }); };
+    const G = P.ids.map(id => { const n = W.length, t = TL.find(x => x.id === id);
+      if (t) return null;
+      if (/^su-/.test(id)) (QD.q[id.slice(3)] || []).forEach(([ws]) => ws.forEach(w => { const L = QD.lem[w[2]]; if (L && L[1] && X.S.cards[L[0]]) add({ ar: L[0], fr: L[1] }); }));
+      else (lessonByIdX(id)?.items || []).forEach(add);
+      return shuffle(W.slice(n)); }).filter(g => g && g.length);
+    const pick = []; for (let k = 0; pick.length < 12 && G.some(g => g.length > k); k++) G.forEach(g => { if (g[k] && pick.length < 12) pick.push(g[k]); });
+    const near = (it, f) => { const n = it.ar.trim().split(/\s+/).length, c = shuffle(W.filter(x => x !== it && x[f] !== it[f])); return c.filter(x => (x.ar.trim().split(/\s+/).length > 1) === (n > 1)).concat(c).filter((x, i, a) => a.indexOf(x) === i).slice(0, 2); };
+    const qs = pick.map((it, n) => n % 2 ? { q: 'Comment dit-on « ' + it.fr + ' » ?', oa: 1, ok: it.ar, op: shuffle([it.ar, ...near(it, 'ar').map(x => x.ar)]), it } : { q: 'Que veut dire ceci ?', ar: it.ar, long: /\s/.test(it.ar.trim()), ok: it.fr, op: shuffle([it.fr, ...near(it, 'fr').map(x => x.fr)]), it });
+    const tq = P.ids.map(id => TL.find(t => t.id === id)).filter(Boolean).flatMap(t => shuffle(t.q).slice(0, 2)).map(([q, ok, ko, r]) => ({ q, ok, op: shuffle([ok, ...ko]), r }));
+    TH.t = null; stopRead(); closeQ();
+    TH.q = { qs: shuffle(qs.concat(tq)), i: 0, ok: 0, a: null, title: 'Bilan de la semaine ' + P.n, end: bilanEnd }; thQ();
+  }
+  function bilanEnd(p) {
+    const Z = TH.q; if (!Z.res) { Z.res = planClose(p); addXP(15); sfx('goal'); if (p >= 60) confetti(); }
+    const { days, old, r } = Z.res;
+    const why = r > old ? `Très bien et rapide (${days} jour${days > 1 ? 's' : ''}) : je t’ajoute quelques étapes la semaine prochaine.` : r < old ? (p < 60 ? 'La semaine prochaine sera plus légère, pour bien ancrer les mots.' : 'Cette semaine a pris plus de temps : la prochaine sera plus légère.') : 'Le rythme te va bien, on le garde.';
+    ov('themes thq', head('🏁 Bilan', 'Semaine terminée') + `<div class="ovb" style="text-align:center"><p style="font-size:44px;margin:20px 0 4px">${p >= 60 ? '🎉' : '📖'}</p><p class="qq">${p} %</p><p>${why}</p>${Z.ok < Z.qs.length ? '<p class="note">Les mots manqués reviennent dans tes révisions dès aujourd’hui.</p>' : ''}
+      <div class="row" style="flex-direction:column;gap:10px;margin-top:16px"><button class="btn" data-x="pview">Voir la semaine ${getPlan().n}</button><button class="btn ghost" data-x="close">Accueil</button></div></div>`);
+  }
+  const lessonByIdX = X.lessonById;
+  window.openPlan = planView; window.openBilan = bilan; window.openTheme = id => { const t = TL.find(x => x.id === id); if (t) { TH.k = t.k; thOpen(t); } };
 
   window.openDefi = () => defiStart(0);
   window.openSubtil = () => { SI = 0; subRender(); };
   window.openHF = hfStart;
 
   document.addEventListener('click', e => {
-    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ defi: openDefi, subtil: openSubtil, hf: openHF, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
+    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ defi: openDefi, subtil: openSubtil, hf: openHF, plan: planView, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
     const x = e.target.closest('#ovl [data-x]'); if (!x) return;
     e.preventDefault(); e.stopPropagation(); const a = x.dataset.x, j = +x.dataset.j;
     if (a === 'close') return closeOv();
+    if (a === 'pgo') return planGo(x.dataset.id);
+    if (a === 'pnext') return planGo(planNext());
+    if (a === 'pry') { planRhythm(j); sfx('tap'); return planView(); }
+    if (a === 'pview') return planView();
     if (a === 'tho') return thOpen(TL[j]);
     if (a === 'thb') return thList(TH.t ? TH.t.k : TH.k);
     if (a === 'thp') { closeQ(); return thPlay(x.dataset.r); }
     if (a === 'thq') return thQuiz(TH.t);
-    if (a === 'tha') { const q = TH.q.qs[TH.q.i]; if (TH.q.a !== null) return; TH.q.a = j; const ok = q.op[j] === q.ok; if (ok) TH.q.ok++; sfx(ok ? 'ok' : 'ko'); thQ(); const c = document.querySelector('#ovl [data-x=thn]'); if (c) c.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
+    if (a === 'tha') { const q = TH.q.qs[TH.q.i]; if (TH.q.a !== null) return; TH.q.a = j; const ok = q.op[j] === q.ok; if (ok) TH.q.ok++; sfx(ok ? 'ok' : 'ko'); if (!ok && q.it && TH.q.end) { X.S.cards[q.it.ar] = { box: 0, due: today(), t: Date.now() }; save(); } thQ(); const c = document.querySelector('#ovl [data-x=thn]'); if (c) c.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
     if (a === 'thn') { TH.q.i++; TH.q.a = null; return thQ(); }
     if (a === 'din') { const b = D.bank[j]; if (!D.ans.includes(b)) { D.ans.push(b); sfx('tap'); D.ok = null; } return defiCheck(); }
     if (a === 'dout') { D.ans.splice(j, 1); D.ok = null; return defiRender(); }
