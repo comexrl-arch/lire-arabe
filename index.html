@@ -1285,7 +1285,17 @@ hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
 setTimeout(() => sync(), 800);
 
 /* Hors ligne + installation quand l'appli est hébergée sur son propre site */
-try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => r.active && r.active.postMessage('audio')).catch(() => {}); } catch (e) {}
+try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude/.test(location.hostname)) {
+  const had = !!navigator.serviceWorker.controller; let ready = false, last = Date.now();
+  /* Nouvelle version : rechargée tout de suite à l'accueil, sinon au retour à l'accueil (jamais au milieu d'une leçon) */
+  const apply = () => { if (ready && !V.lesson && V.view === 'parcours' && !document.getElementById('ovl')) { ready = false; save(); location.reload(); } };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) { ready = true; apply(); } });
+  document.addEventListener('click', () => setTimeout(apply, 50));
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+    const look = () => { if (document.visibilityState === 'visible' && Date.now() - last > 6e4) { last = Date.now(); reg.update().catch(() => {}); } };
+    document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
+    return navigator.serviceWorker.ready; }).then(r => r.active && r.active.postMessage('audio')).catch(() => {});
+} } catch (e) {}
 window.APPX = { mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
