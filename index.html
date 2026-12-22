@@ -99,8 +99,8 @@ body.qopen .sec-coran{padding-bottom:55vh}
 .ovl{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;animation:fadeUp .25s both;padding-bottom:calc(30px + env(safe-area-inset-bottom))}body.ovl-open{overflow:hidden}
 .ovh{position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#3730a3;color:#fff}.ovh b{display:block;font-size:19px}.ovh span{font-size:14px;opacity:.85}.ovx{width:42px;height:42px;border-radius:50%;border:0;background:rgb(255 255 255/.18);color:#fff;font-size:26px;min-height:auto;flex:none}
 .ovb{max-width:560px;margin:0 auto;padding:16px}
-.wkc{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--gold2,var(--line));border-radius:12px;padding:14px;margin:0 0 22px}.wkh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.wkh b{font-size:18px}.wkh span{font-size:14px;color:var(--mut)}
-.wkd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wkd i,.wks .e{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:17px;border:2px solid var(--sh,var(--line));flex:none}.wkd i.ok,.wks .ok .e{background:var(--sh,#15803d);color:#fff}.wkd i.cur{box-shadow:0 0 0 3px var(--gold,#d6a84b)}
+.wkc{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--gold2,var(--line));border-radius:12px;padding:14px;margin:0 0 22px}.wkh{width:100%;min-height:32px;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:start;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.wkh b{font-size:18px}.wkh span{font-size:14px;color:var(--mut)}
+.wkd{display:grid;grid-template-columns:repeat(7,1fr);margin:8px -4px -4px}.wkd button{border:0;padding:0;background:none;color:inherit;min-height:48px;display:grid;place-items:center}.wkd button:active i{transform:scale(.9)}.wkd .lock,.wks .lock .e{opacity:.55}.wkd i,.wks .e{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:17px;border:2px solid var(--sh,var(--line));flex:none}.wkd i.ok,.wks .ok .e{background:var(--sh,#15803d);color:#fff}.wkd i.cur{box-shadow:0 0 0 3px var(--gold,#d6a84b)}
 .wks{display:grid;gap:8px;margin:0 0 20px}.wks button{display:flex;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--gold2,#ddd);border-radius:12px;padding:10px 12px;min-height:60px}.wks button.cur{border:2px solid var(--gold,#d6a84b)}.wks b{display:block;font-size:16px;line-height:1.3}.wks small{color:var(--mut);font-size:14px}.wks button:disabled{opacity:.6}
 .ryt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ryt button{font:inherit;min-height:48px;border-radius:10px;border:1.5px solid var(--gold2,#ddd);background:var(--card);color:var(--ink);padding:6px}.ryt button.on{background:var(--sh);color:#fff;font-weight:700}
 .thq .opts2 button.oa{font-family:'Th Amiri','HW Naskh',serif;font-size:calc(28px * var(--arz,1));line-height:1.7;text-align:center;direction:rtl}
@@ -120,8 +120,10 @@ body.quiz .q .prompt{min-height:110px;padding:8px;margin-bottom:10px}body.quiz .
 .sst{display:flex;justify-content:center;gap:8px;margin:0 0 12px}.sst i{font-style:normal;font-size:34px;line-height:1;color:color-mix(in srgb,var(--mut) 35%,transparent)}.sst i.on{color:var(--gold,#d6a84b);animation:starIn .5s cubic-bezier(.3,1.7,.5,1) both}.sst i:nth-child(1){animation-delay:.55s}.sst i:nth-child(2){animation-delay:.75s}.sst i:nth-child(3){animation-delay:.95s}@keyframes starIn{from{transform:scale(0) rotate(-60deg);opacity:0}}
 .confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:96}.confetti svg{position:absolute;top:-28px;animation:gold 2.2s cubic-bezier(.3,.2,.6,1) both}@keyframes gold{0%{opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),108vh) rotate(var(--r));opacity:.3}}
 .qline{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:18px 0 8px;color:var(--ink);text-decoration:none;font-size:16px}.qline b{color:var(--gold);font-size:18px}.qline .bar{grid-column:1/-1;margin:0}
-button:active,.stile:active,.btn:active{transition:transform .08s}.btn:active:not(:disabled),.opt:active,.wkc:active{transform:scale(.97)}
+button:active,.stile:active,.btn:active{transition:transform .08s}.btn:active:not(:disabled),.opt:active,.wkh:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.sring .v,.sst i.on,.bravo,.bar i.grow{animation:none}}
+button.stat,a.stat{font:inherit;color:inherit;text-align:start;text-decoration:none;display:block;width:100%}.abc button{font:inherit;border:0;color:inherit;padding:0;min-height:0}.daily{cursor:pointer}
+#les{display:grid;gap:10px;margin-bottom:22px}#les details{background:var(--card);border:1.5px solid var(--gold2,var(--line));border-radius:12px;overflow:hidden}#les summary,#les button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 14px;cursor:pointer;list-style:none}#les summary::-webkit-details-marker{display:none}#les summary{font-weight:600}#les button{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);text-align:start}#les b{color:var(--mut);font-weight:600;flex:none}
 .waq{font-style:normal;font-size:.55em;opacity:.75}.ovl{--sh:#1f5d50}.ovl .fvs summary{color:light-dark(#1f5d50,#8fd3bf)}
 .ovl-open .wpop{z-index:90;bottom:calc(12px + env(safe-area-inset-bottom))}body.qopen .ovl{padding-bottom:60vh}
 .xtra .x4{background:linear-gradient(135deg,#0f766e,#134e4a)}
@@ -130,7 +132,7 @@ button:active,.stile:active,.btn:active{transition:transform .08s}.btn:active:no
 .thq .opts2{display:grid;gap:10px;margin-top:14px}.thq .opts2 button{font:inherit;font-size:17px;text-align:start;background:var(--card);color:var(--ink);border:1.5px solid var(--gold2,#ccc);border-radius:12px;padding:12px 14px;min-height:52px}.thq .opts2 .good{border-color:#15803d;background:color-mix(in srgb,#15803d 16%,var(--card))}.thq .opts2 .bad{border-color:#dc2626;background:color-mix(in srgb,#dc2626 14%,var(--card))}.thq .qq{font-size:19px;line-height:1.4;font-weight:700;margin:6px 0}.thq .qar{display:block;font-family:'Th Amiri','HW Naskh',serif;font-size:calc(38px * var(--arz,1));line-height:1.9;text-align:center;direction:rtl;font-weight:400}
 .dtr{background:var(--card);border-radius:16px;padding:14px;font-size:18px;line-height:1.45;text-align:center}
 .ordAns.good{border-color:#15803d;background:#dcfce7}.ordAns.bad{border-color:#dc2626;animation:koShake .3s}
-.dwords{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}.dwords span{background:var(--card);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center}.dwords b{font-family:'HW Naskh',serif;font-size:calc(26px * var(--arz,1));font-weight:400;line-height:1.8}.dwords small{direction:ltr;font-size:13px;color:var(--mut)}
+.dwords{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}.dwords button{font:inherit;color:inherit;border:0;min-height:0;background:var(--card);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center}.dwords span{background:var(--card);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center}.dwords b{font-family:'HW Naskh',serif;font-size:calc(26px * var(--arz,1));font-weight:400;line-height:1.8}.dwords small{direction:ltr;font-size:13px;color:var(--mut)}
 .scard{background:var(--card);border-radius:20px;padding:18px}.scard h3{margin:12px 0 6px;font-size:19px}.scard p{font-size:16px;line-height:1.55;margin:0}
 .spair{display:flex;justify-content:center;align-items:center;gap:12px;direction:rtl}.spair button{font-family:'HW Naskh',serif;font-size:calc(34px * var(--arz,1));line-height:1.7;border:0;border-radius:14px;background:#eef2ff;color:#3730a3;padding:2px 16px;min-height:auto}.spair span{font-size:24px;color:var(--mut)}
 .sverse{margin-top:14px;background:#fef3c7;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}.sverse .ar{font-family:'HW Naskh',serif;font-size:24px;direction:rtl;text-align:center;line-height:1.9}.sverse .note{text-align:center;color:#78350f}
@@ -214,7 +216,7 @@ button:active,.stile:active,.btn:active{transition:transform .08s}.btn:active:no
 .stat b{display:block;font-size:34px;line-height:1.1;color:var(--lap)}
 .stat span{font-size:14px;color:var(--mut)}
 .abc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;direction:rtl}
-.abc div{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:30px;background:var(--card);color:var(--mut)}
+.abc div,.abc button{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-size:30px;background:var(--card);color:var(--mut)}
 .abc .m1{background:color-mix(in srgb,var(--lap) 25%,var(--card));color:var(--ink)}
 .abc .m2{background:var(--lap);color:#fff}
 .done-box{background:var(--okbg);border-radius:16px;padding:18px;text-align:center}
@@ -604,7 +606,7 @@ function recognize(key, row) {
 /* ---------- Navigation ---------- */
 let V = { view: 'parcours', lesson: null, step: 0 };
 const go = (patch) => {
-  const was = V, d0 = lvl0(V); V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0); slide(lvl0(V) - d0);
+  const was = V, d0 = lvl0(V); if (was.lesson !== patch.lesson || patch.step !== undefined) { try { curAudio && curAudio.pause(); } catch (e) {} } V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0); slide(lvl0(V) - d0);
   if (V.lesson || V.view !== 'parcours' || !V.sec) return;
   /* On rouvre la liste là où on en était : la leçon quittée, sinon la leçon en cours */
   const at = (was.lesson && document.querySelector(`.path [data-open="${was.lesson}"]`)) || (was.sura && !V.sura && document.querySelector(`[data-sura="${was.sura}"]`)) || (!V.sura && document.querySelector('.path .node.cur'));
@@ -627,7 +629,7 @@ function scoreRing(p) {
   return `<div class="sring" role="img" aria-label="${p} %"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${L}" style="--l:${L};--o:${L * (1 - p / 100)}"/></svg><b>${p} %</b></div><div class="sst">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</div>`;
 }
 /* Geste retour de l'iPhone : chaque niveau ouvert ajoute une entrée, le retour remonte d'un niveau */
-const depth = () => (window.ovDepth ? ovDepth() : 0) + (V.view !== 'parcours' && !V.lesson ? 1 : 0) + (V.lesson ? (V.sec || V.view !== 'parcours' ? 2 : 1) : 0) + (!V.lesson && V.view === 'parcours' && V.sec ? (V.sura ? 2 : 1) : 0);
+const depth = () => (window.ovDepth ? ovDepth() : 0) + (V.view !== 'parcours' && !V.lesson ? 1 : 0) + (V.lesson ? 1 + (V.from ? (V.from === 'home' ? 0 : 1) : V.sura ? 2 : 1) : 0) + (!V.lesson && V.view === 'parcours' && V.sec ? (V.sura ? 2 : 1) : 0);
 let guards = 0, quiet = false;
 const useHist = !/claude/.test(location.hostname) && window.top === window;
 function levels() {
@@ -697,17 +699,34 @@ function planClose(p) {
   S.plan = { n, r, t: Date.now(), d: today(), ids: [], ok: {}, h }; S.plan.ids = planIds(r); save();
   return { days, old, r };
 }
-function planGo(id) {
+/* `from` = d'où l'on vient : la flèche retour y ramène toujours */
+const backLabel = l => ({ home: 'Accueil', plan: 'Semaine ' + getPlan().n, progres: 'Progrès', coran: 'Lire le Coran' })[V.from] || (/^su-/.test(l.id) && V.sura ? (QD.names[V.sura] || ['Sourate'])[0] : secOf(l.course).name);
+/* Un quiz quitté en route reprend où il en était */
+function openStep(id) {
+  if (WQ && (WQ.id !== id || WQ.saved)) WQ = null;
+  if (Q && Q.l === id && !Q.saved && (Q.i > 0 || Q.ans !== null)) { toast('Ton quiz reprend où tu l’avais laissé.'); return 3; }
+  Q = null; return 0;
+}
+function leaveLesson() {
+  const l = lessonById(V.lesson), f = V.from; stopRec();
+  if (f === 'progres') { go({ view: 'progres', lesson: null, from: null }); const r = document.querySelector(`#les [data-open="${l.id}"]`); if (r) { r.closest('details').open = true; r.scrollIntoView({ block: 'center' }); } return; }
+  if (location.hash !== '#parcours') history.replaceState(history.state, '', '#parcours');
+  if (f === 'home' || f === 'plan') { go({ view: 'parcours', lesson: null, from: null, sec: null, sura: null }); if (f === 'plan') openPlan(); return; }
+  if (f === 'coran') { go({ view: 'parcours', lesson: null, from: null, sec: 'coran', sura: null }); const r = document.querySelector(`[data-open="${l.id}"]`); if (r) r.scrollIntoView({ block: 'center' }); return; }
+  go({ view: 'parcours', lesson: null, from: null, sec: l ? secOf(l.course).id : null, sub: l ? secCourses(secOf(l.course)).findIndex(c => c.id === l.course) : null });
+}
+function planGo(id, from = 'plan') {
   if (!id) return;
-  if (id === 'bilan' || themeById(id)) { if (V.lesson || V.sec || V.view !== 'parcours') { if (location.hash && location.hash !== '#parcours') history.replaceState(history.state, '', '#parcours'); V.session = false; go({ view: 'parcours', lesson: null, sec: null, sura: null }); } return id === 'bilan' ? window.openBilan() : window.openTheme(id); }
-  if (/^su-/.test(id)) suraLesson(+id.slice(3)); window.closeOv && closeOv(); Q = null; WQ = null; V.session = false;
+  if (id === 'bilan' && planNext() !== 'bilan') { const k = getPlan().ids.filter(x => !planOk(x)).length; toast(`Le bilan s’ouvre après ${k > 1 ? 'les ' + k + ' étapes qui restent' : 'la dernière étape'}.`); return; }
+  if (id === 'bilan' || themeById(id)) { if (V.lesson || V.sec || V.view !== 'parcours') { if (location.hash && location.hash !== '#parcours') history.replaceState(history.state, '', '#parcours'); V.session = false; go({ view: 'parcours', lesson: null, sec: null, sura: null }); } return id === 'bilan' ? window.openBilan() : window.openTheme(id, from); }
+  if (/^su-/.test(id)) suraLesson(+id.slice(3)); window.closeOv && closeOv(); V.session = false;
   if (location.hash && location.hash !== '#parcours') history.replaceState(history.state, '', '#parcours');
-  go({ view: 'parcours', lesson: id, step: 0 });
+  go({ view: 'parcours', lesson: id, step: openStep(id), from, sec: null, sura: null });
 }
 function planCard() {
   const P = getPlan(), nx = planNext(); if (!nx) return '';
   const dn = P.ids.filter(planOk).length;
-  return `<button class="wkc" data-ox="plan"><span class="wkh"><b>🗓️ Semaine ${P.n}</b><span>${dn} sur ${P.ids.length} étapes ›</span></span><span class="wkd">${P.ids.concat('bilan').map(id => { const i = planInfo(id), ok = id !== 'bilan' && planOk(id); return `<i class="sec-${i.sec} ${ok ? 'ok' : id === nx ? 'cur' : ''}">${ok ? '✓' : i.em}</i>`; }).join('')}</span></button>`;
+  return `<section class="wkc" data-ox="plan"><button class="wkh"><b>🗓️ Semaine ${P.n}</b><span>${dn} sur ${P.ids.length} étapes ›</span></button><div class="wkd">${P.ids.concat('bilan').map(id => { const i = planInfo(id), ok = id !== 'bilan' && planOk(id); return `<button data-wk="${id}" aria-label="${esc(i.t)}${ok ? ', fait' : ''}"><i class="sec-${i.sec} ${ok ? 'ok' : id === nx ? 'cur' : id === 'bilan' ? 'lock' : ''}">${ok ? '✓' : i.em}</i></button>`; }).join('')}</div></section>`;
 }
 
 /* Leçon cochée toute seule quand tous ses mots sont déjà connus (cartes vertes) ; le quiz reste proposé */
@@ -767,9 +786,9 @@ function renderHome() {
 }
 function dailyCard(n, d) {
   const x = xpToday(), pc = Math.min(1, x / GOAL), C2 = 2 * Math.PI * 40, st = streak();
-  return `<section class="daily sec-${n ? n.sec : 'coran'}">
+  return `<section class="daily sec-${n ? n.sec : 'coran'}" data-a="session">
     <div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgb(255 255 255/.25)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2 * (1 - pc)}"/></svg><b>${x}<small>${x >= GOAL ? 'atteint' : 'sur ' + GOAL + ' pts'}</small></b></div>
-    <div><h2>Ta séance du jour</h2><ol>${d ? `<li>Réviser ${d} carte${d > 1 ? 's' : ''} (2 min)</li>` : '<li class="ok">Révisions à jour</li>'}${n ? `<li>${esc(n.t)} <span style="opacity:.8">· ${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol>
+    <div><h2>Ta séance du jour</h2><ol>${d ? `<li>Réviser ${d} carte${d > 1 ? 's' : ''} (2 min)</li>` : '<li class="ok">Révisions à jour</li>'}${n ? `<li data-go="${planNext()}">${esc(n.t)} <span style="opacity:.8">· ${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol>
     <button class="btn" data-a="session">▶ ${x ? 'Continuer' : 'Commencer'}</button>
     ${st ? `<div style="font-size:14px;opacity:.9;margin-top:8px">🔥 ${st} jour${st > 1 ? 's' : ''} de suite</div>` : ''}</div>
   </section>`;
@@ -893,7 +912,7 @@ function vunits(word) { const u = []; for (const ch of word) { if (/[\u0621-\u06
 function renderWrite(l) {
   const n = l.n || 8;
   if (!WQ || WQ.id !== l.id) WQ = { id: l.id, qs: shuffle(l.items).slice(0, Math.min(n, l.items.length)), i: 0, ok: 0, tried: false, strokes: [], model: false };
-  app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(secOf(l.course).name)}</button><h1>${esc(l.title)}</h1></div></header><section id="wbody"></section>`;
+  app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(backLabel(l))}</button><h1>${esc(l.title)}</h1></div></header><section id="wbody"></section>`;
   const el = $('#wbody');
   if (WQ.i >= WQ.qs.length) return writeEnd(l, el);
   const it = WQ.qs[WQ.i]; WQ.strokes = []; WQ.tried = WQ.tried || false;
@@ -961,7 +980,7 @@ function writeEnd(l, el) {
   const pct = Math.round(WQ.ok / WQ.qs.length * 100), pass = pct >= 70, s = S.lessons[l.id];
   if (!WQ.saved) { WQ.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass) s.done = true; s.at = today(); save(); markDay(); if (pass) setTimeout(confetti, 150); }
   el.innerHTML = `<div class="done-box"><b>${pct} %</b>${WQ.ok} réussis du premier coup sur ${WQ.qs.length}.<br>${pass ? '🎉 Bravo, exercice validé.' : 'Il faut 70 % pour valider. Recommence, les questions changent.'}</div>
-  <div class="row"><button class="btn ghost" data-w="again">Recommencer</button><button class="btn" data-a="home">Retour au cahier</button></div>`;
+  <div class="row"><button class="btn ghost" data-w="again">Recommencer</button><button class="btn" data-a="home">Retour : ${esc(backLabel(l))}</button></div>`;
   el.onclick = e => { if (e.target.closest('[data-w=again]')) { WQ = null; renderWrite(l); } };
 }
 
@@ -970,7 +989,7 @@ const STEPS = ['Comprendre', 'Écouter', 'Prononcer', 'Quiz'];
 function renderLesson() {
   const l = lessonById(V.lesson); if (!S.lessons[l.id]) { S.lessons[l.id] = { done: false, best: 0 }; save(); }
   if (l.kind === 'write') return renderWrite(l);
-  app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(secOf(l.course).name)}</button>
+  app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(backLabel(l))}</button>
     <h1>${esc(l.title)}</h1></div></header>
     <div class="steps">${STEPS.map((s, i) => `<button class="${i === V.step ? 'on' : ''}" data-step="${i}">${s}</button>`).join('')}</div>
     <section id="body"></section>`;
@@ -1083,7 +1102,7 @@ function stepSay(l, el) {
   <p class="note">Sur le lien Claude, le micro n’est pas autorisé : le bouton ouvre alors l’enregistreur ou tes mémos vocaux. Installée sur ton propre site, l’appli enregistre directement et vérifie ta lecture par reconnaissance vocale.</p>
   <div class="row"><button class="btn" data-step="3">Passer au quiz</button></div>`;
   el.onclick = e => {
-    const b = e.target.closest('[data-a]'); if (!b) return; const row = b.closest('.rrow'), it = list[row.dataset.k];
+    const row = e.target.closest('.rrow'), b = e.target.closest('[data-a]'); if (!row) return; const it = list[row.dataset.k]; if (!b) { speak(it.say || it.ar, true); return; }
     if (b.dataset.a === 'model') speak(it.say || it.ar, true);
     if (b.dataset.a === 'rec') startRec(it.ar, row);
     if (b.dataset.a === 'me' && myRec[it.ar]) { stopRec(); playBlob(myRec[it.ar]); }
@@ -1138,6 +1157,7 @@ function quizAnswered(l, el, q, right) {
 }
 function stepQuiz(l, el) {
   if (!Q || Q.l !== l.id) { const qs = makeQuiz(l); Q = { l: l.id, qs, base: qs.length, i: 0, ok: 0, ans: null }; }
+  if (Q.ans !== null) { Q.i++; Q.ans = null; }
   if (Q.i >= Q.qs.length) return quizEnd(l, el);
   const q = Q.qs[Q.i], big = q.it.ar.length > 3;
   const head = `<div class="note">${q.retry ? '<span class="retry">↻ À revoir</span><br>' : ''}Question ${Math.min(Q.i + 1, Q.qs.length)} sur ${Q.qs.length}</div><div class="bar"><i class="grow" style="--w0:${(Q.pw || 0)}%;width:${Q.pw = Q.i / Q.qs.length * 100}%"></i></div>`;
@@ -1223,10 +1243,10 @@ function quizEnd(l, el) {
     save(); markDay(); if (pass) setTimeout(confetti, 150);
   }
   el.innerHTML = `<div class="done-box">${scoreRing(pct)}${Q.ok} bonnes réponses du premier coup sur ${Q.base}.<br>${pass ? '🎉 Leçon réussie. Ses éléments rejoignent tes révisions de demain.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
-  <div class="row"><button class="btn ghost" data-a="again">Refaire le quiz</button>${pass && S.plan?.ids.includes(l.id) ? `<button class="btn ghost" data-a="next">Leçon suivante</button><button class="btn" data-a="plannext">▶ Suite du programme</button>` : pass ? `<button class="btn" data-a="next">Leçon suivante</button>` : `<button class="btn" data-step="1">Réécouter</button>`}</div>`;
+  <div class="row"><button class="btn ghost" data-a="again">Refaire le quiz</button>${pass && (V.from === 'plan' || V.from === 'home') && planNext() ? `<button class="btn" data-a="plannext">▶ ${planNext() === 'bilan' ? 'Faire le bilan' : 'Suite de la semaine'}</button>` : pass ? `<button class="btn" data-a="next">Leçon suivante</button>` : `<button class="btn" data-step="1">Réécouter</button>`}</div>`;
   el.onclick = e => {
     if (e.target.closest('[data-a=again]')) { Q = null; stepQuiz(l, el); }
-    if (e.target.closest('[data-a=next]')) { const n = nextInSec(l); Q = null; WQ = null; if (n.id === l.id) { go({ lesson: null, sec: secOf(l.course).id }); return; } V.sub = secCourses(secOf(n.course)).findIndex(c => c.id === n.course); go({ lesson: n.id, step: 0 }); }
+    if (e.target.closest('[data-a=next]')) { const n = nextInSec(l); Q = null; WQ = null; if (n.id === l.id) { leaveLesson(); return; } V.sub = secCourses(secOf(n.course)).findIndex(c => c.id === n.course); go({ view: 'parcours', lesson: n.id, step: 0, from: null, sec: secOf(n.course).id, sura: null }); }
   };
 }
 
@@ -1244,7 +1264,7 @@ function renderReview() {
     ${V.session && total ? `<div class="done-box"><b>Révisions faites ✓</b>On passe à l’étape du jour.</div><div class="row"><button class="btn" data-a="sessnext">▶ Continuer la séance</button></div>` : ''}
     <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b style="font-size:24px">Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
     ${total ? `<div class="row"><button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button></div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
-    app.onclick = e => { if (e.target.closest('[data-a=sessnext]')) { setHash('parcours'); planGo(planNext()); return; } if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
+    app.onclick = e => { if (e.target.closest('[data-a=sessnext]')) { setHash('parcours'); planGo(planNext(), 'home'); return; } if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
     return;
   }
   const it = itemMap[k], big = it.ar.length > 3;
@@ -1257,7 +1277,7 @@ function renderReview() {
     : `<div class="row"><button class="btn" data-a="show" style="flex:1">Voir la réponse</button></div>`}`;
   app.onclick = e => {
     if (e.target.closest('[data-a=spk]')) speak(it.say || it.ar);
-    if (e.target.closest('[data-a=show]')) { R.show = true; speak(it.say || it.ar); render(); }
+    if (e.target.closest('[data-a=show]') || (!R.show && e.target.closest('.card') && !e.target.closest('button'))) { R.show = true; speak(it.say || it.ar); render(); }
     const g = e.target.closest('[data-g]');
     if (g) {
       const c = S.cards[k], v = +g.dataset.g; c.t = Date.now();
@@ -1276,10 +1296,10 @@ function renderProgress() {
   const lvl = a => { const c = S.cards[a]; return !c ? '' : c.box >= 3 ? 'm2' : 'm1'; };
   app.innerHTML = `<header class="top"><div class="in"><h1>Progrès</h1><p>Enregistré sur cet appareil.</p></div></header>
   <div class="stats">
-    <div class="stat"><b>${done}/${allLessons.length}</b><span>leçons réussies</span></div>
+    <button class="stat" data-a="lesgo"><b>${done}/${allLessons.length}</b><span>leçons réussies ›</span></button>
     <div class="stat"><b>${streak()}</b><span>jour${streak() > 1 ? 's' : ''} d’affilée</span></div>
     <div class="stat"><b>${known}</b><span>éléments bien mémorisés (sur ${cards.length} appris)</span></div>
-    <div class="stat"><b>${dueCards().length}</b><span>cartes à réviser aujourd’hui</span></div>
+    <a class="stat" href="#reviser"><b>${dueCards().length}</b><span>cartes à réviser aujourd’hui ›</span></a>
   </div>
   ${(() => { const q = quranPct(); return `<div class="quran"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>📖 Mots du Coran que tu reconnais</span><b>${q.pct} %</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></div><p class="note" style="margin:0">Calculé sur les ${QWORDS.toLocaleString('fr-FR')} mots du Coran : chaque mot du vocabulaire que tu as validé compte autant de fois qu’il apparaît. Valide les 300 mots pour atteindre ${q.max} %.</p></div>`; })()}
   <h2>Réglages</h2>
@@ -1287,14 +1307,16 @@ function renderProgress() {
   <div class="uiset"><span>Sons de réussite :</span><button data-snd="1" class="${UI.snd ? 'on' : ''}">Oui</button><button data-snd="0" class="${UI.snd ? '' : 'on'}">Non</button></div>
   <p class="note">Objectif du jour : ${GOAL} points (une bonne réponse = 2 points, une carte révisée = 1, une leçon réussie = 10).</p>
   ${syncBox()}
-  <h2>L’alphabet</h2><p class="note">Bleu clair : appris. Bleu foncé : bien mémorisé.</p>
-  <div class="abc">${window.LETTERS_ALL.map(a => `<div class="ar ${lvl(a)}">${a}</div>`).join('')}</div>
+  <h2>L’alphabet</h2><p class="note">Touche une lettre pour l’entendre. Bleu clair : apprise. Bleu foncé : bien mémorisée.</p>
+  <div class="abc">${window.LETTERS_ALL.map(a => `<button class="ar ${lvl(a)}" data-lt="${a}">${a}</button>`).join('')}</div>
   <h2 style="margin-top:24px">Leçons</h2>
-  ${allLessons.map(l => { const s = S.lessons[l.id]; return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(l.title)}</span><span class="note">${s?.best ? s.best + ' %' : '·'}</span></div><div class="bar" style="margin:4px 0 0"><i style="width:${s?.best || 0}%;${s?.done ? '' : 'background:var(--mut)'}"></i></div></div>`; }).join('')}
+  <div id="les">${SECS.map(sc => { const ls = secLessons(sc); if (!ls.length) return ''; return `<details class="sec-${sc.id}"><summary><span>${sc.em} ${esc(sc.name)}</span><b>${ls.filter(l => S.lessons[l.id]?.done).length} / ${ls.length}</b></summary>${ls.map(l => { const s = S.lessons[l.id]; return `<button data-open="${l.id}"><span>${esc(l.title)}</span><b>${s?.best ? s.best + ' %' : '›'}</b></button>`; }).join('')}</details>`; }).join('')}</div>
   <div class="row"><button class="btn ghost" data-a="reset">Tout remettre à zéro</button></div><div id="rz"></div>`;
   app.onclick = e => {
     if (e.target.closest('[data-a=synon]')) { const v = $('#tok').value.trim(); if (!v) return; SY = { token: v }; saveSY(); toast('Synchro en cours…'); sync(true); }
     const sn = e.target.closest('[data-snd]'); if (sn) { UI.snd = +sn.dataset.snd; saveUI(); sfx('ok'); render(); return; }
+    const lt = e.target.closest('[data-lt]'); if (lt) { const it = C[0].lessons.concat(allLessons).flatMap(l => l.kind === 'letters' ? l.items : []).find(x => x.ar === lt.dataset.lt); speak((it && it.say) || lt.dataset.lt); return; }
+    if (e.target.closest('[data-a=lesgo]')) { $('#les').scrollIntoView({ behavior: 'smooth' }); return; }
     if (e.target.closest('[data-a=syncnow]')) { toast('Synchro en cours…'); sync(true); }
     if (e.target.closest('[data-a=syncoff]')) { SY = {}; saveSY(); render(); }
     if (e.target.closest('[data-a=reset]')) $('#rz').innerHTML = `<p>Effacer toute ta progression sur cet appareil ?</p><div class="row"><button class="btn red" data-a="yes">Oui, effacer</button><button class="btn ghost" data-a="no">Annuler</button></div>`;
@@ -1327,11 +1349,13 @@ document.addEventListener('click', e => {
   const fvb = e.target.closest('[data-fv]'); if (fvb) { playSura.tok = null; FV = { s: V.sura, on: +fvb.dataset.fv, b: -1 }; render(); scrollTo(0, 0); return; }
   const fbb = e.target.closest('[data-fb]'); if (fbb) { const i = +fbb.dataset.fb; FV.b = FV.b === i ? -1 : i; render(); const el = document.querySelectorAll('.fplan li')[i]; el && el.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
   const qv = e.target.closest('[data-qv]'); if (qv) { const a = +qv.dataset.qv; playSura(a, FV.on && FV.s === V.sura ? a : 0); return; }
-  if (e.target.closest('[data-a=session]')) { const d = dueCards().length; if (d) { R = null; V.session = true; setHash('reviser'); } else { const id = planNext(); if (id) planGo(id); else setHash('reviser'); } return; }
-  if (e.target.closest('[data-a=plannext]')) { planGo(planNext()); return; }
-  const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } Q = null; WQ = null; go({ lesson: l.id, step: 0 }); return; }
+  const dg = e.target.closest('[data-go]'); if (dg) { planGo(dg.dataset.go, 'home'); return; }
+  if (e.target.closest('[data-a=session]')) { const d = dueCards().length; if (d) { R = null; V.session = true; setHash('reviser'); } else { const id = planNext(); if (id) planGo(id, 'home'); else setHash('reviser'); } return; }
+  if (e.target.closest('[data-a=plannext]')) { planGo(planNext(), V.from || 'plan'); return; }
+  const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } go({ lesson: l.id, step: openStep(l.id), from: V.view === 'progres' ? 'progres' : V.sec === 'coran' && !/^su-/.test(l.id) ? 'coran' : null }); return; }
   const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
-  if (e.target.closest('[data-a=home]')) { stopRec(); const l = lessonById(V.lesson); if (location.hash !== '#parcours') history.replaceState(history.state, '', '#parcours'); go({ view: 'parcours', lesson: null, sec: l ? secOf(l.course).id : null, sub: l ? secCourses(secOf(l.course)).findIndex(c => c.id === l.course) : null }); return; }
+  if (e.target.closest('[data-a=home]')) { leaveLesson(); return; }
+  const say = e.target.closest('.intro .ar-i,.gcex > span'); if (say) { speak(say.textContent.replace(/\u200D/g, '').trim()); return; }
   const sb = e.target.closest('[data-sec]'); if (sb) { go({ sec: sb.dataset.sec, sub: null }); return; }
   const su = e.target.closest('[data-sub]'); if (su) { go({ sub: +su.dataset.sub }); return; }
   if (e.target.closest('[data-a=accueil]')) { playSura.tok = null; go({ sec: null, sub: null, sura: null }); return; }
