@@ -1,8 +1,8 @@
 /* Nouveautés 5, 7, 8 : défi du verset, subtilités, écoute mains libres. Chargé après le script principal. */
 (() => {
-  const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, sparkle, scoreRing, lemSt, qvs, closeQ, wqm, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark } = X;
+  const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, sparkle, scoreRing, lemSt, qvs, closeQ, wqm, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark } = X;
   const ov = (cls, html) => { const o = document.getElementById('ovl'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; if (o) d.style.animation = 'none'; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
-  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); if (d) X.refresh(); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
+  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); if (d) d.classList.contains('test') ? X.rerender() : X.refresh(); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
   const head = (t, sub) => `<header class="ovh"><button class="ovx" data-x="back" aria-label="Retour">${I.back}</button><div><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></header>`;
   const dayNum = () => Math.floor(Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440);
 
@@ -156,6 +156,46 @@
       ${Z.a !== null ? `<div class="fvs" style="margin-top:16px"><b>${q.op[Z.a] === q.ok ? '✓ Bien !' : '✗ La bonne réponse est en vert.'}</b>${q.r ? `<div class="tr"><small>Sourate ${ref(q.r)}</small><br>${esc(vt(q.r)[1])}</div>` : `<span class="ar" lang="ar">${esc(q.it.ar)}</span><div class="tr">${esc(q.it.fr)}</div>`}</div><button class="btn" data-x="thn" style="width:100%;margin-top:6px">${Z.i + 1 < n ? 'Continuer' : 'Voir le résultat'}</button>` : ''}</div>`);
   }
 
+  /* ---- Verset du jour : presque tous les mots sont connus, un nouveau au plus deux ---- */
+  const VS = { p: null, show: 0, g: null };
+  const TF = (s, a) => (window.TAFV || {})[s + ':' + a] || ((window.TAFSIR || {})[s] || [])[a - 1] || '';
+  function vsOpen() { TH.t = null; VS.p = vPick(); VS.show = 0; VS.g = null; if (!VS.p) { toast('Apprends encore quelques mots : ton prochain verset arrive.'); return; } vsRender(); }
+  function vsRender() {
+    const r = VS.p.r, [s, a] = r.split(':').map(Number), [ws, tr] = vt(r), nw = new Set(VS.p.nw), done = VS.g !== null;
+    ov('themes verset', head('🌙 Ton verset du jour', 'Sourate ' + ref(r)) + `<div class="ovb">
+      <p class="note">${VS.show ? 'Compare avec ce que tu avais compris. Touche un mot pour sa racine.' : `Lis-le lentement et dis son sens avec tes mots.${nw.size ? ' Seul' + (nw.size > 1 ? 's les mots nouveaux sont traduits' : ' le mot nouveau est traduit') + '.' : ' Tu connais tous ses mots.'}`}</p>
+      <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const L = QD.lem[w[2]], isN = L && nw.has(L[0]), m = mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${lemSt(w[2], w[0])}" data-qw="${r}:${i + 1}"><span class="w">${wqm(w[0])}</span>${(VS.show || isN) && m ? `<span class="g">${esc(m.split(/[,;]/)[0])}</span>` : ''}</button>`; }).join('')}</span></div>
+      ${VS.show ? `<div class="fvs"><div class="tr" style="font-size:18px">${esc(tr)}</div>${TF(s, a) ? `<details><summary>💡 Explication simple</summary><p>${esc(TF(s, a))}</p></details>` : ''}</div>` : ''}
+      ${done ? `<div class="done-box"><b style="font-size:22px">${VS.g === 2 ? 'Verset compris' : 'Bien essayé'}</b>${nw.size ? `${nw.size > 1 ? 'Les mots nouveaux rejoignent' : 'Le mot nouveau rejoint'} tes révisions.` : VS.g < 2 ? 'Ce verset reviendra bientôt.' : 'Tu le reliras dans quelques semaines.'}</div>
+        <div class="row" style="flex-direction:column;gap:10px"><button class="btn" data-x="vsgo">▶ La suite de ta séance</button><button class="btn ghost" data-x="vsnew">Un autre verset</button></div>`
+      : VS.show ? `<p class="qq" style="margin:14px 0 8px">Avais-tu compris ?</p><div class="grades"><button class="btn ghost" data-x="vsg" data-j="0">Pas encore</button><button class="btn ghost" data-x="vsg" data-j="1">En partie</button><button class="btn" data-x="vsg" data-j="2">Oui</button></div>`
+      : `<div class="row" style="flex-direction:column;gap:10px;margin-top:14px"><button class="btn" data-x="vsshow">Voir le sens</button><button class="btn ghost" data-x="thp" data-r="${r}">${I.spk} Écouter le verset</button></div>`}
+      <p class="note" style="margin-top:16px">Traduction : Muhammad Hamidullah. Explication : <i>Al-Mukhtasar</i>, QuranEnc.com.</p></div>`);
+  }
+  function vsGrade(g) {
+    VS.g = g; const S = X.S; S.vs = S.vs || {}; S.vs[VS.p.r] = { t: Date.now(), d: today(), g };
+    VS.p.nw.forEach(k => { if (!S.cards[k]) S.cards[k] = { box: 0, due: window.MEM.plus(today(), 1), t: Date.now() }; });
+    addXP(5); save(); sfx(g ? 'goal' : 'ok'); vsRender(); if (g === 2) sparkle(document.querySelector('#ovl .mushaf')); const b = document.querySelector('#ovl [data-x=vsgo]'); if (b) b.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  }
+
+  /* ---- Mots déjà connus : un test rapide, les mots reconnus ne sont plus à apprendre ---- */
+  const TT = { l: [], i: 0, ok: 0, a: null, op: [], bad: 0 };
+  function ttStart() { TH.t = null; TT.l = VOCALL.filter(it => !X.S.cards[it.ar] && !(TT.no || {})[it.ar]).sort((a, b) => a.rank - b.rank).slice(0, 20); TT.i = TT.ok = TT.bad = 0; TT.a = null; TT.no = TT.no || {}; if (!TT.l.length) { toast('Tu as déjà vu tous ces mots.'); return closeOv(); } ttNew(); ttRender(); }
+  const ttNew = () => { const it = TT.l[TT.i]; TT.a = null; TT.op = it ? shuffle([it, ...window.MEM.traps(it, VOCALL, 'fr')]) : []; };
+  function ttRender() {
+    const it = TT.l[TT.i], n = TT.l.length;
+    if (!it) { const more = VOCALL.filter(x => !X.S.cards[x.ar] && !TT.no[x.ar]).length;
+      ov('themes test', head('🎯 Tes mots connus', 'Résultat') + `<div class="ovb" style="text-align:center">${scoreRing(Math.round(TT.ok / n * 100))}<p class="qq">${TT.ok} mot${TT.ok > 1 ? 's' : ''} reconnu${TT.ok > 1 ? 's' : ''} sur ${n}</p><p>${TT.ok ? 'Ils sont validés. Je les vérifierai une fois dans quelques jours, pour être sûr.' : 'Aucun souci : les leçons te les apprendront.'}</p><div class="row" style="flex-direction:column;gap:10px;margin-top:16px">${more && TT.ok >= n * .3 ? '<button class="btn" data-x="ttmore">▶ 20 mots de plus</button>' : ''}<button class="btn ${more && TT.ok >= n * .3 ? 'ghost' : ''}" data-x="back">Voir mes leçons</button></div></div>`); return; }
+    ov('themes test', head('🎯 Tes mots connus', `Mot ${TT.i + 1} sur ${n}`) + `<div class="ovb"><p class="qq">Que veut dire ce mot ?</p><span class="qar" lang="ar">${esc(it.ar)}</span>
+      <div class="opts2">${TT.op.map((o, j) => `<button data-x="tta" data-j="${j}" ${TT.a !== null ? 'disabled' : ''} class="${TT.a === null ? '' : o === it ? 'good' : j === TT.a ? 'bad' : ''}">${esc(o.fr)}</button>`).join('')}</div>
+      ${TT.a === null ? '<button class="btn ghost" data-x="tta" data-j="-1" style="width:100%;margin-top:12px">Je ne sais pas</button>' : TT.op[TT.a] !== it ? '<button class="btn" data-x="ttn" style="width:100%;margin-top:12px">Continuer</button>' : ''}</div>`);
+  }
+  function ttAnswer(j) {
+    if (TT.a !== null) return; TT.a = j; const it = TT.l[TT.i], ok = TT.op[j] === it;
+    if (ok) { TT.ok++; const n = 3 + Math.floor(Math.random() * 6); X.S.cards[it.ar] = { box: 2, s: 6, d: 5, n: 1, l: today(), due: window.MEM.plus(today(), n), t: Date.now() }; save(); } else TT.no[it.ar] = 1;
+    sfx(ok ? 'ok' : 'ko'); ttRender(); if (ok) { const i = TT.i; setTimeout(() => { if (TT.i === i && document.querySelector('#ovl.test')) { TT.i++; ttNew(); ttRender(); } }, 550); }
+  }
+
   /* ---- Programme de la semaine ---- */
   function planView() {
     TH.t = null;
@@ -204,17 +244,25 @@
   const upTheme = () => { const t = TH.t, f = TH.from; if (f === 'home') { TH.t = null; closeOv(); } else if (f === 'plan') { planView(); goPos('plan'); } else { thList(t.k); goPos(t.k); } };
   window.openPlan = planView; window.openBilan = bilan; window.openTheme = (id, from = 'plan') => { const t = TL.find(x => x.id === id); if (t) { TH.k = t.k; TH.from = from; thOpen(t); } };
 
+  window.openVerset = vsOpen; window.openTest = ttStart;
   window.openDefi = () => defiStart(0);
   window.openSubtil = () => { SI = 0; subRender(); };
   window.openHF = hfStart;
 
   document.addEventListener('click', e => {
     const wk = e.target.closest('[data-wk]'); if (wk) { e.preventDefault(); e.stopPropagation(); planGo(wk.dataset.wk); return; }
-    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ defi: openDefi, subtil: openSubtil, hf: openHF, plan: planView, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
+    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ test: ttStart, verset: vsOpen, defi: openDefi, subtil: openSubtil, hf: openHF, plan: planView, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
     const x = e.target.closest('#ovl [data-x]'); if (!x) return;
     e.preventDefault(); e.stopPropagation(); const a = x.dataset.x, j = +x.dataset.j;
     if (a === 'close') return closeOv();
     if (a === 'back') return ovBack();
+    if (a === 'vsshow') { VS.show = 1; return vsRender(); }
+    if (a === 'vsg') return vsGrade(j);
+    if (a === 'vsnew') { stopRead(); return vsOpen(); }
+    if (a === 'vsgo') { closeOv(); return sessNext('vs'); }
+    if (a === 'tta') return ttAnswer(j);
+    if (a === 'ttn') { TT.i++; ttNew(); return ttRender(); }
+    if (a === 'ttmore') return ttStart();
     if (a === 'pgo') { keepPos('plan'); return planGo(x.dataset.id); }
     if (a === 'pnext') return planGo(planNext(), TH.t && TH.from === 'home' ? 'home' : 'plan');
     if (a === 'pry') { planRhythm(j); sfx('tap'); return planView(); }
@@ -223,7 +271,7 @@
     if (a === 'thb') return TH.t ? upTheme() : thList(TH.k);
     if (a === 'thp') { closeQ(); return thPlay(x.dataset.r); }
     if (a === 'thq') return thQuiz(TH.t);
-    if (a === 'tha') { const q = TH.q.qs[TH.q.i]; if (TH.q.a !== null) return; TH.q.a = j; const ok = q.op[j] === q.ok; if (ok) TH.q.ok++; sfx(ok ? 'ok' : 'ko'); if (!ok && q.it && TH.q.end) { X.S.cards[q.it.ar] = { box: 0, due: today(), t: Date.now() }; save(); } thQ(); if (ok) sparkle(document.querySelector('.opts2 .good')); const c = document.querySelector('#ovl [data-x=thn]'); if (c) c.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
+    if (a === 'tha') { const q = TH.q.qs[TH.q.i]; if (TH.q.a !== null) return; TH.q.a = j; const ok = q.op[j] === q.ok; if (ok) TH.q.ok++; sfx(ok ? 'ok' : 'ko'); if (!ok && q.it && TH.q.end) { const c = X.S.cards[q.it.ar]; X.S.cards[q.it.ar] = Object.assign(c ? window.MEM.grade(c, 1, today()) : { box: 0 }, { due: today(), t: Date.now() }); save(); } thQ(); if (ok) sparkle(document.querySelector('.opts2 .good')); const c = document.querySelector('#ovl [data-x=thn]'); if (c) c.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
     if (a === 'thn') { TH.q.i++; TH.q.a = null; return thQ(); }
     if (a === 'din') { const b = D.bank[j]; if (!D.ans.includes(b)) { D.ans.push(b); sfx('tap'); D.ok = null; } return defiCheck(); }
     if (a === 'dout') { D.ans.splice(j, 1); D.ok = null; return defiRender(); }

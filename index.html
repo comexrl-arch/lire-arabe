@@ -103,7 +103,7 @@ body.qopen .sec-coran{padding-bottom:55vh}
 .wkd{display:grid;grid-template-columns:repeat(7,1fr);margin:8px -4px -4px}.wkd button{border:0;padding:0;background:none;color:inherit;min-height:48px;display:grid;place-items:center}.wkd button:active i{transform:scale(.9)}.wkd .lock,.wks .lock .e{opacity:.55}.wkd i,.wks .e{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font-size:17px;border:2px solid var(--sh,var(--line));flex:none}.wkd i.ok,.wks .ok .e{background:var(--sh,#15803d);color:#fff}.wkd i.cur{box-shadow:0 0 0 3px var(--gold,#d6a84b)}
 .wks{display:grid;gap:8px;margin:0 0 20px}.wks button{display:flex;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--gold2,#ddd);border-radius:12px;padding:10px 12px;min-height:60px}.wks button.cur{border:2px solid var(--gold,#d6a84b)}.wks b{display:block;font-size:16px;line-height:1.3}.wks small{color:var(--mut);font-size:14px}.wks button:disabled{opacity:.6}
 .ryt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ryt button{font:inherit;min-height:48px;border-radius:10px;border:1.5px solid var(--gold2,#ddd);background:var(--card);color:var(--ink);padding:6px}.ryt button.on{background:var(--sh);color:#fff;font-weight:700}
-.thq .opts2 button.oa{font-family:'Th Amiri','HW Naskh',serif;font-size:calc(28px * var(--arz,1));line-height:1.7;text-align:center;direction:rtl}
+.ovl .opts2 button.oa{font-family:'Th Amiri','HW Naskh',serif;font-size:calc(28px * var(--arz,1));line-height:1.7;text-align:center;direction:rtl}
 /* En-tête compact : retour, titre et sous-titre sur une seule bande */
 header.top:has(.back){padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:10px;margin-bottom:26px}header.top:has(.back) .in{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:10px;align-items:center}header.top:has(.back) .back{grid-column:1;grid-row:1/span 2;font-size:0;gap:0;width:44px;height:44px;margin:0;justify-content:center;border-radius:50%;background:rgb(255 255 255/.16);opacity:1}header.top:has(.back) .back .ico{width:24px;height:24px}header.top:has(.back) h1{grid-column:2;font-size:21px;line-height:1.25;margin:0}header.top:has(.back) p{grid-column:2;font-size:14px}header.top:has(.back) .in:not(:has(p)) .back{grid-row:1}
 .rbar{display:flex;gap:8px;margin:0 0 14px}.rbar .btn{flex:1 1 auto;padding:8px 10px;min-height:46px;white-space:nowrap}.rbar .aa{flex:0 0 52px;font-family:Georgia,serif;font-size:19px}.rbar .aa[aria-expanded=true]{border:2px solid var(--gold,#d6a84b)}.ropt b{font-size:15px}
@@ -124,12 +124,14 @@ button:active,.stile:active,.btn:active{transition:transform .08s}.btn:active:no
 @media(prefers-reduced-motion:reduce){.sring .v,.sst i.on,.bravo,.bar i.grow{animation:none}}
 button.stat,a.stat{font:inherit;color:inherit;text-align:start;text-decoration:none;display:block;width:100%}.abc button{font:inherit;border:0;color:inherit;padding:0;min-height:0}.daily{cursor:pointer}
 #les{display:grid;gap:10px;margin-bottom:22px}#les details{background:var(--card);border:1.5px solid var(--gold2,var(--line));border-radius:12px;overflow:hidden}#les summary,#les button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 14px;cursor:pointer;list-style:none}#les summary::-webkit-details-marker{display:none}#les summary{font-weight:600}#les button{font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);text-align:start}#les b{color:var(--mut);font-weight:600;flex:none}
+.rvs{direction:rtl;font-family:'HW Naskh','Noto Naskh Arabic',serif;font-size:calc(32px * var(--arz,1));line-height:2;margin:4px 0}.rvs .tw{color:light-dark(#9a6a12,#f0c96a);border-bottom:3px solid var(--gold,#d6a84b);padding-bottom:2px}.rcx{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;width:100%}.rcx .rvs{font-size:calc(25px * var(--arz,1));line-height:1.9}.rcx p{margin:2px 0}.rcx small{color:var(--mut);font-size:14px}.rfr{font-size:30px;line-height:1.3}
+.grades{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:5}.grades.one{grid-template-columns:1fr}.grades .btn{flex-direction:column;gap:0;line-height:1.25;min-height:58px;padding:6px 4px}.grades small{font-size:13px;font-weight:400;opacity:.9}.grades .btn.ghost{background:var(--card)}
 .waq{font-style:normal;font-size:.55em;opacity:.75}.ovl{--sh:#1f5d50}.ovl .fvs summary{color:light-dark(#1f5d50,#8fd3bf)}
 .ovl-open .wpop{z-index:90;bottom:calc(12px + env(safe-area-inset-bottom))}body.qopen .ovl{padding-bottom:60vh}
 .xtra .x4{background:linear-gradient(135deg,#0f766e,#134e4a)}
 .thl{display:grid;gap:10px}.thl button{display:flex;align-items:center;gap:12px;text-align:start;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--gold2,#ddd);border-radius:12px;padding:12px;min-height:64px}.thl .e{font-size:28px;flex:none;width:40px;text-align:center}.thl b{display:block;font-size:17px;line-height:1.25}.thl small{color:var(--mut);font-size:14px}.thl .ok{margin-inline-start:auto;flex:none;font-size:14px;font-weight:700;color:light-dark(#15803d,#6ee7a0)}
 .thv{margin:0 0 18px}.thv .mushaf{margin:0 0 8px}.thv h4{margin:0 0 6px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px}.thv h4 button{min-height:40px;padding:6px 14px;font-size:14px}
-.thq .opts2{display:grid;gap:10px;margin-top:14px}.thq .opts2 button{font:inherit;font-size:17px;text-align:start;background:var(--card);color:var(--ink);border:1.5px solid var(--gold2,#ccc);border-radius:12px;padding:12px 14px;min-height:52px}.thq .opts2 .good{border-color:#15803d;background:color-mix(in srgb,#15803d 16%,var(--card))}.thq .opts2 .bad{border-color:#dc2626;background:color-mix(in srgb,#dc2626 14%,var(--card))}.thq .qq{font-size:19px;line-height:1.4;font-weight:700;margin:6px 0}.thq .qar{display:block;font-family:'Th Amiri','HW Naskh',serif;font-size:calc(38px * var(--arz,1));line-height:1.9;text-align:center;direction:rtl;font-weight:400}
+.ovl .opts2{display:grid;gap:10px;margin-top:14px}.ovl .opts2 button{font:inherit;font-size:17px;text-align:start;background:var(--card);color:var(--ink);border:1.5px solid var(--gold2,#ccc);border-radius:12px;padding:12px 14px;min-height:52px}.ovl .opts2 .good{border-color:#15803d;background:color-mix(in srgb,#15803d 16%,var(--card))}.ovl .opts2 .bad{border-color:#dc2626;background:color-mix(in srgb,#dc2626 14%,var(--card))}.ovl .qq{font-size:19px;line-height:1.4;font-weight:700;margin:6px 0}.ovl .qar{display:block;font-family:'Th Amiri','HW Naskh',serif;font-size:calc(38px * var(--arz,1));line-height:1.9;text-align:center;direction:rtl;font-weight:400}
 .dtr{background:var(--card);border-radius:16px;padding:14px;font-size:18px;line-height:1.45;text-align:center}
 .ordAns.good{border-color:#15803d;background:#dcfce7}.ordAns.bad{border-color:#dc2626;animation:koShake .3s}
 .dwords{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl}.dwords button{font:inherit;color:inherit;border:0;min-height:0;background:var(--card);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center}.dwords span{background:var(--card);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center}.dwords b{font-family:'HW Naskh',serif;font-size:calc(26px * var(--arz,1));font-weight:400;line-height:1.8}.dwords small{direction:ltr;font-size:13px;color:var(--mut)}
@@ -326,6 +328,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 <script src="pics.js"></script>
 <script src="gloss.js"></script>
 <script src="quran.js"></script>
+<script src="methode.js"></script>
 <script src="icons.js"></script>
 <script src="themes.js"></script>
 <script src="fiches.js"></script>
@@ -383,6 +386,7 @@ function mergeS(a, b) {
   o.xp = {}; for (const k of keys(a.xp, b.xp)) o.xp[k] = Math.max(a.xp?.[k] || 0, b.xp?.[k] || 0);
   o.plan = mergePlan(a.plan, b.plan); if (!o.plan) delete o.plan;
   o.wipe = Math.max(a.wipe || 0, b.wipe || 0);
+  o.vs = {}; for (const k of keys(a.vs, b.vs)) { const x = a.vs?.[k], y = b.vs?.[k]; o.vs[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; }
   return o;
 }
 let syncing = false;
@@ -397,7 +401,7 @@ async function sync(force) {
       if (r.status === 404) SY.gist = null; else { if (!r.ok) throw r.status; const f = (await r.json()).files[GF]; if (f) { let t = f.content; if (f.truncated) t = await (await fetch(f.raw_url, { cache: 'no-store' })).text(); remote = JSON.parse(t); } } }
     if (remote && (S.wipe || 0) > (remote.wipe || 0)) remote = null;
     if (remote) { if ((remote.wipe || 0) > (S.wipe || 0)) S = { v: 1, lessons: {}, cards: {}, days: [], wipe: remote.wipe }; S = mergeS(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
+    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, vs: S.vs || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
     const w = await fetch(SY.gist ? GH + '/gists/' + SY.gist : GH + '/gists', { method: SY.gist ? 'PATCH' : 'POST', headers: H, body: SY.gist ? body : body.replace(/^\{/, '{"public":false,') });
     if (!w.ok) throw w.status; if (!SY.gist) SY.gist = (await w.json()).id;
     SY.last = Date.now(); SY.err = '';
@@ -429,7 +433,7 @@ function sfx(kind) {
 
 const allLessons = C.flatMap(c => c.lessons.map(l => Object.assign(l, { course: c.id })));
 const lessonById = id => allLessons.find(l => l.id === id);
-const itemMap = {}; allLessons.forEach(l => l.items.forEach(it => { itemMap[it.ar] = Object.assign({ lesson: l.id }, it); }));
+const itemMap = {}; allLessons.forEach(l => l.items.forEach(it => { if (l.kind === 'write' && itemMap[it.ar]) return; itemMap[it.ar] = Object.assign({ lesson: l.id }, it); }));
 const INT = [1, 2, 4, 8, 16, 32, 64];
 const dueCards = () => Object.entries(S.cards).filter(([k, c]) => c.due <= today() && itemMap[k]).map(([k]) => k);
 
@@ -788,7 +792,7 @@ function dailyCard(n, d) {
   const x = xpToday(), pc = Math.min(1, x / GOAL), C2 = 2 * Math.PI * 40, st = streak();
   return `<section class="daily sec-${n ? n.sec : 'coran'}" data-a="session">
     <div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgb(255 255 255/.25)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2 * (1 - pc)}"/></svg><b>${x}<small>${x >= GOAL ? 'atteint' : 'sur ' + GOAL + ' pts'}</small></b></div>
-    <div><h2>Ta séance du jour</h2><ol>${d ? `<li>Réviser ${d} carte${d > 1 ? 's' : ''} (2 min)</li>` : '<li class="ok">Révisions à jour</li>'}${n ? `<li data-go="${planNext()}">${esc(n.t)} <span style="opacity:.8">· ${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol>
+    <div><h2>Ta séance du jour</h2><ol>${d ? `<li data-a="revgo">Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''}</li>` : '<li class="ok">Révisions à jour</li>'}${vDone() ? '<li class="ok">Verset du jour</li>' : vPick() ? '<li data-a="vday">Comprendre un verset</li>' : ''}${n ? `<li data-go="${planNext()}">${esc(n.t)} <span style="opacity:.8">· ${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol>
     <button class="btn" data-a="session">▶ ${x ? 'Continuer' : 'Commencer'}</button>
     ${st ? `<div style="font-size:14px;opacity:.9;margin-top:8px">🔥 ${st} jour${st > 1 ? 's' : ''} de suite</div>` : ''}</div>
   </section>`;
@@ -892,6 +896,7 @@ function renderSection() {
   app.innerHTML = `<div class="sec-${sc.id}"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Accueil</button>
     <h1>${sc.em} ${esc(sc.name)}</h1><p>${dn} leçon${dn > 1 ? 's' : ''} réussie${dn > 1 ? 's' : ''} sur ${ls.length}</p></div></header>
   ${cs.length > 1 ? `<div class="subtabs">${cs.map((x, i) => `<button class="${i === ci ? 'on' : ''}" data-sub="${i}">${esc(sc.tab(i))}${x.lessons.length ? '' : ' 🔒'}</button>`).join('')}</div>` : ''}
+  ${sc.id === 'vocab' && VOCALL.filter(it => !S.cards[it.ar]).length >= 10 ? `<div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="test"><b>🎯 Tu en connais déjà ?</b><span>Teste-toi : les mots reconnus sont validés, tu n’apprends que les nouveaux.</span></button></div>` : ''}
   <p class="note" style="margin-bottom:14px">${esc(c.sub)}</p>
   ${c.lessons.length ? `<div class="path">${c.lessons.map((l, i) => { const s = S.lessons[l.id], k = s?.auto ? 'done auto' : s?.done ? 'done' : l === cur ? 'cur' : s ? 'part' : '';
     return `<button class="node ${k}" data-open="${l.id}" style="--x:${wave[i % 5]}px"><span class="c ${/[\u0600-\u06FF]/.test(l.glyph) ? 'ar' : ''} ${l.glyph.replace(/[\u064B-\u0670]/g, '').length > 4 ? 'lg' : ''}">${esc(l.glyph)}</span><span class="lb"><b>${/^Leçon/.test(l.title) ? '' : (i + 1) + '. '}${esc(l.title)}</b><span>${s?.auto ? '🧠 Mots déjà connus · quiz conseillé' : s?.done ? '⭐ ' + s.best + ' %' : s ? 'En cours' : l.items.length + ' éléments'}</span>${k === 'cur' ? '<span class="go">▶ C’est parti</span>' : ''}</span></button>`; }).join('')}</div>`
@@ -1110,6 +1115,7 @@ function stepSay(l, el) {
 }
 
 /* ---------- Quiz ---------- */
+const VOCALL = allLessons.filter(l => /^voc/.test(l.course)).flatMap(l => l.items);
 function makeQuiz(l) {
   const ls = C.find(c => c.id === l.course).lessons, idx = ls.indexOf(l);
   const pool = l.items.concat(ls.slice(Math.max(0, idx - 3), idx).filter(x => x.kind === l.kind || (l.kind === 'forms' && x.kind === 'letters')).flatMap(x => x.items));
@@ -1137,7 +1143,8 @@ function makeQuiz(l) {
       if (k !== undefined && dis.length === 3) return { it, type: 'gap', ws, k, gopts: shuffle([ws[k], ...dis]) };
     }
     const field = type === 'listen' || type === 'pic' ? 'ar' : type === 'mean' ? 'fr' : 'tr';
-    const others = shuffle(uniq(pool.filter(p => p[field] && p[field] !== it[field]), p => p[field])).slice(0, 3);
+    const alone = !/\s/.test(it.ar.trim()), like = SENT && it.fr && type !== 'pic' ? MEM.traps(it, alone && l.kind === 'vocab' ? pool.concat(VOCALL) : pool.filter(p => p.ar && /\s/.test(p.ar.trim()) !== alone), field) : [];
+    const others = like.concat(shuffle(uniq(pool.filter(p => p[field] && p[field] !== it[field] && !like.some(x => x[field] === p[field]) && !(it.fr && p.fr && SENT && MEM.clash(it, p))), p => p[field]))).slice(0, 3);
     const form = type === 'form' ? it.forms[1 + Math.floor(Math.random() * (it.forms.length - 1))] : null;
     return { it, type, form, opts: shuffle([it, ...others]), field: type === 'form' ? 'tr' : field };
   });
@@ -1150,6 +1157,7 @@ function quizAnswered(l, el, q, right) {
   if (!q.retry) { if (right) { Q.ok++; addXP(2); } }
   sfx(right ? 'ok' : 'ko'); Q.combo = right ? (Q.combo || 0) + 1 : 0;
   if (right) sparkle(el.querySelector('.opt.ok,.ordAns,.gapb.ok') || el.querySelector('.pairs'));
+  if (!right && !q.retry && q.type !== 'pairs') (Q.bad = Q.bad || []).push(q.it.ar);
   if (!right && !q.retry) { const c = Object.assign({}, q, { retry: true }); if (c.opts) c.opts = shuffle(c.opts); if (c.gopts) c.gopts = shuffle(c.gopts); delete c.bank; if (c.set) c.set = shuffle(c.set); Q.qs.push(c); }
   const fb = q.type === 'pairs' ? '' : `<div class="fb"><p class="tapnote">${right ? `<b class="bravo">${Q.combo > 2 ? Q.combo + ' de suite !' : 'Bravo !'}</b>` : 'La bonne réponse.'} Touche un mot pour voir son sens.</p><div class="sentence ar" lang="ar">${arWords(q.it.ar)}</div><div class="note">${esc(q.it.tr || '')}${q.it.fr ? ' · ' + esc(q.it.fr) : ''}</div></div>`;
   $('#qfb').innerHTML = fb + (!right && !q.retry ? '<p class="note" style="margin-top:8px">↻ Cette question reviendra à la fin.</p>' : '');
@@ -1239,10 +1247,13 @@ function quizEnd(l, el) {
   const pct = Math.round(Q.ok / Q.base * 100), pass = pct >= 70, s = S.lessons[l.id];
   if (!Q.saved) {
     Q.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass && (!s.done || s.auto)) addXP(10); if (pass) { s.done = true; delete s.auto; planMark(l.id); } s.at = today(); if (pass) sfx('goal');
-    if (pass) l.items.forEach(it => { if (!S.cards[it.ar]) S.cards[it.ar] = { box: 0, due: addDays(1), t: Date.now() }; });
+    const bad = new Set(Q.bad || []);
+    if (pass) l.items.forEach(it => { const c = S.cards[it.ar], miss = bad.has(it.ar); if (!c) S.cards[it.ar] = { box: 0, due: addDays(miss ? 1 : 2), t: Date.now(), s: miss ? 0.6 : 2.3, d: miss ? 6.4 : 5 }; });
+    /* Un mot déjà appris mais manqué ici revient dès demain */
+    l.items.forEach(it => { const c = S.cards[it.ar]; if (c && c.box && bad.has(it.ar) && c.l !== today()) S.cards[it.ar] = MEM.grade(c, 1, today()); });
     save(); markDay(); if (pass) setTimeout(confetti, 150);
   }
-  el.innerHTML = `<div class="done-box">${scoreRing(pct)}${Q.ok} bonnes réponses du premier coup sur ${Q.base}.<br>${pass ? '🎉 Leçon réussie. Ses éléments rejoignent tes révisions de demain.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
+  el.innerHTML = `<div class="done-box">${scoreRing(pct)}${Q.ok} bonnes réponses du premier coup sur ${Q.base}.<br>${pass ? '🎉 Leçon réussie. Les mots manqués reviennent demain, les autres dans deux jours.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
   <div class="row"><button class="btn ghost" data-a="again">Refaire le quiz</button>${pass && (V.from === 'plan' || V.from === 'home') && planNext() ? `<button class="btn" data-a="plannext">▶ ${planNext() === 'bilan' ? 'Faire le bilan' : 'Suite de la semaine'}</button>` : pass ? `<button class="btn" data-a="next">Leçon suivante</button>` : `<button class="btn" data-step="1">Réécouter</button>`}</div>`;
   el.onclick = e => {
     if (e.target.closest('[data-a=again]')) { Q = null; stepQuiz(l, el); }
@@ -1254,39 +1265,66 @@ function quizEnd(l, el) {
 let R = null;
 function renderReview() {
   const due = dueCards();
-  if (!R || R.day !== today()) R = { day: today(), list: shuffle(due), i: 0, show: false };
+  /* Vingt-cinq cartes au plus à la fois, celles que tu risques le plus d'oublier d'abord */
+  if (!R || R.day !== today()) R = { day: today(), list: shuffle(due.sort((a, b) => MEM.strength(S.cards[a], today()) - MEM.strength(S.cards[b], today())).slice(0, 25)), i: 0, show: false };
   R.list = R.list.filter(k => S.cards[k]);
   const k = R.list[R.i];
   if (!k) {
     const total = Object.keys(S.cards).length;
     app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Répétition espacée : chaque carte revient juste avant que tu l’oublies.</p></div></header>
     <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
-    ${V.session && total ? `<div class="done-box"><b>Révisions faites ✓</b>On passe à l’étape du jour.</div><div class="row"><button class="btn" data-a="sessnext">▶ Continuer la séance</button></div>` : ''}
-    <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b style="font-size:24px">Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
-    ${total ? `<div class="row"><button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button></div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
-    app.onclick = e => { if (e.target.closest('[data-a=sessnext]')) { setHash('parcours'); planGo(planNext(), 'home'); return; } if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
+    ${V.session && total ? `<div class="done-box"><b style="font-size:26px">Révisions faites</b>${due.length ? `Il en reste ${due.length} pour plus tard.` : 'Tout est à jour.'}</div><div class="row"><button class="btn" data-a="sessnext">▶ ${!vDone() && vPick() ? 'Ton verset du jour' : 'La suite de ta séance'}</button></div>` : ''}
+    <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? due.length ? `<b>Bravo</b>Il reste ${due.length} carte${due.length > 1 ? 's' : ''} pour aujourd’hui.` : '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b style="font-size:24px">Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
+    ${total ? `<div class="row">${due.length ? '<button class="btn ghost" data-a="more">Continuer les révisions</button>' : '<button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button>'}</div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
+    app.onclick = e => { if (e.target.closest('[data-a=sessnext]')) { sessNext('rev'); return; } if (e.target.closest('[data-a=more]')) { R = null; render(); return; } if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
     return;
   }
-  const it = itemMap[k], big = it.ar.length > 3;
-  app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>${R.list.length - R.i} carte${R.list.length - R.i > 1 ? 's' : ''} restante${R.list.length - R.i > 1 ? 's' : ''}</p></div></header>
-  <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
-  <div class="card">${it.pic ? picHTML(it.pic) : ''}<span class="ar ${big ? 'w' : ''}" lang="ar" style="${/\s/.test(it.ar.trim()) ? 'font-size:38px;line-height:1.8' : ''}">${R.show ? arWords(it.ar) : esc(it.ar)}</span>
-    ${R.show ? `<div class="ans"><b>${esc(it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.fr)}</span>` : ''}</div>` : '<p class="note">Lis-le à voix haute, puis vérifie.</p>'}
-    <button class="btn ghost" data-a="spk">${I.spk} Écouter</button></div>
-  ${R.show ? `<div class="grades"><button class="btn red" data-g="0">À revoir</button><button class="btn ghost" data-g="1">Difficile</button><button class="btn" data-g="2">Facile</button></div>`
-    : `<div class="row"><button class="btn" data-a="show" style="flex:1">Voir la réponse</button></div>`}`;
+  const it = itemMap[k], c0 = S.cards[k], md = revMode(k, it, c0), cx = revCtx(k, c0), big = it.ar.length > 3, left = R.list.length - R.i;
+  const vs = (tap) => { const [ws, tr] = qvs(...cx.r.split(':').map(Number)); return { ar: ws.map((w, i) => `<span class="${tap ? 'wd ' : ''}${i === cx.i ? 'tw' : ''}" ${tap ? `data-wd="${esc(w[0])}"` : ''}>${wqm(w[0])}</span>`).join(' '), tr }; };
+  const word = `<span class="ar ${big ? 'w' : ''}" lang="ar" style="${/\s/.test(it.ar.trim()) ? 'font-size:38px;line-height:1.8' : ''}">${R.show ? arWords(it.ar) : esc(it.ar)}</span>`;
+  const ask = { mot: `${it.pic ? picHTML(it.pic) : ''}${word}<p class="note">Lis-le à voix haute et dis son sens.</p>`,
+    verset: cx ? `<p class="note">Que veut dire le mot doré ?</p><p class="rvs" lang="ar">${vs().ar}</p>` : '',
+    oreille: `<p class="note">Écoute, sans lire. Quel mot est-ce, et que veut-il dire ?</p><button class="btn" data-a="spk" style="min-height:72px;padding:0 30px">${I.spk} Écouter</button>`,
+    sens: `<p class="note">Comment le dit-on en arabe ?</p><b class="rfr">${esc(it.fr)}</b>` }[md];
+  const g = [1, 2, 3].map(r => MEM.wait(c0, r, today())), seen = c0.l === today() && c0.s;
+  app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>${left} carte${left > 1 ? 's' : ''} restante${left > 1 ? 's' : ''}</p></div></header>
+  <div class="card">${R.show ? `${word}<div class="ans"><b>${esc(it.fr || it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.tr)}</span>` : ''}</div>${cx ? `<div class="rcx"><p class="rvs" lang="ar">${vs(1).ar}</p><p>${esc(vs().tr)}</p><small>${esc((QD.names[cx.r.split(':')[0]] || ['Sourate ' + cx.r.split(':')[0]])[0])}, verset ${cx.r.split(':')[1]}</small></div>` : ''}<button class="btn ghost" data-a="spk">${I.spk} Écouter</button>` : ask}</div>
+  ${R.show ? `<div class="grades"><button class="btn red" data-g="1">Oublié<small>${seen ? 'encore' : 'je le remontre'}</small></button><button class="btn ghost" data-g="2">Difficile<small>${seen ? 'demain' : inDays(g[1])}</small></button><button class="btn" data-g="3">Je savais<small>${seen ? 'demain' : inDays(g[2])}</small></button></div>`
+    : `<div class="grades one"><button class="btn" data-a="show">Voir la réponse</button></div>`}
+  ${R.show ? '' : `<div class="xtra" style="grid-template-columns:1fr;margin-top:18px"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls, pour la voiture ou la marche.</span></button></div>`}`;
+  if (md === 'oreille' && !R.show && R.said !== R.i) { R.said = R.i; setTimeout(() => speak(it.say || it.ar), 250); }
   app.onclick = e => {
-    if (e.target.closest('[data-a=spk]')) speak(it.say || it.ar);
-    if (e.target.closest('[data-a=show]') || (!R.show && e.target.closest('.card') && !e.target.closest('button'))) { R.show = true; speak(it.say || it.ar); render(); }
-    const g = e.target.closest('[data-g]');
-    if (g) {
-      const c = S.cards[k], v = +g.dataset.g; c.t = Date.now();
-      if (v === 0) { c.box = 0; c.due = addDays(1); R.list.push(k); }
-      else if (v === 1) { c.due = addDays(Math.max(1, Math.round(INT[c.box] / 2))); }
-      else { c.box = Math.min(c.box + 1, INT.length - 1); c.due = addDays(INT[c.box]); }
-      save(); addXP(1); sfx(v === 0 ? 'ko' : 'ok'); R.i++; R.show = false; render();
+    if (e.target.closest('[data-a=spk]')) { speak(it.say || it.ar); return; }
+    if (e.target.closest('[data-a=show]') || (!R.show && e.target.closest('.card') && !e.target.closest('button'))) { R.show = true; speak(it.say || it.ar); render(); return; }
+    const b = e.target.closest('[data-g]');
+    if (b) {
+      const v = +b.dataset.g, n = MEM.grade(c0, v, today(), 1); S.cards[k] = n;
+      if (v === 1) R.list.push(k);
+      save(); if (!seen) addXP(1); sfx(v === 1 ? 'ko' : 'ok'); R.i++; R.show = false; render(); scrollTo(0, 0);
     }
   };
+}
+const inDays = n => n <= 1 ? 'demain' : n < 14 ? `dans ${n} jours` : n < 60 ? `dans ${Math.round(n / 7)} semaines` : `dans ${Math.round(n / 30)} mois`;
+/* Le même mot revient sous plusieurs formes : seul, dans un verset, à l'oreille, depuis le français */
+const wKnown = w => { const L = QD.lem[w[2]]; return !L || (S.cards[L[0]]?.box || 0) >= 1; };
+const wLearn = w => { const L = QD.lem[w[2]]; return !!(L && S.cards[L[0]]); };
+function revCtx(k, c) { return MEM.context(k, c.n || 0, wKnown); }
+function revMode(k, it, c) {
+  const l = lessonById(it.lesson), n = c.n || 0; if (!it.fr || (l && /^(letters|forms|syll)$/.test(l.kind || ''))) return 'mot';
+  if (!c.box && !n) return 'mot';
+  const m = MEM.where(k).length ? ['verset', 'sens', 'verset', 'oreille'] : ['sens', 'mot', 'oreille', 'mot'], x = m[n % 4];
+  return x === 'oreille' && !AUD[it.ar] ? 'mot' : x;
+}
+/* Verset du jour à comprendre */
+const vDone = () => Object.values(S.vs || {}).some(v => v.d === today());
+const vPick = () => Object.values(S.cards).filter(c => c.box >= 1).length < 15 ? null : MEM.pick(wKnown, w => wLearn(w) && !wKnown(w), S.vs || {}, today());
+/* La séance : réviser, comprendre un verset, avancer d'une étape */
+let revDone = '';
+function sessNext(after) {
+  if (after === 'rev') revDone = today(); if (after === 'vs') after = revDone === today() ? 'rev' : '';
+  if (after !== 'rev' && dueCards().length) { R = null; V.session = true; setHash('reviser'); return; }
+  if (!vDone() && vPick()) { if (V.view !== 'parcours' || V.lesson) setHash('parcours'); openVerset(); return; }
+  const id = planNext(); if (V.view !== 'parcours') setHash('parcours'); if (id) planGo(id, 'home'); else if (after !== 'rev') setHash('reviser');
 }
 
 /* ---------- Progrès ---------- */
@@ -1301,7 +1339,7 @@ function renderProgress() {
     <div class="stat"><b>${known}</b><span>éléments bien mémorisés (sur ${cards.length} appris)</span></div>
     <a class="stat" href="#reviser"><b>${dueCards().length}</b><span>cartes à réviser aujourd’hui ›</span></a>
   </div>
-  ${(() => { const q = quranPct(); return `<div class="quran"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>📖 Mots du Coran que tu reconnais</span><b>${q.pct} %</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></div><p class="note" style="margin:0">Calculé sur les ${QWORDS.toLocaleString('fr-FR')} mots du Coran : chaque mot du vocabulaire que tu as validé compte autant de fois qu’il apparaît. Valide les 300 mots pour atteindre ${q.max} %.</p></div>`; })()}
+  ${(() => { const q = quranPct(); return `<div class="quran"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>📖 Mots du Coran que tu reconnais</span><b>${q.pct} %</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></div>${(() => { const v = MEM.readable(wKnown); return `<p style="margin:10px 0"><b>${v.n}</b> verset${v.n > 1 ? 's' : ''} de l’appli sur ${v.t} dont tu connais tous les mots.</p>`; })()}<p class="note" style="margin:0">Calculé sur les ${QWORDS.toLocaleString('fr-FR')} mots du Coran : chaque mot du vocabulaire que tu as validé compte autant de fois qu’il apparaît. Valide les 300 mots pour atteindre ${q.max} %.</p></div>`; })()}
   <h2>Réglages</h2>
   <div class="uiset"><span>Taille de l’arabe :</span>${[[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']].map(([z, n]) => `<button data-arz="${z}" class="${UI.arz == z ? 'on' : ''}">${n}</button>`).join('')}</div>
   <div class="uiset"><span>Sons de réussite :</span><button data-snd="1" class="${UI.snd ? 'on' : ''}">Oui</button><button data-snd="0" class="${UI.snd ? '' : 'on'}">Non</button></div>
@@ -1349,8 +1387,11 @@ document.addEventListener('click', e => {
   const fvb = e.target.closest('[data-fv]'); if (fvb) { playSura.tok = null; FV = { s: V.sura, on: +fvb.dataset.fv, b: -1 }; render(); scrollTo(0, 0); return; }
   const fbb = e.target.closest('[data-fb]'); if (fbb) { const i = +fbb.dataset.fb; FV.b = FV.b === i ? -1 : i; render(); const el = document.querySelectorAll('.fplan li')[i]; el && el.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
   const qv = e.target.closest('[data-qv]'); if (qv) { const a = +qv.dataset.qv; playSura(a, FV.on && FV.s === V.sura ? a : 0); return; }
+  const vl = e.target.closest('.daily li[data-a]'); if (vl) { if (vl.dataset.a === 'vday') openVerset(); else { R = null; V.session = true; setHash('reviser'); } return; }
   const dg = e.target.closest('[data-go]'); if (dg) { planGo(dg.dataset.go, 'home'); return; }
-  if (e.target.closest('[data-a=session]')) { const d = dueCards().length; if (d) { R = null; V.session = true; setHash('reviser'); } else { const id = planNext(); if (id) planGo(id, 'home'); else setHash('reviser'); } return; }
+  if (e.target.closest('[data-a=session]')) { sessNext(); return; }
+  if (e.target.closest('[data-a=vday]')) { openVerset(); return; }
+  if (e.target.closest('[data-a=revgo]')) { R = null; V.session = true; setHash('reviser'); return; }
   if (e.target.closest('[data-a=plannext]')) { planGo(planNext(), V.from || 'plan'); return; }
   const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } go({ lesson: l.id, step: openStep(l.id), from: V.view === 'progres' ? 'progres' : V.sec === 'coran' && !/^su-/.test(l.id) ? 'coran' : null }); return; }
   const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
@@ -1382,7 +1423,7 @@ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || loc
     document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
     return navigator.serviceWorker.ready; }).then(r => r.active && r.active.postMessage('audio')).catch(() => {});
 } } catch (e) {}
-window.APPX = { sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>
