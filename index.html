@@ -839,7 +839,7 @@ const addJs = src => new Promise((ok, ko) => { const e = document.createElement(
 const words36 = x => x.split('\n').map(l => { const p = l.split('|'); return [p[0], p[1], p[2] ? parseInt(p[2], 36) : -1, QD.pf[parseInt(p[3] || '0', 36)], QD.sf[parseInt(p[4] || '0', 36)], p[5] || '']; });
 function loadSura(s) {
   if (SX[s]) return Promise.resolve(SX[s]);
-  return SXP[s] || (SXP[s] = addJs('coran/' + s + '.js').then(() => {
+  return SXP[s] || (SXP[s] = (window.CORAN && CORAN[s] ? Promise.resolve() : addJs('coran/' + (onClaude ? 'tout' : s) + '.js')).then(() => {
     const D = window.CORAN[s]; delete window.CORAN[s]; const V0 = D.map(v => [words36(v[0]), v[1]]);
     SX[s] = { tj: V0.map(v => v[0].map(w => w[5])), taf: D.map(v => v[2]) }; if (!QD.q[s]) LS[s] = V0; return SX[s];
   }).finally(() => { delete SXP[s]; }));
