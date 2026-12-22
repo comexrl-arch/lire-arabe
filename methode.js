@@ -67,5 +67,6 @@ window.MEM = (() => {
     const seen = new Set([it[field]]), c = pool.filter(p => p[field] && p.ar && !clash(it, p) && !seen.has(p[field]) && seen.add(p[field])).map(p => ({ p, v: near(it.ar, p.ar) + Math.random() * .12 })).sort((a, b) => b.v - a.v);
     const top = c.slice(0, n + 2).sort(() => Math.random() - .5).slice(0, n); return top.map(x => x.p);
   }
-  return { grade, wait, strength, state, verses, where, context, pick, readable, traps, near, clash, plus };
+  const reset = () => { ALL = IX = null; };
+  return { reset, grade, wait, strength, state, verses, where, context, pick, readable, traps, near, clash, plus };
 })();

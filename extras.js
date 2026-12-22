@@ -99,8 +99,7 @@
 
   /* ---- Grands thèmes et récits des prophètes ---- */
   const TH = { k: 't', t: null, q: null, tok: null };
-  const TL = window.THEMES || [], SN = { 2: 'Al-Baqara', 3: 'Âl ʿImrân', 6: 'Al-Anʿâm', 7: 'Al-Aʿrâf', 11: 'Hoûd', 12: 'Yoûsouf', 13: 'Ar-Raʿd', 16: 'An-Naḥl', 17: 'Al-Isrâ', 19: 'Maryam', 20: 'Ṭâ-Hâ', 21: 'Al-Anbiyâ', 23: 'Al-Mou-minoûn', 26: 'Ach-Chouʿarâ', 29: 'Al-ʿAnkaboût', 30: 'Ar-Roûm', 33: 'Al-Aḥzâb', 37: 'Aṣ-Ṣâffât', 38: 'Ṣâd', 39: 'Az-Zoumar', 49: 'Al-Ḥoujourât', 51: 'Adh-Dhâriyât', 54: 'Al-Qamar', 55: 'Ar-Raḥmân', 57: 'Al-Ḥadîd', 59: 'Al-Ḥachr', 68: 'Al-Qalam', 71: 'Noûḥ' },
-    ref = r => { const [s, a] = r.split(':'), nm = SN[s] || (QD.names[s] || [])[0]; return `${nm ? esc(nm) + ' (' + s + ')' : s}, verset ${a}`; };
+  const TL = window.THEMES || [], ref = r => { const [s, a] = r.split(':'), nm = (QD.names[s] || [])[0]; return `${nm ? esc(nm) + ' (' + s + ')' : s}, verset ${a}`; };
   const vt = r => { const [s, a] = r.split(':').map(Number), [ws, tr] = qvs(s, a), o = (tr.match(/«/g) || []).length, f = (tr.match(/»/g) || []).length; return [ws, o > f ? tr + '»' : f > o ? '«' + tr : tr]; };
   const mean = w => { const L = QD.lem[w[2]]; return ((L && L[1]) || '').split(/[,;]/)[0]; };
   const stopRead = () => { TH.tok = null; if (X.curAudio) X.curAudio.pause(); };
@@ -158,8 +157,8 @@
 
   /* ---- Verset du jour : presque tous les mots sont connus, un nouveau au plus deux ---- */
   const VS = { p: null, show: 0, g: null };
-  const TF = (s, a) => (window.TAFV || {})[s + ':' + a] || ((window.TAFSIR || {})[s] || [])[a - 1] || '';
-  function vsOpen() { TH.t = null; VS.p = vPick(); VS.show = 0; VS.g = null; if (!VS.p) { toast('Apprends encore quelques mots : ton prochain verset arrive.'); return; } vsRender(); }
+  const TF = (s, a) => (window.TAFV || {})[s + ':' + a] || ((window.TAFSIR || {})[s] || [])[a - 1] || ((X.SX[s] || {}).taf || [])[a - 1] || '';
+  function vsOpen() { TH.t = null; VS.p = vPick(); VS.show = 0; VS.g = null; if (!VS.p) { toast('Apprends encore quelques mots : ton prochain verset arrive.'); return; } vsRender(); const r = VS.p.r, s = +r.split(':')[0]; X.loadSura(s).then(() => { if (VS.show && VS.p.r === r && document.querySelector('#ovl.verset')) vsRender(); }, () => {}); }
   function vsRender() {
     const r = VS.p.r, [s, a] = r.split(':').map(Number), [ws, tr] = vt(r), nw = new Set(VS.p.nw), done = VS.g !== null;
     ov('themes verset', head('🌙 Ton verset du jour', 'Sourate ' + ref(r)) + `<div class="ovb">
