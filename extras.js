@@ -1,8 +1,8 @@
 /* Nouveautés 5, 7, 8 : défi du verset, subtilités, écoute mains libres. Chargé après le script principal. */
 (() => {
-  const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast } = X;
-  const ov = (cls, html) => { const o = document.getElementById('ovl'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
-  window.closeOv = () => { const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
+  const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, lemSt, qvs, closeQ, wqm } = X;
+  const ov = (cls, html) => { const o = document.getElementById('ovl'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; if (o) d.style.animation = 'none'; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
+  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
   const head = (t, sub) => `<header class="ovh"><button class="ovx" data-x="close" aria-label="Fermer">×</button><div><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></header>`;
   const dayNum = () => Math.floor(Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440);
 
@@ -97,15 +97,78 @@
   }
   function hfStart() { unlock(); HF.list = hfList(); HF.i = 0; HF.on = true; HF.show = false; hfRender(); hfLoop(); }
 
+  /* ---- Grands thèmes et récits des prophètes ---- */
+  const TH = { k: 't', t: null, q: null, tok: null };
+  const TL = window.THEMES || [], SN = { 2: 'Al-Baqara', 3: 'Âl ʿImrân', 6: 'Al-Anʿâm', 7: 'Al-Aʿrâf', 11: 'Hoûd', 12: 'Yoûsouf', 13: 'Ar-Raʿd', 16: 'An-Naḥl', 17: 'Al-Isrâ', 19: 'Maryam', 20: 'Ṭâ-Hâ', 21: 'Al-Anbiyâ', 23: 'Al-Mou-minoûn', 26: 'Ach-Chouʿarâ', 29: 'Al-ʿAnkaboût', 30: 'Ar-Roûm', 33: 'Al-Aḥzâb', 37: 'Aṣ-Ṣâffât', 38: 'Ṣâd', 39: 'Az-Zoumar', 49: 'Al-Ḥoujourât', 51: 'Adh-Dhâriyât', 54: 'Al-Qamar', 55: 'Ar-Raḥmân', 57: 'Al-Ḥadîd', 59: 'Al-Ḥachr', 68: 'Al-Qalam', 71: 'Noûḥ' },
+    ref = r => { const [s, a] = r.split(':'), nm = SN[s] || (QD.names[s] || [])[0]; return `${nm ? esc(nm) + ' (' + s + ')' : s}, verset ${a}`; };
+  const vt = r => { const [s, a] = r.split(':').map(Number), [ws, tr] = qvs(s, a), o = (tr.match(/«/g) || []).length, f = (tr.match(/»/g) || []).length; return [ws, o > f ? tr + '»' : f > o ? '«' + tr : tr]; };
+  const mean = w => { const L = QD.lem[w[2]]; return ((L && L[1]) || '').split(/[,;]/)[0]; };
+  const stopRead = () => { TH.tok = null; if (X.curAudio) X.curAudio.pause(); };
+  function thList(k) {
+    TH.k = k; TH.t = null; stopRead(); closeQ(); const l = TL.filter(t => t.k === k), dn = l.filter(t => X.S.lessons[t.id]?.done).length;
+    ov('themes', head(k === 't' ? '🌌 Grands thèmes' : '🚢 Récits des prophètes', `${dn} sur ${l.length} réussis`) + `<div class="ovb">
+      <p class="note">${k === 't' ? 'Choisis un sujet. Lis ses versets mot à mot, puis fais le petit test.' : 'Choisis un prophète. Lis son histoire dans les versets, puis fais le petit test.'}</p>
+      <div class="thl">${l.map(t => { const s = X.S.lessons[t.id]; return `<button data-x="tho" data-j="${TL.indexOf(t)}"><span class="e">${t.em}</span><span><b>${esc(t.t)}</b><small>${t.v.length} versets</small></span>${s?.done ? `<span class="ok">✓ ${s.best} %</span>` : ''}</button>`; }).join('')}</div></div>`);
+  }
+  function thOpen(t) {
+    TH.t = t; stopRead();
+    const d = ov('themes', head(t.em + ' ' + esc(t.t), `${t.v.length} versets, puis un petit test`) + `<div class="ovb">
+      <button class="btn ghost" data-x="thb" style="margin-bottom:14px">${I.back} ${t.k === 't' ? 'Tous les thèmes' : 'Tous les récits'}</button>
+      <div class="fcard"><p>${esc(t.i)}</p></div>
+      <p class="tapnote">Touche un mot pour son sens, sa racine et sa voix.</p>
+      ${t.v.map(r => { const [ws, tr] = vt(r); return `<section class="thv"><h4><span>Sourate ${ref(r)}</span><button class="btn ghost" data-x="thp" data-r="${r}">${I.spk} Écouter</button></h4>
+        <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const k = lemSt(w[2], w[0]), g = k === 'k-known' ? '' : mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${k}" data-qw="${r}:${i + 1}"><span class="w">${wqm(w[0])}</span>${g ? `<span class="g">${esc(g.split(/[,;]/)[0])}</span>` : ''}</button>`; }).join('')}</span></div>
+        <div class="fvs"><div class="tr">${esc(tr)}</div><details><summary>💡 Explication simple</summary><p>${esc((window.TAFV || {})[r] || '')}</p></details></div></section>`; }).join('')}
+      <button class="btn" data-x="thq" style="width:100%">✏️ Faire le petit test</button>
+      <p class="note" style="margin-top:14px">Traduction : Muhammad Hamidullah. Explications : <i>Al-Mukhtasar fi Tafsir al-Quran</i>, traduction française, QuranEnc.com. Mots : Quranic Arabic Corpus. Récitation mot à mot : Quran.com. La phrase de présentation et les questions du test sont écrites pour l’appli à partir de ces versets.</p></div>`);
+    d && (d.scrollTop = 0);
+  }
+  async function thPlay(r) {
+    const [s, a] = r.split(':').map(Number), ws = qvs(s, a)[0], tok = TH.tok = {};
+    for (let i = 0; i < ws.length; i++) {
+      if (TH.tok !== tok) return; const el = document.querySelector(`#ovl [data-qw="${r}:${i + 1}"]`);
+      document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play')); if (el) { el.classList.add('play'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      try { await playFiles([audf(s, a, i + 1)]); } catch (e) { if (TH.tok === tok) await speak(ws[i][0]); }
+    }
+    document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play'));
+  }
+  function thQuiz(t) {
+    stopRead(); closeQ(); const qs = t.q.map(([q, ok, ko, r]) => ({ q, ok, op: shuffle([ok, ...ko]), r }));
+    const seen = new Set(), W = []; t.v.forEach(r => vt(r)[0].forEach(w => { const L = QD.lem[w[2]], m = mean(w); if (L && m && !seen.has(m)) { seen.add(m); W.push({ w: w[0], ar: L[0], m, n: L[3], r }); } }));
+    shuffle(W.filter(x => x.n < 300)).slice(0, 4).forEach(x => qs.push({ q: 'Que veut dire ce mot ?', ar: x.ar, ok: x.m, op: shuffle([x.m, ...shuffle(W.filter(y => y.m !== x.m)).slice(0, 2).map(y => y.m)]), r: x.r }));
+    if (t.v.length > 2) { const c = shuffle(t.v.filter(r => vt(r)[0].length <= 14)); if (c.length > 2) qs.push({ q: 'Que dit ce verset ?', ar: vt(c[0])[0].map(w => w[0]).join(' '), long: 1, ok: vt(c[0])[1], op: shuffle(c.slice(0, 3).map(r => vt(r)[1])), r: c[0] }); }
+    TH.q = { qs, i: 0, ok: 0, a: null }; thQ();
+  }
+  function thQ() {
+    const t = TH.t, Z = TH.q, n = Z.qs.length;
+    if (Z.i >= n) {
+      const pc = Math.round(Z.ok / n * 100), good = pc >= 70, o = X.S.lessons[t.id] || {};
+      if (!Z.saved) { Z.saved = 1; X.S.lessons[t.id] = Object.assign(o, { done: o.done || good, best: Math.max(o.best || 0, pc), at: today() }); addXP(good ? 10 : 4); save(); if (good) confetti(); }
+      const l = TL.filter(x => x.k === t.k), nx = l[l.indexOf(t) + 1];
+      ov('themes thq', head(t.em + ' ' + esc(t.t), 'Résultat') + `<div class="ovb" style="text-align:center"><p style="font-size:44px;margin:20px 0 4px">${good ? '🎉' : '📖'}</p><p class="qq">${Z.ok} sur ${n}</p><p>${good ? 'Tu as compris l’essentiel de ces versets.' : 'Relis les versets, puis réessaie.'}</p>
+        <div class="row" style="flex-direction:column;gap:10px;margin-top:16px">${nx && good ? `<button class="btn" data-x="tho" data-j="${TL.indexOf(nx)}">Suivant : ${esc(nx.t)}</button>` : ''}<button class="btn ghost" data-x="tho" data-j="${TL.indexOf(t)}">Relire les versets</button><button class="btn ghost" data-x="thq">Refaire le test</button><button class="btn ghost" data-x="thb">${t.k === 't' ? 'Tous les thèmes' : 'Tous les récits'}</button></div></div>`); return;
+    }
+    const q = Z.qs[Z.i];
+    ov('themes thq', head('✏️ ' + esc(t.t), `Question ${Z.i + 1} sur ${n}`) + `<div class="ovb"><p class="qq">${esc(q.q)}</p>${q.ar ? `<span class="qar" lang="ar" ${q.long ? 'style="font-size:calc(28px * var(--arz,1))"' : ''}>${esc(q.ar)}</span>` : ''}
+      <div class="opts2">${q.op.map((o, j) => `<button data-x="tha" data-j="${j}" ${Z.a !== null ? 'disabled' : ''} class="${Z.a === null ? '' : o === q.ok ? 'good' : j === Z.a ? 'bad' : ''}">${esc(o)}</button>`).join('')}</div>
+      ${Z.a !== null ? `<div class="fvs" style="margin-top:16px"><b>${q.op[Z.a] === q.ok ? '✓ Bien !' : '✗ La bonne réponse est en vert.'}</b><div class="tr"><small>Sourate ${ref(q.r)}</small><br>${esc(vt(q.r)[1])}</div></div><button class="btn" data-x="thn" style="width:100%;margin-top:6px">${Z.i + 1 < n ? 'Continuer' : 'Voir le résultat'}</button>` : ''}</div>`);
+  }
+
   window.openDefi = () => defiStart(0);
   window.openSubtil = () => { SI = 0; subRender(); };
   window.openHF = hfStart;
 
   document.addEventListener('click', e => {
-    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ defi: openDefi, subtil: openSubtil, hf: openHF })[o.dataset.ox](); return; }
+    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ defi: openDefi, subtil: openSubtil, hf: openHF, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
     const x = e.target.closest('#ovl [data-x]'); if (!x) return;
     e.preventDefault(); e.stopPropagation(); const a = x.dataset.x, j = +x.dataset.j;
     if (a === 'close') return closeOv();
+    if (a === 'tho') return thOpen(TL[j]);
+    if (a === 'thb') return thList(TH.t ? TH.t.k : TH.k);
+    if (a === 'thp') { closeQ(); return thPlay(x.dataset.r); }
+    if (a === 'thq') return thQuiz(TH.t);
+    if (a === 'tha') { const q = TH.q.qs[TH.q.i]; if (TH.q.a !== null) return; TH.q.a = j; const ok = q.op[j] === q.ok; if (ok) TH.q.ok++; sfx(ok ? 'ok' : 'ko'); thQ(); const c = document.querySelector('#ovl [data-x=thn]'); if (c) c.scrollIntoView({ block: 'end', behavior: 'smooth' }); return; }
+    if (a === 'thn') { TH.q.i++; TH.q.a = null; return thQ(); }
     if (a === 'din') { const b = D.bank[j]; if (!D.ans.includes(b)) { D.ans.push(b); sfx('tap'); D.ok = null; } return defiCheck(); }
     if (a === 'dout') { D.ans.splice(j, 1); D.ok = null; return defiRender(); }
     if (a === 'dlisten') { const [s, v] = D.k, ws = QD.q[s][v - 1][0]; playFiles(ws.map((_, i) => audf(s, v, i + 1))).catch(() => speak(ws.map(w => w[0]).join(' '))); return; }
@@ -117,4 +180,14 @@
     if (a === 'hfplay') { HF.on = !HF.on; if (HF.on) { unlock(); hfLoop(); } else { HF.tok = null; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) X.curAudio.pause(); HA.pause(); } return hfRender(); }
     if (a === 'hfnext' || a === 'hfprev') { HF.tok = null; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) X.curAudio.pause(); HA.pause(); HF.i = Math.max(0, Math.min(HF.list.length - 1, HF.i + (a === 'hfnext' ? 1 : -1))); HF.show = false; if (HF.on) { unlock(); hfLoop(); } else hfRender(); return; }
   });
+
+  /* Un mot arabe trop large pour sa case est réduit juste ce qu'il faut (petits écrans, grand texte) */
+  let fitT = 0;
+  const fit = () => { fitT = 0; document.querySelectorAll('#app .opt, #app .rrow > div, #app .rrow .ar, #app .node .c.ar').forEach(b => {
+    if (b.dataset.fit || !b.clientWidth) return; b.dataset.fit = 1; const a = b.classList.contains('ar') ? b : b.querySelector('.ar'); if (!a) return;
+    for (let k = 0; k < 6 && (b.scrollWidth > b.clientWidth + 1 || a.scrollWidth > a.clientWidth + 1 && a.clientWidth); k++) a.style.setProperty('font-size', parseFloat(getComputedStyle(a).fontSize) * .92 + 'px', 'important');
+  }); };
+  const askFit = () => { if (!fitT) fitT = requestAnimationFrame(fit); };
+  new MutationObserver(askFit).observe(document.getElementById('app'), { childList: true, subtree: true });
+  document.fonts && document.fonts.ready.then(() => { document.querySelectorAll('[data-fit]').forEach(x => delete x.dataset.fit); askFit(); });
 })();

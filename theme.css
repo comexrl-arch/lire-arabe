@@ -67,7 +67,7 @@ header.top.homeHead{background-color:#0b1f3f}
 .stile .nm{font-family:var(--serif);font-weight:700;font-size:17px;color:light-dark(var(--sc),#fff)}
 .stile .ds{color:light-dark(var(--mut),rgb(243 234 214/.8))}
 .stile .ct{color:light-dark(var(--sc),#e6c77d)}
-.stile .bg{font-family:"Th Amiri",serif;top:auto;bottom:-8px;right:8px;left:auto;inset-inline-end:auto;font-size:62px;opacity:1;color:light-dark(color-mix(in srgb,var(--sc) 32%,transparent),rgb(255 236 190/.8))}
+.stile .bg{font-family:"Th Amiri",serif;top:auto;bottom:-8px;right:8px;left:auto;inset-inline-end:auto;font-size:62px;opacity:1;color:light-dark(color-mix(in srgb,var(--sc) 24%,transparent),rgb(255 236 190/.26))}
 .stile .pg{height:5px;background:light-dark(#eadcbc,rgb(255 255 255/.15));width:72%}
 .stile .pg i{background:var(--gold)}
 .stile .badge{background:var(--gold);color:light-dark(#fff,#231a06)}
