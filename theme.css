@@ -113,3 +113,17 @@ nav.tabs a.on{color:var(--gold);font-weight:700}
 
 /* Cahier d'écriture : papier un peu plus chaud */
 .pad{background-color:light-dark(#fffaf0,#fbf5e6)}
+
+/* Accueil plus bas de plafond : la séance du jour arrive plus vite */
+header.top.homeHead{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:min(92px,23vw)}
+.homeHead .in{position:relative}.homeHead h1{margin:0}
+.homeHead h1::before{position:absolute;top:0;right:0;font-size:1.35em}
+.homeHead .chips{margin-top:6px;gap:6px}.homeHead .chip{padding:4px 10px;font-size:14px}
+
+/* Tuiles spéciales : palette du manuscrit (vert, bleu nuit, or, grenat) */
+.xtra button{border:1.5px solid var(--gold);border-radius:8px;color:#fbf5e6}
+.xtra .x1{background:linear-gradient(150deg,#1f5d50,#123a32)}
+.xtra .x2{background:linear-gradient(150deg,#1d3a66,#0f2140)}
+.xtra .x3{background:linear-gradient(150deg,#94651a,#5f3f0d)}
+.xtra .x4{background:linear-gradient(150deg,#7d2d2d,#4a1717)}
+.xtra b{font-family:var(--serif)}

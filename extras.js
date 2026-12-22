@@ -157,6 +157,7 @@
 
   /* ---- Programme de la semaine ---- */
   function planView() {
+    TH.t = null;
     const P = getPlan(), nx = planNext(), all = P.ids.length, dn = P.ids.filter(planOk).length;
     const left = X.C.filter(c => /^(medine|voc|grammaire)/.test(c.id)).flatMap(c => c.lessons).filter(l => !X.S.lessons[l.id]?.done).length + TL.filter(t => !X.S.lessons[t.id]?.done).length;
     const wk = Math.ceil(left / Object.values(RY[P.r][1]).reduce((a, b) => a + b, 0));
@@ -191,6 +192,9 @@
       <div class="row" style="flex-direction:column;gap:10px;margin-top:16px"><button class="btn" data-x="pview">Voir la semaine ${getPlan().n}</button><button class="btn ghost" data-x="close">Accueil</button></div></div>`);
   }
   const lessonByIdX = X.lessonById;
+  /* Niveaux ouverts en surcouche, pour le geste retour */
+  window.ovDepth = () => { const o = document.getElementById('ovl'); if (!o) return 0; return o.classList.contains('themes') && TH.t ? (o.classList.contains('thq') ? 3 : 2) : 1; };
+  window.ovBack = () => { const n = ovDepth(); if (n === 3) thOpen(TH.t); else if (n === 2) thList(TH.t.k); else closeOv(); };
   window.openPlan = planView; window.openBilan = bilan; window.openTheme = id => { const t = TL.find(x => x.id === id); if (t) { TH.k = t.k; thOpen(t); } };
 
   window.openDefi = () => defiStart(0);
