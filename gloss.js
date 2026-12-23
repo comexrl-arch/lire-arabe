@@ -565,4 +565,258 @@ window.GLOSS_TXT = `
 وَاسِعَةٍ|vaste
 وَعِنْدَهُ|et auprès de Lui
 مَفَاتِحُ|les clés de
+قَلَمٌ|stylo
+رَجُلٌ|homme
+شَيْخٌ|vieil homme, cheikh
+طَبِيبٌ|médecin
+طَبِيبَةٌ|médecin (femme)
+أَهَذَا|est-ce que ceci… ?
+نَجْمٌ|étoile
+حِصَانٌ|cheval
+مُدَرِّسٌ|enseignant
+مُدَرِّسُونَ|enseignants
+مُدَرِّسَاتٌ|enseignantes
+طَالِبٌ|étudiant
+طَالِبَةٌ|étudiante
+طَالِبَانِ|deux étudiants
+طَالِبَتَانِ|deux étudiantes
+طَالِبَاتٌ|étudiantes
+طُلَّابٌ|étudiants
+مُدِيرٌ|directeur
+إِمَامٌ|imam
+حَجَرٌ|pierre
+لَبَنٌ|lait
+حِمَارٌ|âne
+مَكْسُورٌ|cassé
+بَابٌ|porte
+أَبْوَابٌ|portes
+مَفْتُوحٌ|ouvert
+مَفْتُوحَةٌ|ouverte
+جَالِسٌ|assis
+بَارِدٌ|froid
+حَارٌّ|chaud
+آمِنَةُ|Amina (prénom)
+طِفْلٌ|enfant
+سَرِيرٌ|lit
+فَصْلٌ|salle de classe
+ذَهَبَ|il est parti, il est allé
+ذَهَبَتْ|elle est partie, elle est allée
+ذَهَبُوا|ils sont partis, ils sont allés
+ذَهَبْنَا|nous sommes partis, nous sommes allés
+مِرْحَاضٌ|toilettes
+أَيْنَ|où ?
+مَاذَا|quoi ?
+لِمَاذَا|pourquoi ?
+بِنْتٌ|fille
+حَامِدٌ|Hamid (prénom)
+خَالِدٌ|Khalid (prénom)
+مَحْمُودٌ|Mahmoud (prénom)
+عَبَّاسٌ|Abbas (prénom)
+خَدِيجَةُ|Khadija (prénom)
+رُقَيَّةُ|Rouqayya (prénom)
+فَاطِمَةُ|Fatima (prénom)
+زَيْنَبُ|Zaynab (prénom)
+مَرْوَانُ|Marwan (prénom)
+حَمْزَةُ|Hamza (prénom)
+خَالٌ|oncle maternel
+فَقِيرٌ|pauvre
+غَنِيٌّ|riche
+سَيَّارَةٌ|voiture
+مِكْوَاةٌ|fer à repasser
+دَرَّاجَةٌ|vélo
+فَمٌ|bouche
+مِنْدِيلٌ|mouchoir
+وَسِخٌ|sale
+قَهْوَةٌ|café
+لَذِيذَةٌ|délicieuse
+بَطَّةٌ|canard
+بَيْضَةٌ|œuf
+نَاقَةٌ|chamelle
+مُمَرِّضَةٌ|infirmière
+دَجَاجَةٌ|poule
+قَمِيصٌ|chemise
+أَسَاعَةُ|est-ce la montre de… ?
+تَاجِرٌ|commerçant
+تُجَّارٌ|commerçants
+أَمَامَ|devant
+خَلْفَ|derrière
+جَلَسَ|il s’est assis
+جَلَسْنَ|elles se sont assises
+سَبُّورَةٌ|tableau (de classe)
+كَرِيمٌ|généreux
+الْعَرَبِيَّةُ|l’arabe (la langue)
+لُغَةٌ|langue
+جَمِيلٌ|beau
+جَمِيلَةٌ|belle
+مِرْوَحَةٌ|ventilateur
+غُرْفَةٌ|chambre, pièce
+كَبِيرَةٌ|grande
+كُوبٌ|verre (à boire)
+مَعْهَدٌ|institut
+أَبُوهُ|son père
+أُخْتٌ|sœur
+وَاحِدَةٌ|une, une seule
+أَلَكَ|as-tu ?
+لَكَ|à toi, tu as
+لَهَا|à elle, elle a
+زَمِيلٌ|camarade
+زُمَلَاءُ|camarades
+زُمَلَاؤُكَ|tes camarades
+حَدِيقَةٌ|jardin
+نَافِذَةٌ|fenêtre
+نَافِذَتَانِ|deux fenêtres
+نَوَافِذُ|fenêtres
+حَقِيبَةٌ|sac
+بَلَدٌ|pays
+بِلَادٌ|pays (pluriel)
+جَامِعَةٌ|université
+حَالٌ|état, situation
+مُهَنْدِسٌ|ingénieur
+خَرَجَتْ|elle est sortie
+خَرَجْتُ|je suis sorti
+خَرَجْتُمْ|vous êtes sortis
+فَتًى|jeune homme
+الْفَتَى|le jeune homme
+فَتَاةٌ|jeune fille
+رِجَالٌ|hommes
+أَطِبَّاءُ|médecins
+طَبِيبَاتٌ|médecins (femmes)
+مَطْعَمٌ|restaurant
+إِسْلَامٌ|islam
+مُسْلِمُونَ|musulmans
+أَأَنْتُمْ|êtes-vous… ?
+أَنْتُنَّ|vous (femmes)
+مُعَلِّمَاتٌ|enseignantes
+سَافَرَ|il est parti en voyage
+أُسَافِرُ|je voyage
+أُسْبُوعٌ|semaine
+شَهْرٌ|mois
+دَرْسٌ|cours, leçon
+أَذَانٌ|appel à la prière
+أَذْكِيَاءُ|intelligents
+مُغْلَقَةٌ|fermée
+جُدُدٌ|nouveaux (personnes)
+هَذَانِ|ces deux (masculin)
+هَاتَانِ|ces deux (féminin)
+عَيْنَانِ|deux yeux
+أُذُنَانِ|deux oreilles
+صَلَاةٌ|prière
+فَجْرٌ|aube
+رَكْعَتَانِ|deux unités de prière
+كَمْ|combien ?
+أَخًا|frère
+أَخَوَانِ|deux frères
+ثَلَاثَةٌ|trois
+ثَلَاثٌ|trois
+أَرْبَعَةٌ|quatre
+أَرْبَعٌ|quatre
+خَمْسَةٌ|cinq
+سِتٌّ|six
+سَاعَاتٌ|montres, heures
+سَبْعَةٌ|sept
+ثَمَانِيَةٌ|huit
+رِيَالَاتٌ|riyals
+تِسْعَةٌ|neuf
+أَعْمَامٌ|oncles paternels
+عَشَرَةٌ|dix
+مَدْرَسَةٌ|école
+مَدْرَسَتِي|mon école
+أَصْدِقَاءُ|amis
+أَصْدِقَائِي|mes amis
+وَاسِعٌ|spacieux
+مُخْتَلِفَةٌ|différents (accord au féminin)
+كَعْبَةٌ|la Kaaba
+مَكَّةُ|La Mecque
+مَفَاتِيحُ|clés
+مَرِيضَةٌ|malade (femme)
+كَلْبٌ|chien
+لَسْتُ|je ne suis pas
+لَسْتِ|tu n’es pas (femme)
+أَلْبَابٌ|intelligences
+عَشَرَ|dix (dans 11 à 19)
+قِطٌّ|chat
+=عَشْرُ|dix
+=قَطُّ|jamais (dans le passé)
+=أَحْمَرُ|rouge
+=ذَهَبْتَ|tu es parti, tu es allé (homme)
+=ذَهَبْتِ|tu es partie, tu es allée (femme)
+=ذَهَبْتُ|je suis parti, je suis allé
+=ذَهَبَتِ|elle est partie, elle est allée
+=ذَهَبَتْ|elle est partie, elle est allée
+=ذَهَبْتُنَّ|vous êtes parties, vous êtes allées (femmes)
+أُذُنٌ|oreille
+أُمٌّ|mère
+=عَلِيٌّ|Ali (prénom)
+أُحِبُّ|j’aime
+=خَرَجَ|il est sorti
+=مَا|que ? quoi ? ; ne… pas
+=مَنْ|qui ?
+=لِمَنْ|à qui ?
+=السَّاعَةُ|la montre, l’heure
+=سَاعَةُ|montre, heure
+=مُعَلِّمٌ|enseignant
+=كِتَابٌ|livre
+=كِتَابُ|livre
+=كِتَابًا|livre
+=الْكِتَابُ|le livre
+=وَأُذُنَانِ|et deux oreilles
+=عِنْدِي|j’ai (chez moi)
+=عِنْدَكَ|tu as (chez toi)
+=فِيهِ|dedans (nom masculin)
+=فِيهَا|dedans (nom féminin)
+=مَعِي|avec moi
+=مَعَكَ|avec toi
+=لِأَحْمَدَ|à Ahmad
+=مَسْجِدٌ|mosquée
+الْآنَ|maintenant
+=رَأَيْتَهُ|tu l’as vu
+سَمَاوَاتٌ|cieux
+أَصْحَابٌ|compagnons, gens de
+عِبَادٌ|serviteurs, adorateurs
+يَعْلَمُونَ|ils savent
+تَرَانِي|tu me vois
+خُلُقٌ|caractère, moralité
+عَشْرَةَ|dix (dans 11 à 19)
+=كَانَتِ|elle était
+خُلِقَ|il a été créé
+وَاحِدٌ|un, un seul
+=اِذْهَبْ|va, pars !
+=اُكْتُبِ|écris !
+أَلَّا|que… ne… pas
+=شَرِبْتُ|j’ai bu
+مُدَرِّسِينَ|enseignants
+=عُدَّ|compte !
+فُهِمَ|il a été compris
+كُتِبَ|il a été écrit, prescrit
+قُتِلَ|il a été tué
+يُقْرَأُ|il est lu
+نَصْرٌ|secours, victoire
+فَتْحٌ|conquête, victoire
+فُتِحَتْ|elle a été ouverte
+سَلِّمْ|salue !
+=الْأُولَى|la première
+سَلَّمَ|il a salué
+أَجْلَسَ|il a fait asseoir
+إِنَّا|certes, nous
+كَسَّرَ|il a brisé en morceaux
+كَذِبٌ|mensonge
+أَكْرِمْ|honore !
+أَسْتَغْفِرُ|je demande pardon
+إِذَنْ|alors, dans ce cas
+بِهِمْ|avec eux, par eux
+=كُلْ|mange !
+=قَرَأْتَ|tu as lu
+=كِلَا|les deux, l’un et l’autre
+=الْيَوْمَ|aujourd’hui
+=كَأَنَّ|on dirait que, comme si
+=لِلْمُدَرِّسِ|à l’enseignant
+=كَالْمَسْجِدِ|comme la mosquée
+=وَالْفَتْحُ|et la conquête, la victoire
+=النُّجُومُ|les étoiles
+=كُنْتُ|j’étais
+=وَاللَّهُ|et Allah
+=وَاللَّهِ|par Allah ! (serment)
+=لَمَاتَ|il serait mort
+=فَإِذَا|et voilà que
+=لَفِي|certes dans
 `;

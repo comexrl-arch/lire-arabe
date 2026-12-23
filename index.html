@@ -463,19 +463,31 @@ const dueCards = () => Object.entries(S.cards).filter(([k, c]) => c.due <= today
 
 /* ---------- Toucher un mot : son sens et sa voix ---------- */
 const nrm = s => s.replace(/[\u064B-\u065F\u0670\u06E1\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/[^\u0621-\u064A]/g, '');
-const DICT = {};
-['voc1', 'voc2', 'voc3', 'grammaire', 'bases'].concat(C.map(c => c.id)).forEach(id => { const c = C.find(x => x.id === id); if (c) c.lessons.forEach(l => l.items.forEach(it => { if (it.ar && it.fr && !/\s/.test(it.ar.trim()) && l.kind !== 'letters' && l.kind !== 'forms' && l.kind !== 'write') { const k = nrm(it.ar); if (k && !DICT[k]) DICT[k] = { ar: it.ar, fr: it.fr }; } })); });
-(window.GLOSS_TXT || '').trim().split('\n').forEach(line => { const [ar, fr] = line.split('|'); if (ar && fr) { const k = nrm(ar); if (!DICT[k]) DICT[k] = { ar, fr }; } });
+const DICT = {}, GEX = {}; /* GEX : lignes « = » du glossaire, reconnues avec leurs voyelles exactes */
+['voc1', 'voc2', 'voc3', 'grammaire', 'bases'].concat(C.map(c => c.id)).forEach(id => { const c = C.find(x => x.id === id); if (c) c.lessons.forEach(l => l.items.forEach(it => { if (it.ar && it.fr && !/\s/.test(it.ar.trim()) && l.kind !== 'letters' && l.kind !== 'forms' && l.kind !== 'write') { const k = nrm(it.ar); if (k) (DICT[k] = DICT[k] || []).push({ ar: it.ar, fr: it.fr }); } })); });
+(window.GLOSS_TXT || '').trim().split('\n').forEach(line => { const [ar, fr] = line.split('|'); if (ar && fr && ar[0] === '=') { GEX[ar.slice(1)] = { ar: ar.slice(1), fr }; return; } if (ar && fr) { const k = nrm(ar); (DICT[k] = DICT[k] || []).push({ ar, fr }); } });
 const PFX = [['وال', 'et le/la'], ['فال', 'et le/la'], ['بال', 'avec / par le'], ['كال', 'comme le'], ['لل', 'pour le'], ['ال', 'le/la'], ['و', 'et'], ['ف', 'et, alors'], ['ب', 'avec, par'], ['ل', 'pour, à'], ['ك', 'comme'], ['س', '(futur)']];
 const SFX = [['هما', 'leur (à eux deux)'], ['كم', 'votre'], ['هم', 'leur'], ['هن', 'leur (f.)'], ['ها', 'sa / la (elle)'], ['نا', 'notre / nous'], ['ه', 'son / le'], ['ك', 'ton / te'], ['ي', 'mon / me']];
+/* Un mot en lettres avec leurs voyelles : [lettre, voyelle, chadda] */
+const vlet = s => { const o = []; for (const c of s.replace(/\u0640/g, '').replace(/ٱ/g, 'ا').replace(/\u06E1/g, '\u0652')) { if (/[\u0621-\u064A]/.test(c)) o.push([c, '', 0]); else if (o.length && c === '\u0651') o[o.length - 1][2] = 1; else if (o.length && /[\u064B-\u0650\u0652]/.test(c)) o[o.length - 1][1] = c; } return o; };
+/* Même mot ? Les voyelles doivent être les mêmes, sauf la terminaison. Sans cela, أُمّ (mère) et أَمْ (ou bien) se confondent. */
+const vsame = (a, b, art) => a.length === b.length && a.every((x, i) => { const y = b[i], last = i === a.length - 1; if ((x[0] === 'آ') !== (y[0] === 'آ')) return false; if (!i && /[أإ]/.test(x[0]) !== /[أإ]/.test(y[0])) return false; if (last) return i === 0 || x[2] === y[2] || !x[1] || !y[1]; return (!x[1] || !y[1] || x[1] === y[1]) && (x[2] === y[2] || (i === 0 && art)); });
+function pick(key, v, art) {
+  const L = DICT[key]; if (!L) return null; const end = v[v.length - 1][1];
+  /* كُنْتَ (tu) et كُنْتُ (je) ne diffèrent que par la fin */
+  const pers = d => { const e = vlet(d.ar).pop(); return e[0] === 'ت' && e[1] && end && e[1] !== end && (/^tu /.test(d.fr) || /^(je |j['’])/.test(d.fr)); };
+  const ok = L.filter(d => vsame(v, vlet(d.ar), art) && !pers(d)); return ok.find(d => vlet(d.ar).pop()[1] === end) || ok[0] || null;
+}
 function lookup(w) {
-  const n = nrm(w); if (!n) return null; if (DICT[n]) return DICT[n];
+  const n = nrm(w); if (!n) return null; if (GEX[w]) return GEX[w];
+  const v = vlet(w), full = pick(n, v); if (full) return full;
+  const AL = [['ا', '', 0], ['ل', '\u0652', 0]];
   for (const [p, pf] of PFX) if (n.startsWith(p) && n.length > p.length + 1) {
-    const r = n.slice(p.length), d = DICT[r] || (p === 'لل' && DICT['ال' + r]) || (p.endsWith('ال') && DICT[r]);
+    const r = n.slice(p.length), rv = v.slice(p.length), art = /ل$/.test(p) && p !== 'ل', d = pick(r, rv, art) || (art && pick('ال' + r, AL.concat(rv), art));
     if (d) return { ar: w, fr: (p === 'ال' ? '' : pf + ' ') + d.fr, part: true };
   }
-  for (const [p, pf] of [['', '']].concat(PFX)) { const b = p && n.startsWith(p) ? n.slice(p.length) : p ? null : n; if (!b) continue;
-    for (const [x, xf] of SFX) if (b.endsWith(x) && b.length > x.length + 1) { const r = b.slice(0, -x.length), d = DICT[r] || DICT[r.replace(/ت$/, 'ة')] || DICT['ال' + r]; if (d) return { ar: w, fr: (pf ? pf + ' ' : '') + d.fr.replace(/^(le|la|les|l')\s?/, '') + ' + ' + xf, part: true }; } }
+  for (const [p, pf] of [['', '']].concat(PFX)) { if (p && !n.startsWith(p)) continue; const b = n.slice(p.length), bv = v.slice(p.length), art = /ل$/.test(p) && p !== 'ل';
+    for (const [x, xf] of SFX) if (b.endsWith(x) && b.length > x.length + 1) { const r = b.slice(0, -x.length), rv = bv.slice(0, -x.length), d = pick(r, rv, art) || (/ت$/.test(r) && pick(r.replace(/ت$/, 'ة'), rv, art)); if (d) return { ar: w, fr: (pf ? pf + ' ' : '') + d.fr.replace(/^(le |la |les |l[’'])/, '') + ' + ' + xf, part: true }; } }
   return null;
 }
 const arWords = t => esc(t).split(/(\s+)/).map(w => /\S/.test(w) && /[\u0600-\u06FF]/.test(w) ? `<span class="wd" data-wd="${w}">${w}</span>` : w).join('');
@@ -1228,7 +1240,8 @@ function gcHTML(ar, mk) {
     out += lead + html + trail;
     prev = t;
   });
-  return out;
+  // un mot en plusieurs couleurs reste entier : jamais coupé en bout de ligne
+  return out.split(/(\s+)(?![^<]*>)/).map(w => /gcp/.test(w) ? `<span class="gcp" style="white-space:nowrap">${w}</span>` : w).join('');
 }
 function gcLegend(l) {
   const used = new Set(); l.items.forEach(it => { const m = gcMark(l, it); if (m) m.replace(/\{([a-z]):/g, (_, c) => used.add(c)); });
@@ -1353,7 +1366,7 @@ function makeQuiz(l) {
     }
     const field = type === 'listen' || type === 'pic' ? 'ar' : type === 'mean' ? 'fr' : 'tr';
     const alone = !/\s/.test(it.ar.trim()), like = SENT && it.fr && type !== 'pic' ? MEM.traps(it, alone && l.kind === 'vocab' ? pool.concat(VOCALL) : pool.filter(p => p.ar && /\s/.test(p.ar.trim()) !== alone), field) : [];
-    const others = like.concat(shuffle(uniq(pool.filter(p => p[field] && p[field] !== it[field] && !like.some(x => x[field] === p[field]) && !(it.fr && p.fr && SENT && MEM.clash(it, p))), p => p[field]))).slice(0, 3);
+    const others = like.concat(shuffle(uniq(pool.filter(p => p[field] && p[field] !== it[field] && !like.some(x => x[field] === p[field]) && !(type === 'pic' && p.pic && JSON.stringify(p.pic) === JSON.stringify(it.pic)) && !(it.fr && p.fr && SENT && MEM.clash(it, p))), p => p[field]))).slice(0, 3);
     const form = type === 'form' ? it.forms[1 + Math.floor(Math.random() * (it.forms.length - 1))] : null;
     return { it, type, form, opts: shuffle([it, ...others]), field: type === 'form' ? 'tr' : field };
   });
