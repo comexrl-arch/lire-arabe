@@ -157,7 +157,7 @@
   const TH = { k: 't', t: null, q: null, tok: null };
   const TL = window.THEMES || [], ref = r => { const [s, a] = r.split(':'), nm = (QD.names[s] || [])[0]; return `${nm ? esc(nm) + ' (' + s + ')' : s}, verset ${a}`; };
   const vt = r => { const [s, a] = r.split(':').map(Number), [ws, tr] = qvs(s, a), o = (tr.match(/«/g) || []).length, f = (tr.match(/»/g) || []).length; return [ws, o > f ? tr + '»' : f > o ? '«' + tr : tr]; };
-  const mean = w => { const L = QD.lem[w[2]]; return ((L && L[1]) || '').split(/[,;]/)[0]; };
+  const mean = w => X.wSens(w);
   const stopRead = () => { TH.tok = null; if (X.curAudio) X.curAudio.pause(); };
   /* Position dans une liste, retrouvée au retour */
   const pos = {}, keepPos = k => { const d = document.getElementById('ovl'); if (d) pos[k] = d.scrollTop; }, goPos = k => { const d = document.getElementById('ovl'); if (d) d.scrollTop = pos[k] || 0; pos[k] = 0; };

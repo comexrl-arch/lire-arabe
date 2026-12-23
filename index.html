@@ -160,7 +160,7 @@ button.stat,a.stat{font:inherit;color:inherit;text-align:start;text-decoration:n
 .xtra{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.xtra button{border:0;border-radius:18px;padding:14px 12px;text-align:start;font:inherit;color:#fff;min-height:auto;display:flex;flex-direction:column;gap:2px}.xtra b{font-size:16px}.xtra span{font-size:14px;opacity:.9}.xtra .x1{background:linear-gradient(135deg,#7c3aed,#3730a3)}.xtra .x2{background:linear-gradient(135deg,#0ea5e9,#0369a1)}.xtra .x3{background:linear-gradient(135deg,#f59e0b,#b45309)}
 .prompt .ar.gapline,.gapline{font-size:calc(34px * var(--arz,1))!important;line-height:2!important}.gapb{display:inline-block;min-width:70px;border-bottom:3px dashed currentColor;color:var(--mut);padding:0 8px;text-align:center}.gapb.ok{color:#15803d;border-color:#15803d}.gapb.ko{color:#dc2626;border-color:#dc2626}
 .gcleg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;margin:0 0 12px}.gcleg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:5px;vertical-align:-1px}.gcex{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;direction:rtl;font-family:'HW Naskh',serif;font-size:calc(30px * var(--arz,1));line-height:1.9;margin:0 0 14px}.gcp,.tile .gcp{display:inline-block!important;font:inherit!important;margin:0!important;padding:0!important;line-height:inherit!important}
-.qc-tip{margin:10px 0 0;font-size:13px;color:var(--mut);text-align:center}.qw.sel{outline:2px solid #3730a3;border-radius:10px}
+.srcs{margin-top:14px;font-size:14px;color:var(--mut);line-height:1.45}.srcs summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.srcs p{margin:6px 0}.qc-src{margin:4px 0 8px;font-size:14px;line-height:1.4;color:var(--mut)}.qc-src p{margin:3px 0}.qc-src b{display:inline;font-size:inherit}.qc-src .ok{color:var(--ok)}.qc-tip{margin:10px 0 0;font-size:13px;color:var(--mut);text-align:center}.qw.sel{outline:2px solid #3730a3;border-radius:10px}
 .wpop.big{flex-direction:column;align-items:stretch;gap:4px}.wpop.big .top2{display:flex;align-items:center;gap:12px}
 .wd{cursor:pointer;border-radius:8px;padding:0 3px;transition:background .15s}.wd:hover,.wd.on{background:color-mix(in srgb,var(--lap) 18%,transparent)}
 .wpop{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100vw - 24px));background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 10px 40px rgb(0 0 0/.25);padding:14px 16px;display:flex;align-items:center;gap:14px;z-index:60;animation:popIn .2s ease-out;pointer-events:none}.wpop .x{pointer-events:auto}
@@ -350,6 +350,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 <script src="icons.js"></script>
 <script src="themes.js"></script>
 <script src="coran/lem.js"></script>
+<script src="coran/sens.js"></script>
 <script src="fiches.js"></script>
 <script src="subtil.js"></script>
 <script src="voix.js"></script>
@@ -846,7 +847,12 @@ QD.lem.forEach(L => { if (L[1] && !itemMap[L[0]]) itemMap[L[0]] = { ar: L[0], fr
 const SURS = Array.from({ length: 114 }, (_, i) => i + 1), LS = {}, SX = {}, SXP = {};
 const QS = s => QD.q[s] || LS[s], NB = s => (QD.nb || [])[s] || (QS(s) || []).length, NOSURA = 'Pas de connexion : cette sourate s’ouvrira dès que tu seras en ligne.';
 const addJs = src => new Promise((ok, ko) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => { e.remove(); ko(); }; document.head.appendChild(e); });
-const words36 = x => x.split('\n').map(l => { const p = l.split('|'); return [p[0], p[1], p[2] ? parseInt(p[2], 36) : -1, QD.pf[parseInt(p[3] || '0', 36)], QD.sf[parseInt(p[4] || '0', 36)], p[5] || '']; });
+const words36 = x => x.split('\n').map(l => { const p = l.split('|'); return [p[0], p[1], p[2] ? parseInt(p[2], 36) : -1, QD.pf[parseInt(p[3] || '0', 36)], QD.sf[parseInt(p[4] || '0', 36)], p[5] || '', p[6] || '', p[7] || '', p[8] || '']; });
+/* Sens d'un mot dans son verset : w[6] = numéro du sens confirmé, ou « - » si le mot à mot (w[7]) est plus juste ; w[8] = traductions qui le confirment */
+const senses = g => (g || '').split(/[,;](?![^(]*\))/).map(x => x.trim()).filter(Boolean), noPar = x => x.replace(/\s*\([^)]*\)\s*/g, ' ').trim() || x;
+const cmTxt = x => x.replace(/^[\s«»"“”\-]+|[\s«»"“”.,:;!\-]+$/g, '');
+const wSens = w => { const L = QD.lem[w[2]], g = senses(L && L[1]); if (w[6] === '-' && w[7]) return cmTxt(w[7]); const i = parseInt(w[6], 36); return noPar(g[i >= 0 ? i : 0] || (lookup(w[0]) || {}).fr || ''); };
+const SRCN = { H: 'Hamidullah', M: 'Rachid Maach', N: 'Noor International', E: 'Al-Mukhtasar' };
 function loadSura(s) {
   if (SX[s]) return Promise.resolve(SX[s]);
   return SXP[s] || (SXP[s] = (window.CORAN && CORAN[s] ? Promise.resolve() : addJs('coran/' + (onClaude ? 'tout' : s) + '.js')).then(() => {
@@ -883,10 +889,12 @@ const audf = (s, a, w) => [s, a, w].map(x => String(x).padStart(3, '0')).join('_
 const TJC = [['a2', 'Allonger 2 temps'], ['a4', 'Allonger plus'], ['nz', 'Son dans le nez'], ['qa', 'Rebond'], ['mu', 'Ne se lit pas']];
 const TJR = {
   a: [4, 'Hamza de liaison', 'Se lit seulement si tu commences par ce mot.'], b: [4, 'Lâm solaire', 'Ce l ne se lit pas : la lettre suivante est doublée.'], c: [4, 'Lettre muette', 'Elle s’écrit mais ne se lit pas.'],
-  d: [0, 'Madd naturel', 'Ce petit signe allonge le son 2 temps, comme le font les lettres alif, wâw et yâ’.'], e: [1, 'Madd d’arrêt', 'Si tu t’arrêtes sur ce mot : 2, 4 ou 6 temps. Si tu continues : 2 temps.'], f: [1, 'Madd avant une hamza', 'Une hamza suit : allonge 4 ou 5 temps.'], g: [1, 'Madd obligatoire', 'Allonge 6 temps.'],
+  d: [0, 'Madd naturel', 'Ce petit signe allonge le son 2 temps, comme le font les lettres alif, wâw et yâ’.'], e: [1, 'Madd d’arrêt', 'Si tu t’arrêtes sur ce mot : 2, 4 ou 6 temps. Si tu continues : allongement normal.'], f: [1, 'Madd avant une hamza', 'Une hamza suit : allonge 4 ou 5 temps.'], g: [1, 'Madd lâzim', 'Allonge toujours 6 temps.'],
   h: [3, 'Qalqala', 'Lettre sans voyelle : fais-la rebondir légèrement.'], i: [2, 'Ghounna', 'N ou m doublé : tiens le son dans le nez 2 temps.'], j: [2, 'Ikhfâ’', 'Le son n est à moitié caché : tiens-le dans le nez 2 temps.'], k: [2, 'Ikhfâ’ du mîm', 'M devant b : son léger, dans le nez, 2 temps.'],
   l: [2, 'Idghâm avec ghounna', 'Le son n se fond dans la lettre suivante, dans le nez, 2 temps.'], m: [4, 'Idghâm sans ghounna', 'Ce n ne se lit pas : il se fond dans le l ou le r qui suit.'], n: [2, 'Idghâm du mîm', 'Deux m se suivent : un seul son, dans le nez, 2 temps.'], o: [2, 'Iqlâb', 'Le son n devient m devant b, dans le nez, 2 temps.'],
-  p: [4, 'Idghâm', 'Se fond dans la lettre suivante, prononcée au même endroit.'], q: [4, 'Idghâm', 'Se fond dans la lettre suivante, toute proche.'] };
+  p: [4, 'Idghâm', 'Se fond dans la lettre suivante, prononcée au même endroit.'], q: [4, 'Idghâm', 'Se fond dans la lettre suivante, toute proche.'],
+  r: [-1, 'Idghâm sans ghounna', 'Le n final (tanwîn) ne se lit pas : il se fond dans le l ou le r qui suit.'], s: [-1, 'Sakt', 'Petite pause sans reprendre ton souffle, puis continue. Il y en a quatre dans le Coran selon Hafs.'] };
+const tjTxt = (k, x) => k === 'g' && x[0] === 'ع' ? 'Allonge 4 ou 6 temps.' : k === 'm' && x[0] === 'ل' ? 'Deux l se suivent : le premier se fond dans le second.' : TJR[k][2];
 const TJS = /[\u06D6-\u06DB\u06DC\u06DE\u06E9\u200c\u200b\u200d\ufeff\s\u00a0]/, TJU = /[اأإآٱدذرزوؤةء\u06E5\u06E6]/;
 /* Un mot = ses lettres avec leurs signes, et la règle de chacune */
 function tjUnits(w, tj) { const u = []; let pre = ''; for (const ch of w) { if (TJS.test(ch) || /\p{Mn}/u.test(ch)) { if (u.length) u[u.length - 1].t += ch; else pre += ch; } else { u.push({ b: ch, t: pre + ch, r: '' }); pre = ''; } } (tj || '').replace(/(.)(.)/g, (_, i, x) => { const k = u[parseInt(i, 36)]; if (k) k.r = x; return ''; }); return u; }
@@ -899,8 +907,8 @@ function tjHTML(w, tj) {
 }
 const tjLegend = () => `<div class="tjleg">${TJC.map(([k, n]) => `<span><i class="tj-${k}"></i>${n}</span>`).join('')}</div>`;
 function tjCard(s, a, w, W) {
-  const tj = UI.tj && SX[s] && SX[s].tj[a - 1][w - 1]; if (!tj) return ''; const by = {}; tjUnits(W[0], tj).forEach(x => { if (x.r) (by[x.r] = by[x.r] || []).push(x.t.replace(/[\u06D6-\u06DC\s]/g, '')); });
-  return `<div class="qc-sec"><h4>Tajwid</h4>${Object.keys(by).map(k => `<div class="tjr"><span class="tj-${TJC[TJR[k][0]][0]}" lang="ar">${by[k].slice(0, 2).map(esc).join(' ')}</span><p><b>${TJR[k][1]}.</b> ${TJR[k][2]}</p></div>`).join('')}</div>`;
+  const tj = UI.tj && SX[s] && SX[s].tj[a - 1][w - 1]; if (!tj) return ''; const by = {}; tjUnits(W[0], tj).forEach(x => { const q = x.r === 'g' && x.b === 'ع' ? 'g2' : x.r; if (x.r) (by[q] = by[q] || []).push(x.t.replace(/[\u06D6-\u06DC\s]/g, '')); });
+  return `<div class="qc-sec"><h4>Tajwid</h4>${Object.keys(by).map(q => { const k = q[0]; return `<div class="tjr"><span class="${TJR[k][0] < 0 ? '' : 'tj-' + TJC[TJR[k][0]][0]}" lang="ar">${by[q].slice(0, 2).map(esc).join(' ')}</span><p><b>${TJR[k][1]}.</b> ${tjTxt(k, by[q][0])}</p></div>`; }).join('')}</div>`;
 }
 
 /* Mots à apprendre : ceux de la sourate, ou du passage en cours si elle est longue */
@@ -970,7 +978,7 @@ function renderSura() {
   if (long && (S.rd?.[s] || [])[0] !== x0) { S.rd = S.rd || {}; S.rd[s] = [x0, Date.now()]; save(); }
   const F = window.FICHES && FICHES[s], fv = F && FV.s === s ? FV.on : 0;
   const tabs = F ? `<div class="fvtabs"><button data-fv="0" class="${fv ? '' : 'on'}">📖 Lire en couleurs</button><button data-fv="1" class="${fv ? 'on' : ''}">📄 En une page</button></div>` : '';
-  const gloss = (w, k) => { const L = QD.lem[w[2]], f = L && L[1] ? L[1] : (lookup(w[0]) || {}).fr; if (!f) return ''; if (gm === 0 || (gm === 1 && k === 'k-known')) return ''; return `<span class="g">${esc(f.split(/[,;]/)[0])}</span>`; };
+  const gloss = (w, k) => { const f = wSens(w); if (!f) return ''; if (gm === 0 || (gm === 1 && k === 'k-known')) return ''; return `<span class="g">${esc(f)}</span>`; };
   if (fv) { app.innerHTML = `<div class="sec-coran">${top(NB(s) + ' versets')}${tabs}${ficheHTML(s, F)}</div>`; return; }
   const pbar = long ? `<div class="pgbar"><button data-pg="${pg - 1}" ${pg ? '' : 'disabled'} aria-label="Page précédente">‹</button><button class="pgm" data-a="pgl" aria-expanded="${!!V.pgl}"><b>${pgName([x0, y0]).replace('v', 'V')}</b><small>page ${pg + 1} sur ${P.length} ▾</small></button><button data-pg="${pg + 1}" ${pg < P.length - 1 ? '' : 'disabled'} aria-label="Page suivante">›</button></div>${V.pgl ? `<div class="pggrid">${P.map(([x, y], i) => `<button data-pg="${i}" class="${i === pg ? 'on' : ''}">${x === y ? x : x + '–' + y}</button>`).join('')}</div>` : ''}` : '';
   app.innerHTML = `<div class="sec-coran${tj ? ' tj' : ''}">${top(`${st.pct} % des mots connus${st.g ? ', ' + st.g + ' en cours' : ''}`)}
@@ -983,25 +991,27 @@ function renderSura() {
   ${tj ? tjLegend() : ''}
   <div class="mushaf" lang="ar">${x0 === 1 && s !== 1 && s !== 9 ? '<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>' : ''}${Z.slice(x0 - 1, y0).map(([ws, trd], i) => { const a = x0 + i; return `<span class="vs">${ws.map((w, wi) => { const k = lemSt(w[2], w[0]); return `<button class="qw ${k}" data-qw="${s}:${a}:${wi + 1}"><span class="w">${tj ? tjHTML(w[0], X.tj[a - 1][wi]) : wqm(w[0])}</span>${gloss(w, k)}</button>`; }).join('')}<button class="vnum" data-qv="${a}">${a}</button></span><div class="vtr">${a}. ${esc(trd)}${taf[a - 1] ? `<details><summary>💡 Expliquer</summary><p>${esc(taf[a - 1])}</p></details>` : ''}</div>`; }).join('')}</div>
   ${long ? (pg < P.length - 1 ? `<button class="btn" data-pg="${pg + 1}" style="width:100%;margin-top:14px">Suite : ${pgName(P[pg + 1])} ▶</button>` : '<p class="note" style="text-align:center;margin-top:14px">Fin de la sourate.</p>') : ''}
-  <p class="note" style="margin-top:12px">Traduction : Muhammad Hamidullah (révisée). Explications : <i>Al-Mukhtasar</i>, QuranEnc.com. Analyse des mots : Quranic Arabic Corpus. ${onClaude ? '' : 'Récitation : Abdulaziz Al-Turki, diffusée par MP3Quran.net. '}Mot à mot${tj ? ' et tajwid' : ''} : Quran.com. Le sens de chaque mot est écrit pour l’appli.</p></div>`;
+  <details class="srcs"><summary>D’où viennent ces textes ?</summary><p><b>Traduction :</b> Muhammad Hamidullah, édition révisée du Complexe du Roi Fahd (QuranEnc.com).</p><p><b>Sens des mots :</b> comparés dans chaque verset à quatre textes : Hamidullah révisé, Rachid Maach, Noor International et Al-Mukhtasar (Centre Tafsir). Mots rares : lexique As-Sirâj. La comparaison a été faite pour l’appli, pas par un savant.</p><p><b>Mot à mot :</b> CoranMot, Dr Usama Nonnenmacher, texte non modifié.</p><p><b>Explications :</b> <i>Al-Mukhtasar</i>, QuranEnc.com.</p>${tj ? '<p><b>Tajwid :</b> lecture de Hafs d’après ʿÂsim. Couleurs : Quran.com, contrôlées avec les règles de la <i>Tuhfat al-Atfâl</i> (al-Jamzûrî). Un professeur reste la référence pour la prononciation.</p>' : ''}<p><b>Analyse des mots :</b> Quranic Arabic Corpus. ${onClaude ? '' : '<b>Récitation :</b> Abdulaziz Al-Turki, MP3Quran.net. '}<b>Voix mot à mot :</b> Quran.com.</p></details></div>`;
 }
 function closeQ() { const q = document.querySelector('#wpop.qcard'); if (q) q.remove(); document.body.classList.remove('qopen'); document.querySelectorAll('.qw.sel').forEach(x => x.classList.remove('sel')); }
 function showQWord(el) {
-  const [s, a, w] = el.dataset.qw.split(':').map(Number), W = qvs(s, a)[0][w - 1], L = QD.lem[W[2]];
+  const [s, a, w] = el.dataset.qw.split(':').map(Number), W = ((LS[s] || [])[a - 1] || qvs(s, a))[0][w - 1], L = QD.lem[W[2]];
   document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play')); el.classList.add('play');
   const fam = L && L[2] ? (QD.rt[L[2]] || []).filter(i => i !== W[2]).map(i => QD.lem[i]).filter(Boolean).sort((x, y) => (!!y[1] - !!x[1]) || y[3] - x[3]) : [];
   const st = { 'k-known': '✓ connu', 'k-learn': 'en cours', 'k-new': 'pas encore appris' }[lemSt(W[2], W[0])], lf = L && L[1] ? L[1] : (lookup(W[0]) || {}).fr;
   let p = $('#wpop'); if (!p) { p = document.createElement('div'); p.id = 'wpop'; document.body.appendChild(p); }
   p.className = 'wpop qcard'; p.dataset.k = el.dataset.qw; document.body.classList.add('qopen');
   document.querySelectorAll('.qw.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel');
-  const mean = lf ? (W[3] ? W[3] + ' + ' : '') + lf + (W[4] ? ' + ' + W[4] : '') : 'Mot outil';
+  const own = W[6] === '-' && W[7], sn = wSens(W), mean = sn || 'Petit mot', att = [W[3], W[4]].filter(Boolean).join(' … ');
+  const cf = [...W[8] || ''].map(k => SRCN[k]).filter(Boolean), gen = senses(L && L[1]), more = gen.length > 1 || (own && gen.length) ? L[1] : '';
+  const src = `<div class="qc-src">${!own && W[7] ? `<p><b>Mot à mot :</b> ${esc(cmTxt(W[7]))}</p>` : ''}${att ? `<p><b>Attaché au mot :</b> ${esc(att)}</p>` : ''}${more ? `<p><b>Ses sens dans le Coran :</b> ${esc(more)}</p>` : ''}${cf.length ? `<p class="ok">✓ Sens retrouvé dans ce verset chez ${cf.length > 1 ? cf.slice(0, -1).join(', ') + ' et ' + cf[cf.length - 1] : cf[0]}</p>` : (W[8] || '').includes('?') ? '<p>Sens du mot à mot CoranMot. Les traductions le disent autrement : lis le verset entier.</p>' : own ? '<p>Sens du mot à mot CoranMot.</p>' : ''}</div>`;
   const stc = { 'k-known': 'ok', 'k-learn': 'mid', 'k-new': 'no' }[lemSt(W[2], W[0])];
   p.innerHTML = `<div class="qc-head"><button class="x" aria-label="Fermer">×</button><span class="qc-ar" lang="ar">${UI.tj && SX[s] && !el.closest('#ovl') ? tjHTML(W[0], SX[s].tj[a - 1][w - 1]) : esc(W[0])}</span></div>
-    <div class="qc-mean">${esc(mean)}</div>
+    <div class="qc-mean">${esc(mean)}</div>${src}
     <div class="qc-meta">${W[1] ? `<span>${esc(W[1])}</span>` : ''}<span class="chip ${stc}">${st}</span>${L ? `<span>${L[3]} fois dans le Coran</span>` : ''}<button class="chip again" data-again="1">🔊 Réécouter</button></div>
     ${tjCard(s, a, w, W)}
     ${L && L[2] ? `<div class="qc-sec"><h4>Racine</h4><div class="qc-root" lang="ar">${L[2].split('').map(c => `<span>${esc(c)}</span>`).join('')}</div></div>` : ''}
-    ${fam.some(f => f[1]) ? `<div class="qc-sec"><h4>La même famille</h4><div class="qc-fam">${fam.filter(f => f[1]).slice(0, 6).map(f => `<div><span class="a" lang="ar">${esc(f[0])}</span><span class="f">${esc(f[1].split(',')[0])}</span><small>${f[3]} fois</small></div>`).join('')}</div></div>` : ''}
+    ${fam.some(f => f[1]) ? `<div class="qc-sec"><h4>La même famille</h4><div class="qc-fam">${fam.filter(f => f[1]).slice(0, 6).map(f => `<div><span class="a" lang="ar">${esc(f[0])}</span><span class="f">${esc(noPar(senses(f[1])[0]))}</span><small>${f[3]} fois</small></div>`).join('')}</div></div>` : ''}
     <p class="qc-tip">Touche à nouveau le mot (ou ×) pour fermer.</p>`;
   clearTimeout(showWord.h);
   requestAnimationFrame(() => { const sc = el.closest('#ovl') || window, r = el.getBoundingClientRect(), top = p.getBoundingClientRect().top; if (r.bottom > top - 12) sc.scrollBy({ top: r.bottom - top + 24, behavior: 'smooth' }); else if (r.top < 70) sc.scrollBy({ top: r.top - 90, behavior: 'smooth' }); });
@@ -1627,7 +1637,7 @@ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || loc
     document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
     return navigator.serviceWorker.ready; }).then(r => r.active && r.active.postMessage('audio')).catch(() => {});
 } } catch (e) {}
-window.APPX = { sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { wSens, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>
