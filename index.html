@@ -119,6 +119,8 @@ header.top:has(.back){padding-top:calc(8px + env(safe-area-inset-top));padding-b
 .basm{font-family:'Th Amiri','HW Naskh',serif;font-size:calc(26px * var(--arz,1));line-height:2;margin:0 0 10px;color:var(--ink)}
 .vtr details{margin-top:4px;font-style:normal}.vtr summary{cursor:pointer;font-weight:600;list-style:none;padding:6px 0;color:light-dark(#1f5d50,#8fd3bf)}.vtr summary::-webkit-details-marker{display:none}.vtr details p{margin:2px 0 6px;font-size:15px;line-height:1.5;color:var(--ink)}
 .vs.rec{background:color-mix(in srgb,var(--gold,#d6a84b) 20%,transparent);border-radius:10px;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold,#d6a84b) 45%,transparent)}
+.xtra .wide{grid-column:1/-1}.earb{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding-top:22px}.earb .earp{width:132px;height:132px;border-radius:50%;border:2px solid var(--gold,#d6a84b);background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:52px}.earb .earp.on{box-shadow:0 0 0 10px color-mix(in srgb,var(--gold,#d6a84b) 22%,transparent)}.earb .btn{width:100%;max-width:360px}.earf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.earg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 90px}.earg button{min-height:52px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:6px 10px;text-align:start;line-height:1.2}.earg button small{display:block;color:var(--mut);font-size:13px}.earg button[aria-pressed=true]{border:2.5px solid var(--gold,#d6a84b);background:color-mix(in srgb,var(--gold,#d6a84b) 20%,var(--card))}.earg h3{grid-column:1/-1;margin:10px 0 0;font-size:16px}.earok{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));width:100%}
 #tkb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));z-index:6;width:min(480px,calc(100vw - 16px));box-sizing:border-box;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--card);color:var(--ink);border:1.5px solid var(--gold,#d6a84b);box-shadow:0 8px 30px rgb(0 0 0/.28)}
 #tkb .tkt{flex:1;min-width:0;line-height:1.2}#tkb b,#tkb small{display:block;white-space:nowrap}#tkb small{color:var(--mut);font-size:13px}#tkb button{flex:0 0 46px;height:48px;border:0;border-radius:10px;background:none;color:var(--ink);display:grid;place-items:center;padding:0}
 #tkb [data-tk=play]{background:var(--gold,#d6a84b);color:#1c1405}#tkb [aria-pressed=true]{background:color-mix(in srgb,var(--gold,#d6a84b) 30%,transparent)}body.qopen #tkb,body.ovl-open #tkb{display:none}body.tkon #app{padding-bottom:170px}
@@ -404,6 +406,7 @@ function mergeS(a, b) {
   o.plan = mergePlan(a.plan, b.plan); if (!o.plan) delete o.plan;
   o.wipe = Math.max(a.wipe || 0, b.wipe || 0);
   o.vs = {}; for (const k of keys(a.vs, b.vs)) { const x = a.vs?.[k], y = b.vs?.[k]; o.vs[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; }
+  o.ear = {}; for (const k of keys(a.ear, b.ear)) { const x = a.ear?.[k], y = b.ear?.[k]; o.ear[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; } if (!Object.keys(o.ear).length) delete o.ear;
   o.rd = {}; for (const k of keys(a.rd, b.rd)) { const x = a.rd?.[k], y = b.rd?.[k]; o.rd[k] = !x ? y : !y ? x : x[1] >= y[1] ? x : y; }
   return o;
 }
@@ -419,7 +422,7 @@ async function sync(force) {
       if (r.status === 404) SY.gist = null; else { if (!r.ok) throw r.status; const f = (await r.json()).files[GF]; if (f) { let t = f.content; if (f.truncated) t = await (await fetch(f.raw_url, { cache: 'no-store' })).text(); remote = JSON.parse(t); } } }
     if (remote && (S.wipe || 0) > (remote.wipe || 0)) remote = null;
     if (remote) { if ((remote.wipe || 0) > (S.wipe || 0)) S = { v: 1, lessons: {}, cards: {}, days: [], wipe: remote.wipe }; S = mergeS(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, vs: S.vs || {}, rd: S.rd || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
+    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, vs: S.vs || {}, rd: S.rd || {}, ear: S.ear || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
     const w = await fetch(SY.gist ? GH + '/gists/' + SY.gist : GH + '/gists', { method: SY.gist ? 'PATCH' : 'POST', headers: H, body: SY.gist ? body : body.replace(/^\{/, '{"public":false,') });
     if (!w.ok) throw w.status; if (!SY.gist) SY.gist = (await w.json()).id;
     SY.last = Date.now(); SY.err = '';
@@ -483,7 +486,7 @@ function showWord(el) {
 }
 document.addEventListener('click', e => {
   const w = e.target.closest('.wd'); if (w) { e.stopPropagation(); e.preventDefault(); showWord(w); return; }
-  const qw = e.target.closest('[data-qw]'); if (qw) { e.stopPropagation(); e.preventDefault(); if (TK.s) TK.el.pause(); else stopSura(); const op = $('#wpop.qcard'); if (op && op.dataset.k === qw.dataset.qw) { closeQ(); return; } if ($('#wpop')) $('#wpop').remove(); showQWord(qw); return; }
+  const qw = e.target.closest('[data-qw]'); if (qw) { e.stopPropagation(); e.preventDefault(); if (window.earStop) earStop(); if (TK.s) TK.el.pause(); else stopSura(); const op = $('#wpop.qcard'); if (op && op.dataset.k === qw.dataset.qw) { closeQ(); return; } if ($('#wpop')) $('#wpop').remove(); showQWord(qw); return; }
   const qc = e.target.closest('#wpop.qcard'); if (qc) { e.stopPropagation(); const ag = e.target.closest('[data-again]'); if (ag) { const el = document.querySelector(`[data-qw="${qc.dataset.k}"]`); const [s, a, w] = qc.dataset.k.split(':').map(Number); playFiles([audf(s, a, w)]).catch(() => speak(qvs(s, a)[0][w - 1][0])); return; } if (e.target.closest('.x')) closeQ(); return; }
   if ($('#wpop.qcard')) return;
   if ($('#wpop')) $('#wpop').remove();
@@ -929,7 +932,7 @@ function renderCoran() {
   app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Accueil</button><h1>🌙 Lire le Coran</h1><p>Les 114 sourates, mot à mot</p></div></header>
   ${cont ? `<button class="cont" data-sura="${cont}"><span>▶</span><span><b>Reprendre ${esc(QD.names[cont][0])}</b><small>${pgName(pagesOf(cont)[pageAt(cont, lastAt(cont))])}</small></span></button>` : ''}
   <input id="qfind" class="qfind" type="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Chercher : Kahf, La Vache, 2:255…" aria-label="Chercher une sourate ou un verset" value="${esc(V.qf || '')}"><div id="qres" class="surl qres">${qFind(V.qf || '')}</div>
-  <div class="xtra"><button class="x1" data-ox="defi"><b>🧩 Défi du verset</b><span>${S.defiDay === today() ? '✓ Fait aujourd’hui · un autre ?' : 'Un verset par jour à remettre en ordre'}</span></button><button class="x3" data-ox="subtil"><b>💎 Subtilités</b><span>Mots proches : la nuance en 1 minute</span></button><button class="x2" data-ox="themes"><b>🌌 Grands thèmes</b><span>Un sujet, ses versets, un petit test</span></button><button class="x4" data-ox="recits"><b>🚢 Récits des prophètes</b><span>Leur histoire dans les mots du Coran</span></button></div>
+  <div class="xtra"><button class="x2 wide" data-ox="ear"><b>🎧 Comprendre à l’oreille</b><span>Al-Turki récite un verset, tu trouves le sens</span></button><button class="x1" data-ox="defi"><b>🧩 Défi du verset</b><span>${S.defiDay === today() ? '✓ Fait aujourd’hui · un autre ?' : 'Un verset par jour à remettre en ordre'}</span></button><button class="x3" data-ox="subtil"><b>💎 Subtilités</b><span>Mots proches : la nuance en 1 minute</span></button><button class="x2" data-ox="themes"><b>🌌 Grands thèmes</b><span>Un sujet, ses versets, un petit test</span></button><button class="x4" data-ox="recits"><b>🚢 Récits des prophètes</b><span>Leur histoire dans les mots du Coran</span></button></div>
   ${mine.length ? `<h2 class="ttl">⭐ Mes sourates</h2><div class="surl">${mine.map(s => suraRow(s)).join('')}</div>` : ''}
   <h2 class="ttl" style="margin-top:20px">Toutes les sourates</h2>
   <div class="fvtabs" id="cts">${CT.map(([n], i) => `<button data-ct="${i}" class="${i === ct ? 'on' : ''}">${n}</button>`).join('')}</div>
@@ -1622,7 +1625,7 @@ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || loc
     document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
     return navigator.serviceWorker.ready; }).then(r => r.active && r.active.postMessage('audio')).catch(() => {});
 } } catch (e) {}
-window.APPX = { sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>

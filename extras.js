@@ -2,7 +2,7 @@
 (() => {
   const X = window.APPX; if (!X) return; const { QD, C, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, sparkle, scoreRing, lemSt, qvs, closeQ, wqm, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark } = X;
   const ov = (cls, html) => { const o = document.getElementById('ovl'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; if (o) d.style.animation = 'none'; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
-  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); if (d) d.classList.contains('test') ? X.rerender() : X.refresh(); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
+  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); earStop(); if (d) if (d.classList.contains('ear')) { const y = scrollY; X.rerender(); scrollTo(0, y); } else d.classList.contains('test') ? X.rerender() : X.refresh(); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
   const head = (t, sub) => `<header class="ovh"><button class="ovx" data-x="back" aria-label="Retour">${I.back}</button><div><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></header>`;
   const dayNum = () => Math.floor(Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440);
 
@@ -32,6 +32,62 @@
     else { D.ok = false; D.tries++; sfx('ko'); }
     defiRender();
   }
+
+  /* ---- Comprendre à l'oreille : un verset récité, texte caché, on cherche le sens puis on vérifie ---- */
+  const EA = new Audio(), ER = { q: [], i: 0, show: 0, ok: 0, again: new Set(), tok: null, first: 0 }, EDAYS = [1, 3, 7, 16, 35, 80]; EA.preload = 'auto';
+  const earD = n => X.addDays(today(), n), kn = ws => ws.filter(w => lemSt(w[2], w[0]) === 'k-known').length / ws.length;
+  const earBtn = st => { const b = document.querySelector('#ovl .earp'); if (b) { b.classList.toggle('on', !!st); b.setAttribute('aria-label', st ? 'Arrêter' : 'Réécouter'); } const l = document.getElementById('earl'); if (l) l.textContent = st === 2 ? 'Chargement…' : ''; };
+  window.earStop = () => { const on = !!ER.tok; ER.tok = null; clearInterval(ER.h); EA.pause(); if (on && X.curAudio) X.curAudio.pause(); document.querySelectorAll('#ovl .qw.play').forEach(x => x.classList.remove('play')); earBtn(0); };
+  async function earWords(s, a, tok) { const ws = qvs(s, a)[0]; earBtn(1); for (let i = 0; i < ws.length; i++) { if (ER.tok !== tok) return; try { await playFiles([audf(s, a, i + 1)]); } catch (e) { if (ER.tok === tok) await speak(ws[i][0]); } } if (ER.tok === tok) earStop(); }
+  function earPlay() {
+    earStop(); if (X.curAudio) X.curAudio.pause(); const [s, a] = ER.q[ER.i], tok = ER.tok = {}, T = window.TURKI && TURKI[s];
+    if (!X.tk.on || !T || (navigator.onLine === false && !X.tk.blob[s])) return earWords(s, a, tok);
+    const u = X.tk.blob[s] || X.tk.url(s), t0 = T[a - 1], t1 = a < T.length ? T[a] - .08 : 1e9; let ready = 0;
+    const seek = () => { if (Math.abs(EA.currentTime - t0) > .3) EA.currentTime = t0; };
+    EA.onloadedmetadata = seek; EA.onended = () => { if (ER.tok === tok) earStop(); };
+    EA.onerror = () => { if (ER.tok === tok) { clearInterval(ER.h); if (!ER.said) { ER.said = 1; toast('Sans internet, je récite mot à mot.', 3500); } earWords(s, a, tok); } };
+    if (EA.dataset.u !== u || EA.error) { EA.src = u; EA.dataset.u = u; } try { EA.currentTime = t0; } catch (e) {}
+    earBtn(2); EA.play().catch(e => { if (ER.tok === tok && e.name === 'NotAllowedError') earStop(); });
+    ER.h = setInterval(() => { if (ER.tok !== tok) return; const t = EA.currentTime; if (!ready) { if (EA.readyState < 3 || EA.seeking || t < t0 - .5 || t > t0 + 2) return; ready = 1; earBtn(1); } if (t >= t1) earStop(); }, 50);
+  }
+  const earMine = () => Object.keys(X.S.my || {}).map(Number).filter(s => QD.names[s]);
+  /* D'abord les versets à revoir, puis ceux de ses sourates (les mieux connus en premier), puis des versets dont il connaît tous les mots */
+  function earPick(n = 8) {
+    const E = X.S.ear || {}, my = earMine(), t = today(), due = Object.keys(E).filter(r => E[r].due <= t).sort((a, b) => E[a].due < E[b].due ? -1 : 1).map(r => r.split(':').map(Number)).filter(([s, a]) => { try { return !!qvs(s, a); } catch (e) { return false; } }).slice(0, n);
+    const mine = []; my.forEach(s => { for (let a = 1; a <= QD.nb[s]; a++) { if (E[s + ':' + a]) continue; let v; try { v = qvs(s, a); } catch (e) {} if (v && v[0].length > 1 && v[0].length <= 18) mine.push([s, a, Math.round(kn(v[0]) * 5) + Math.random() * .9]); } });
+    const out = due.concat(mine.sort((a, b) => b[2] - a[2]).slice(0, n - due.length)); if (out.length < n) { const o = []; for (const r in QD.v || {}) { const s = +r.split(':')[0], w = QD.v[r][0]; if (my.includes(s) || E[r] || w.length < 3 || w.length > 9 || kn(w) < 1) continue; o.push(r.split(':').map(Number)); } out.push(...shuffle(o).slice(0, n - out.length)); }
+    return shuffle(out.map(x => x.slice(0, 2)));
+  }
+  const EL = [[1, ...Array.from({ length: 22 }, (_, i) => 114 - i)], [...Array.from({ length: 15 }, (_, i) => 92 - i)], [67, 36, 18, 55, 56, 73, 74, 75, 76, 62, 63, 61, 59, 48, 44, 32, 19, 12, 2, 3]];
+  function earChoose() {
+    earStop(); const my = X.S.my || {}, b = s => `<button data-x="earmy" data-j="${s}" aria-pressed="${!!my[s]}">${esc(QD.names[s][0])}<small>${esc(QD.names[s][1])}</small></button>`, rest = earMine().filter(s => !EL.flat().includes(s));
+    ov('ear', head('🎧 Comprendre à l’oreille', 'Tes sourates')).insertAdjacentHTML('beforeend', `<div class="ovb"><p class="note">Touche les sourates que tu connais. Al-Turki t’en récitera des versets.</p><div class="earg">${rest.map(b).join('')}${EL.map((l, i) => `<h3>${['Les plus courtes', 'La suite du Juz Amma', 'Souvent apprises'][i]}</h3>${l.map(b).join('')}`).join('')}</div><button class="btn earok" data-x="eargo">Commencer</button></div>`);
+  }
+  async function earStart() {
+    const d = ov('ear', head('🎧 Comprendre à l’oreille') + '<div class="soon">Préparation des versets…</div>'); ER.first = 1; X.S.ear = X.S.ear || {}; save();
+    if (X.tk.on) await X.tk.load().catch(() => {}); await Promise.all(earMine().map(s => X.loadSura(s).catch(() => {}))); await Promise.all(earMine().map(s => X.tk.on && X.tk.ready(s)));
+    if (!d.isConnected) return; ER.q = earPick(); ER.n = ER.q.length; ER.i = 0; ER.ok = 0; ER.show = 0; ER.again = new Set(); earRender(); if (ER.n) earPlay();
+  }
+  function earRender() {
+    closeQ(); if (ER.i >= ER.q.length) return earEnd(); const [s, a] = ER.q[ER.i], [ws, tr] = vt(s + ':' + a), nm = QD.names[s][0], bis = ER.i >= ER.n;
+    const taf = ((X.SX[s] || {}).taf || (window.TAFSIR || {})[s] || [])[a - 1];
+    ov('ear', head('🎧 Comprendre à l’oreille', bis ? 'On réécoute' : `Verset ${ER.i + 1} sur ${ER.n}`) + (ER.show ? `<div class="ovb"><section class="thv"><h4><span>${esc(nm)}, verset ${a}</span><button class="btn ghost" data-x="earp">${I.spk} Réécouter</button></h4>
+      <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const g = mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${lemSt(w[2], w[0])}" data-qw="${s}:${a}:${i + 1}"><span class="w">${wqm(w[0])}</span>${g ? `<span class="g">${esc(g.split(/[,;]/)[0])}</span>` : ''}</button>`; }).join('')}</span></div>
+      <div class="fvs"><div class="tr">${esc(tr)}</div>${taf ? `<details><summary>💡 Expliquer</summary><p>${esc(taf)}</p></details>` : ''}</div></section>
+      <p class="qq" style="text-align:center">Avais-tu compris ?</p><div class="earf"><button class="btn ghost" data-x="earno">Pas encore</button><button class="btn" data-x="earyes">Oui</button></div></div>`
+      : `<div class="ovb earb"><p class="qq">Que dit ce verset ?</p><button class="earp" data-x="earp" aria-label="Réécouter">🎧</button><p class="note" id="earl" style="min-height:22px;margin:0"></p><p class="note" style="margin:0">Écoute, cherche le sens dans ta tête, puis vérifie.<br>${esc(nm)}</p><button class="btn" data-x="earshow">Voir le sens</button></div>`));
+  }
+  function earMark(ok) {
+    const r = ER.q[ER.i].join(':'), E = X.S.ear, c = E[r] || { b: 0 }, bis = ER.i >= ER.n; earStop(); sfx(ok ? 'ok' : 'tap');
+    if (!bis) { const b = ok ? Math.min((c.b || 0) + 1, 6) : 0; E[r] = { b, due: earD(ok ? EDAYS[b - 1] : 1), t: Date.now() }; if (ok) ER.ok++; else if (!ER.again.has(r)) { ER.again.add(r); ER.q.push(ER.q[ER.i]); } save(); }
+    ER.i++; ER.show = 0; if (ER.i >= ER.q.length) { addXP(5); save(); } earRender(); if (ER.i < ER.q.length) earPlay();
+  }
+  function earEnd() {
+    const tot = Object.values(X.S.ear || {}).filter(c => c.b > 0).length, no = ER.n - ER.ok;
+    ov('ear', head('🎧 Comprendre à l’oreille', ER.n ? 'Terminé' : '')).insertAdjacentHTML('beforeend', `<div class="ovb" style="text-align:center">${ER.n ? `${scoreRing(Math.round(ER.ok / ER.n * 100))}<p class="qq">${ER.ok} verset${ER.ok > 1 ? 's' : ''} compris sur ${ER.n}</p><p>${no ? `${no > 1 ? 'Les ' + no + ' autres reviendront' : 'L’autre reviendra'} demain.` : 'Bravo ! Ils reviendront plus tard, pour vérifier.'}</p><p class="note">En tout : ${tot} verset${tot > 1 ? 's' : ''} compris à l’oreille.</p>` : '<p class="qq">Tout est à jour.</p><p>Ajoute une sourate, ou reviens demain pour réécouter.</p>'}
+      <div class="row" style="flex-direction:column;gap:10px;margin-top:16px">${ER.n ? '<button class="btn" data-x="eargo">Encore des versets</button>' : ''}<button class="btn ${ER.n ? 'ghost' : ''}" data-x="earset">Changer mes sourates</button><button class="btn ghost" data-x="back">Terminer</button></div></div>`);
+  }
+  const openEar = () => X.S.ear && earMine().length ? earStart() : earChoose();
 
   /* ---- Subtilités ---- */
   let SI = 0;
@@ -250,11 +306,17 @@
 
   document.addEventListener('click', e => {
     const wk = e.target.closest('[data-wk]'); if (wk) { e.preventDefault(); e.stopPropagation(); planGo(wk.dataset.wk); return; }
-    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ test: ttStart, verset: vsOpen, defi: openDefi, subtil: openSubtil, hf: openHF, plan: planView, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
+    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ ear: openEar, test: ttStart, verset: vsOpen, defi: openDefi, subtil: openSubtil, hf: openHF, plan: planView, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
     const x = e.target.closest('#ovl [data-x]'); if (!x) return;
     e.preventDefault(); e.stopPropagation(); const a = x.dataset.x, j = +x.dataset.j;
     if (a === 'close') return closeOv();
     if (a === 'back') return ovBack();
+    if (a === 'earmy') { const S = X.S; S.my = S.my || {}; if (S.my[j]) delete S.my[j]; else S.my[j] = Date.now(); x.setAttribute('aria-pressed', !!S.my[j]); sfx('tap'); return save(); }
+    if (a === 'eargo') { if (!earMine().length) return toast('Choisis au moins une sourate.'); return earStart(); }
+    if (a === 'earset') return earChoose();
+    if (a === 'earp') { closeQ(); return ER.tok && !ER.show ? earStop() : earPlay(); }
+    if (a === 'earshow') { ER.show = 1; const on = ER.tok; earRender(); if (on) earBtn(1); return; }
+    if (a === 'earyes' || a === 'earno') return earMark(a === 'earyes');
     if (a === 'vsshow') { VS.show = 1; return vsRender(); }
     if (a === 'vsg') return vsGrade(j);
     if (a === 'vsnew') { stopRead(); return vsOpen(); }
