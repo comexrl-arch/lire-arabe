@@ -322,6 +322,10 @@ header.top.secHead{background:var(--sh);color:#fff}
 @keyframes pulse{50%{transform:scale(1.07)}}
 
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.6}}}
+.ovl .ovb{max-width:640px;margin:0 auto}.nt{font-size:24px;line-height:1.3;margin:4px 0 12px}.nbig{width:100%;margin-top:14px}.nex{background:var(--card);border:1.5px solid var(--gold2,#ccc);border-radius:14px;padding:12px;text-align:center;margin-top:12px}.nex .ar{display:block;font-size:calc(32px * var(--arz,1));line-height:1.8}.notion mark{background:none;color:light-dark(#92600a,#f2c869)}
+.nfr{text-align:center;font-size:18px;margin:4px 0}.ngap{display:inline-block;min-width:70px;border-bottom:3px dashed var(--gold,#d6a84b);text-align:center}.nvs{direction:rtl;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}.nvs button{font-family:'Th Amiri','HW Naskh',serif;font-size:calc(31px * var(--arz,1));line-height:1.75;background:var(--card);color:var(--ink);border:1.5px solid var(--gold2,#ccc);border-radius:12px;padding:2px 12px;opacity:1}.nvs .good{border-color:#15803d;background:color-mix(in srgb,#15803d 20%,var(--card))}.nvs .bad{border-color:#dc2626;background:color-mix(in srgb,#dc2626 16%,var(--card))}
+.nfb{margin-top:16px;padding-top:14px;border-top:1px solid var(--gold2,#ccc)}.nres{font-size:19px}.ncmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.ncmp div{background:var(--card);border:2px solid #15803d;border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column}.ncmp .ko{border-color:#dc2626}.ncmp .ar{font-size:calc(28px * var(--arz,1));line-height:1.8}.ncmp em{font-style:normal;font-size:15px}.ncmp small,.nsrc,.nex small{font-size:14px;opacity:.85}.nwhy{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:12px}.nwhy p{margin:6px 0 0}.nsen{font-size:calc(30px * var(--arz,1));line-height:1.8;text-align:center;margin:6px 0}.ntr{margin:8px 0}
+.nrule{margin-top:18px}.nrule summary{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:underline;cursor:pointer}.nlist{display:grid;gap:8px;margin:10px 0}.nrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:start;font:inherit;background:var(--card);color:var(--ink);border:1.5px solid var(--gold2,#ccc);border-radius:14px;padding:12px 14px;min-height:54px}.nrow b{font-weight:600;font-size:16px;line-height:1.35}.nrow span:last-child{flex:none;display:flex;gap:8px;align-items:center;font-size:14px}.notion .ovb>.nlist .nrow:not(button){flex-wrap:wrap}.npip{display:inline-flex;gap:4px}.npip i{width:10px;height:10px;border-radius:50%;border:1.5px solid light-dark(#92600a,#f2c869)}.npip .on{background:light-dark(#92600a,#f2c869)}.nlink{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;padding:10px 0;min-height:44px}#nquiz{margin:18px 0}
 </style>
 <link rel="stylesheet" href="theme.css">
 </head>
@@ -414,6 +418,7 @@ function mergeS(a, b) {
   o.wipe = Math.max(a.wipe || 0, b.wipe || 0);
   o.vs = {}; for (const k of keys(a.vs, b.vs)) { const x = a.vs?.[k], y = b.vs?.[k]; o.vs[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; }
   o.ear = {}; for (const k of keys(a.ear, b.ear)) { const x = a.ear?.[k], y = b.ear?.[k]; o.ear[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; } if (!a.ear && !b.ear) delete o.ear;
+  o.no = {}; for (const k of keys(a.no, b.no)) { const x = a.no?.[k], y = b.no?.[k]; o.no[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; }
   o.rd = {}; for (const k of keys(a.rd, b.rd)) { const x = a.rd?.[k], y = b.rd?.[k]; o.rd[k] = !x ? y : !y ? x : x[1] >= y[1] ? x : y; }
   return o;
 }
@@ -429,7 +434,7 @@ async function sync(force) {
       if (r.status === 404) SY.gist = null; else { if (!r.ok) throw r.status; const f = (await r.json()).files[GF]; if (f) { let t = f.content; if (f.truncated) t = await (await fetch(f.raw_url, { cache: 'no-store' })).text(); remote = JSON.parse(t); } } }
     if (remote && (S.wipe || 0) > (remote.wipe || 0)) remote = null;
     if (remote) { if ((remote.wipe || 0) > (S.wipe || 0)) S = { v: 1, lessons: {}, cards: {}, days: [], wipe: remote.wipe }; S = mergeS(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, myx: S.myx || {}, vs: S.vs || {}, rd: S.rd || {}, ear: S.ear || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
+    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, myx: S.myx || {}, vs: S.vs || {}, rd: S.rd || {}, ear: S.ear || {}, no: S.no || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
     const w = await fetch(SY.gist ? GH + '/gists/' + SY.gist : GH + '/gists', { method: SY.gist ? 'PATCH' : 'POST', headers: H, body: SY.gist ? body : body.replace(/^\{/, '{"public":false,') });
     if (!w.ok) throw w.status; if (!SY.gist) SY.gist = (await w.json()).id;
     SY.last = Date.now(); SY.err = '';
@@ -567,7 +572,7 @@ function playFiles(files, slow) {
 async function speak(text, slow) {
   if (curAudio) { curAudio.pause(); curAudio = null; }
   const files = AUD[text];
-  if (files) { try { try { speechSynthesis.cancel(); } catch (e) {} await playFiles(files, slow); return; } catch (e) {} }
+  if (files) { try { try { speechSynthesis.cancel(); } catch (e) {} await playFiles(files, slow); return; } catch (e) { if (e?.name === 'AbortError') return; /* interrompu par le son suivant */ } }
   if (ctts) { try { await ctts.speak(text, { language: 'ar', rate: slow ? 0.7 : 0.9 }); return; } catch (e) { if (e?.code === 'busy' || e?.code === 'viewer_stopped') return; } }
   try { await webSpeak(text, slow ? 0.55 : 0.8); }
   catch (e) { toast('Aucune voix arabe disponible. Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Arabe.', 6000); }
@@ -850,7 +855,7 @@ function dailyCard(n, d) {
   const x = xpToday(), pc = Math.min(1, x / GOAL), C2 = 2 * Math.PI * 40, st = streak();
   return `<section class="daily sec-${n ? n.sec : 'coran'}" data-a="session">
     <div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgb(255 255 255/.25)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2 * (1 - pc)}"/></svg><b>${x}<small>${x >= GOAL ? 'atteint' : 'sur ' + GOAL + ' pts'}</small></b></div>
-    <div><h2>Ta séance du jour</h2><ol>${d ? `<li data-a="revgo">Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''}</li>` : '<li class="ok">Révisions à jour</li>'}${vDone() ? '<li class="ok">Verset du jour</li>' : vPick() ? '<li data-a="vday">Comprendre un verset</li>' : ''}${n ? `<li data-go="${planNext()}">${esc(n.t)} <span style="opacity:.8">· ${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol>
+    <div><h2>Ta séance du jour</h2><ol>${d ? `<li data-a="revgo">Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''}</li>` : '<li class="ok">Révisions à jour</li>'}${window.NO ? NO.daily() : ''}${vDone() ? '<li class="ok">Verset du jour</li>' : vPick() ? '<li data-a="vday">Comprendre un verset</li>' : ''}${n ? `<li data-go="${planNext()}">${esc(n.t)} <span style="opacity:.8">· ${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol>
     <button class="btn" data-a="session">▶ ${x ? 'Continuer' : 'Commencer'}</button>
     ${st ? `<div style="font-size:14px;opacity:.9;margin-top:8px">🔥 ${st} jour${st > 1 ? 's' : ''} de suite</div>` : ''}</div>
   </section>`;
@@ -1412,6 +1417,8 @@ function makeQuiz(l) {
     const nw = it.ar.trim().split(/\s+/).length;
     const ws = it.ar.trim().split(/\s+/);
     if (SENT && it.fr && type !== 'pic' && n % 4 === 2 && nw >= 3 && nw <= 8) return { it, type: 'order', words: ws };
+    const nf = window.NO && type !== 'pic' && n % 2 ? NO.forms(it.ar, l.id) : null;
+    if (nf) return { it, type: 'gap', ws, k: nf.k, nid: nf.id, gopts: shuffle([ws[nf.k], ...nf.w]) };
     if (SENT && it.fr && nw >= 2 && (n % 4 === 1 || (n % 4 === 3 && n % 8 === 3))) {
       const cand = ws.map((w, k) => k).filter(k => strip(ws[k]).length >= 2 && !/^[؟?!.،]+$/.test(ws[k]));
       const k = cand.sort((a, b) => strip(ws[b]).length - strip(ws[a]).length)[Math.floor(Math.random() * Math.min(2, cand.length))];
@@ -1429,14 +1436,21 @@ function makeQuiz(l) {
   return qs;
 }
 let Q = null;
+/* Le même mot, avec une autre question */
+function otherForm(l, q) {
+  if (q.type !== 'pairs') for (let k = 0; k < 8; k++) { const c = makeQuiz(l).find(x => x.type !== 'pairs' && x.type !== q.type && x.it.ar === q.it.ar && !x.nid); if (c) return Object.assign(c, { retry: true }); }
+  const c = Object.assign({}, q, { retry: true }); if (c.opts) c.opts = shuffle(c.opts); if (c.gopts) c.gopts = shuffle(c.gopts); delete c.bank; if (c.set) { c.set = shuffle(c.set); delete c.r; } return c;
+}
 function quizAnswered(l, el, q, right) {
   if (!q.retry) { if (right) { Q.ok++; addXP(2); } }
   sfx(right ? 'ok' : 'ko'); Q.combo = right ? (Q.combo || 0) + 1 : 0;
   if (right) sparkle(el.querySelector('.opt.ok,.ordAns,.gapb.ok') || el.querySelector('.pairs'));
   if (!right && !q.retry && q.type !== 'pairs') (Q.bad = Q.bad || []).push(q.it.ar);
-  if (!right && !q.retry) { const c = Object.assign({}, q, { retry: true }); if (c.opts) c.opts = shuffle(c.opts); if (c.gopts) c.gopts = shuffle(c.gopts); delete c.bank; if (c.set) c.set = shuffle(c.set); Q.qs.push(c); }
+  /* Une erreur de règle ouvre un parcours sur la notion ; une erreur de mot revient sous une autre forme */
+  const nid = right || q.retry || !window.NO ? null : q.nid || (['order', 'mean', 'gap'].includes(q.type) ? NO.find(q.it.ar, l.id) : null);
+  if (nid) { NO.miss(nid); save(); Q.no = Q.no || {}; Q.no[nid] = (Q.no[nid] || 0) + 1; } else if (!right && !q.retry) Q.qs.push(otherForm(l, q));
   const fb = q.type === 'pairs' ? '' : `<div class="fb"><p class="tapnote">${right ? `<b class="bravo">${Q.combo > 2 ? Q.combo + ' de suite !' : 'Bravo !'}</b>` : 'La bonne réponse.'} Touche un mot pour voir son sens.</p><div class="sentence ar" lang="ar">${arWords(q.it.ar)}</div><div class="note">${esc(q.it.tr || '')}${q.it.fr ? ' · ' + esc(q.it.fr) : ''}</div></div>`;
-  $('#qfb').innerHTML = fb + (!right && !q.retry ? '<p class="note" style="margin-top:8px">↻ Cette question reviendra à la fin.</p>' : '');
+  $('#qfb').innerHTML = fb + (!right && !q.retry ? `<p class="note" style="margin-top:8px">${nid ? 'Notion notée : ' + xHTML(NO.title(nid)) + '. Tu pourras la revoir à la fin.' : '↻ Ce mot reviendra à la fin, avec une autre question.'}</p>` : '');
   $('#nx').classList.remove('hide'); $('#qfoot').classList.add('on'); $('#nx').focus({ preventScroll: true });
 }
 function stepQuiz(l, el) {
@@ -1530,6 +1544,7 @@ function quizEnd(l, el) {
     save(); markDay(); if (pass) setTimeout(confetti, 150);
   }
   el.innerHTML = `<div class="done-box">${scoreRing(pct)}${Q.ok} bonnes réponses du premier coup sur ${Q.base}.<br>${pass ? '🎉 Leçon réussie. Les mots manqués reviennent demain, les autres dans deux jours.' : 'Il faut 70 % pour valider. Réécoute les exemples et réessaie.'}</div>
+  ${Q.no ? (ids => `<div id="nquiz" data-ids="${ids}">${NO.quizBox(ids)}</div>`)(Object.keys(Q.no).sort((a, b) => Q.no[b] - Q.no[a]).slice(0, 3)) : ''}
   <div class="row"><button class="btn ghost" data-a="again">Refaire le quiz</button>${pass && (V.from === 'plan' || V.from === 'home') && planNext() ? `<button class="btn" data-a="plannext">▶ ${planNext() === 'bilan' ? 'Faire le bilan' : 'Suite de la semaine'}</button>` : pass ? `<button class="btn" data-a="next">Leçon suivante</button>` : `<button class="btn" data-step="1">Réécouter</button>`}</div>`;
   el.onclick = e => {
     if (e.target.closest('[data-a=again]')) { Q = null; stepQuiz(l, el); }
@@ -1549,7 +1564,7 @@ function renderReview() {
     const total = Object.keys(S.cards).length;
     app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Répétition espacée : chaque carte revient juste avant que tu l’oublies.</p></div></header>
     <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
-    ${V.session && total ? `<div class="done-box"><b style="font-size:26px">Révisions faites</b>${due.length ? `Il en reste ${due.length} pour plus tard.` : 'Tout est à jour.'}</div><div class="row"><button class="btn" data-a="sessnext">▶ ${!vDone() && vPick() ? 'Ton verset du jour' : 'La suite de ta séance'}</button></div>` : ''}
+    ${V.session && total ? `<div class="done-box"><b style="font-size:26px">Révisions faites</b>${due.length ? `Il en reste ${due.length} pour plus tard.` : 'Tout est à jour.'}</div><div class="row"><button class="btn" data-a="sessnext">▶ ${window.NO && NO.todo() ? 'Tes notions à revoir' : !vDone() && vPick() ? 'Ton verset du jour' : 'La suite de ta séance'}</button></div>` : ''}
     <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? due.length ? `<b>Bravo</b>Il reste ${due.length} carte${due.length > 1 ? 's' : ''} pour aujourd’hui.` : '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b style="font-size:24px">Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
     ${total ? `<div class="row">${due.length ? '<button class="btn ghost" data-a="more">Continuer les révisions</button>' : '<button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button>'}</div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
     app.onclick = e => { if (e.target.closest('[data-a=sessnext]')) { sessNext('rev'); return; } if (e.target.closest('[data-a=more]')) { R = null; render(); return; } if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
@@ -1575,7 +1590,7 @@ function renderReview() {
     const b = e.target.closest('[data-g]');
     if (b) {
       const v = +b.dataset.g, n = MEM.grade(c0, v, today(), 1); S.cards[k] = n;
-      if (v === 1) R.list.push(k);
+      if (v === 1) R.list.push(k); if (v === 1 && !seen && md !== 'oreille' && window.NO) { const nid = NO.find(k, it.lesson); if (nid) NO.miss(nid); }
       save(); if (!seen) addXP(1); sfx(v === 1 ? 'ko' : 'ok'); R.i++; R.show = false; render(); scrollTo(0, 0);
     }
   };
@@ -1599,6 +1614,7 @@ let revDone = '';
 function sessNext(after) {
   if (after === 'rev') revDone = today(); if (after === 'vs') after = revDone === today() ? 'rev' : '';
   if (after !== 'rev' && dueCards().length) { R = null; V.session = true; setHash('reviser'); return; }
+  if (window.NO && NO.todo()) { if (V.view !== 'parcours' || V.lesson) setHash('parcours'); NO.open('sess'); return; }
   if (!vDone() && vPick()) { if (V.view !== 'parcours' || V.lesson) setHash('parcours'); openVerset(); return; }
   const id = planNext(); if (V.view !== 'parcours') setHash('parcours'); if (id) planGo(id, 'home'); else if (after !== 'rev') setHash('reviser');
 }
@@ -1616,6 +1632,7 @@ function renderProgress() {
     <a class="stat" href="#reviser"><b>${dueCards().length}</b><span>cartes à réviser aujourd’hui ›</span></a>
   </div>
   ${(() => { const q = quranPct(); return `<div class="quran"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>📖 Mots du Coran que tu reconnais</span><b>${q.pct} %</b></div><div class="bar" style="margin:8px 0 4px"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></div>${(() => { const v = MEM.readable(wKnown); return `<p style="margin:10px 0"><b>${v.n}</b> verset${v.n > 1 ? 's' : ''} du Coran dont tu connais tous les mots (sur ${v.t.toLocaleString('fr-FR')} versets courts).</p>`; })()}<p class="note" style="margin:0">Calculé sur les ${QWORDS.toLocaleString('fr-FR')} mots du Coran : chaque mot du vocabulaire que tu as validé compte autant de fois qu’il apparaît. Valide les 300 mots pour atteindre ${q.max} %.</p></div>`; })()}
+  ${window.NO ? NO.progress() : ''}
   <h2>Réglages</h2>
   <div class="uiset"><span>Taille de l’arabe :</span>${[[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']].map(([z, n]) => `<button data-arz="${z}" class="${UI.arz == z ? 'on' : ''}">${n}</button>`).join('')}</div>
   <div class="uiset"><span>Sons de réussite :</span><button data-snd="1" class="${UI.snd ? 'on' : ''}">Oui</button><button data-snd="0" class="${UI.snd ? '' : 'on'}">Non</button></div>
@@ -1704,9 +1721,10 @@ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || loc
     document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
     return navigator.serviceWorker.ready; }).then(r => r.active && r.active.postMessage('audio')).catch(() => {});
 } } catch (e) {}
-window.APPX = { wSens, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { itemMap, seqAll, xh: xHTML, arWords, markDay, fmtDays: n => inDays(n), inLesson: () => !!V.lesson, home: () => !V.lesson && !V.sec && V.view === 'parcours', wSens, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>
+<script src="notions.js"></script>
 </body>
 </html>
