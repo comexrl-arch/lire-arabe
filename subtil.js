@@ -7,7 +7,7 @@ window.SUBTIL = [
   ],
   "t": "Raḥmân et Raḥîm",
   "x": "<b>Ar-Raḥmân</b> ne se dit que d’Allah : Sa miséricorde embrasse toute chose. <b>Raḥîm</b> : celui dont la miséricorde est abondante ; le mot peut aussi se dire d’un autre, comme du Prophète ﷺ en 9:128.",
-  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine رحم",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine رحم. Al-ʿAskarî, Al-Furûq al-lughawiyya, dit aussi que Raḥmân est propre à Allah et plus fort",
   "v": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
   "r": "1:3",
   "vf": "Le Tout Miséricordieux, le Très Miséricordieux"
@@ -19,7 +19,7 @@ window.SUBTIL = [
   ],
   "t": "Khawf et khachya",
   "x": "<b>Khawf</b> : s’attendre à un mal, d’après un signe qui le laisse supposer ou qui le montre. <b>Khachya</b> : une peur mêlée de vénération, qui vient le plus souvent de ce que l’on sait de Celui que l’on craint. C’est pourquoi ce verset la réserve aux savants.",
-  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racines خوف et خشي",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racines خوف et خشي. Ibn al-Qayyim, Madârij as-Sâlikîn, définit aussi la khachya comme une crainte jointe à la connaissance",
   "v": "إِنَّمَا يَخْشَى ٱللَّهَ مِنْ عِبَادِهِ ٱلْعُلَمَٰٓؤُا۟",
   "r": "35:28",
   "vf": "Parmi Ses serviteurs, seuls les savants craignent Allah."
@@ -30,8 +30,8 @@ window.SUBTIL = [
    "عَام"
   ],
   "t": "Sana et ʿâm (année)",
-  "x": "Les deux veulent dire « année ». <b>Sana</b> s’emploie souvent pour une année de dureté ou de sécheresse, <b>ʿâm</b> pour une année d’aisance et d’abondance. Ce verset emploie les deux mots l’un après l’autre.",
-  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine عوم",
+  "x": "Les deux veulent dire « année ». <b>Sana</b> s’emploie souvent pour une année de dureté ou de sécheresse, <b>ʿâm</b> pour une année d’aisance et d’abondance. C’est l’avis d’Ar-Râghib. Al-ʿAskarî explique la nuance autrement : ʿâm marque le temps d’un événement (« l’année de l’Éléphant »), sana sert à compter les années.",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine عوم ; Al-ʿAskarî, Al-Furûq al-lughawiyya",
   "v": "أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا",
   "r": "29:14",
   "vf": "mille ans moins cinquante années"
@@ -54,8 +54,8 @@ window.SUBTIL = [
    "نَزَّلَ"
   ],
   "t": "Anzala et nazzala (faire descendre)",
-  "x": "<b>Nazzala</b> (avec chadda) se dit de ce qui descend par parties, une fois après l’autre. <b>Anzala</b> est général : il se dit de toute descente, en une fois ou non.",
-  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine نزل",
+  "x": "Les savants ont plusieurs avis. Az-Zamakhcharî : <b>nazzala</b> pour le Coran, descendu par parties, <b>anzala</b> pour la Torah et l’Évangile, descendus en une fois. Ar-Râghib : nazzala, par parties ; anzala, toute descente. Abou Ḥayyân : les deux ont le même sens.",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine نزل ; Az-Zamakhcharî et Abû Ḥayyân (Al-Baḥr al-muḥîṭ), cités par IslamOnline",
   "v": "نَزَّلَ عَلَيْكَ ٱلْكِتَٰبَ بِٱلْحَقِّ … وَأَنزَلَ ٱلتَّوْرَىٰةَ وَٱلْإِنجِيلَ",
   "r": "3:3",
   "vf": "Il a fait descendre sur toi le Livre avec la vérité … Et Il fit descendre la Thora et l’Évangile"
