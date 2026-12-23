@@ -78,7 +78,7 @@
       : `<div class="ovb earb"><p class="qq">Que dit ce verset ?</p><button class="earp" data-x="earp" aria-label="Réécouter">🎧</button><p class="note" id="earl" style="min-height:22px;margin:0"></p><p class="note" style="margin:0">Écoute, cherche le sens dans ta tête, puis vérifie.<br>${esc(nm)}</p><button class="btn" data-x="earshow">Voir le sens</button></div>`));
   }
   function earMark(ok) {
-    const r = ER.q[ER.i].join(':'), E = X.S.ear, c = E[r] || { b: 0 }, bis = ER.i >= ER.n; earStop(); sfx(ok ? 'ok' : 'tap');
+    const r = ER.q[ER.i].join(':'), E = X.S.ear = X.S.ear || {}, c = E[r] || { b: 0 }, bis = ER.i >= ER.n; earStop(); sfx(ok ? 'ok' : 'tap');
     if (!bis) { const b = ok ? Math.min((c.b || 0) + 1, 6) : 0; E[r] = { b, due: earD(ok ? EDAYS[b - 1] : 1), t: Date.now() }; if (ok) ER.ok++; else if (!ER.again.has(r)) { ER.again.add(r); ER.q.push(ER.q[ER.i]); } save(); }
     ER.i++; ER.show = 0; if (ER.i >= ER.q.length) { addXP(5); save(); } earRender(); if (ER.i < ER.q.length) earPlay();
   }
@@ -311,7 +311,7 @@
     e.preventDefault(); e.stopPropagation(); const a = x.dataset.x, j = +x.dataset.j;
     if (a === 'close') return closeOv();
     if (a === 'back') return ovBack();
-    if (a === 'earmy') { const S = X.S; S.my = S.my || {}; if (S.my[j]) delete S.my[j]; else S.my[j] = Date.now(); x.setAttribute('aria-pressed', !!S.my[j]); sfx('tap'); return save(); }
+    if (a === 'earmy') { const S = X.S; S.my = S.my || {}; if (S.my[j]) { delete S.my[j]; (S.myx = S.myx || {})[j] = Date.now(); } else S.my[j] = Date.now(); x.setAttribute('aria-pressed', !!S.my[j]); sfx('tap'); return save(); }
     if (a === 'eargo') { if (!earMine().length) return toast('Choisis au moins une sourate.'); return earStart(); }
     if (a === 'earset') return earChoose();
     if (a === 'earp') { closeQ(); return ER.tok && !ER.show ? earStop() : earPlay(); }

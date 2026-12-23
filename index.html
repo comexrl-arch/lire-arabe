@@ -401,12 +401,14 @@ function mergeS(a, b) {
   for (const k of keys(a.cards, b.cards)) { const x = a.cards?.[k], y = b.cards?.[k];
     o.cards[k] = !x ? y : !y ? x : ((x.t || 0) !== (y.t || 0) ? ((x.t || 0) > (y.t || 0) ? x : y) : (x.due >= y.due ? x : y)); }
   o.days = [...new Set([...(a.days || []), ...(b.days || [])])].sort();
-  o.my = Object.assign({}, a.my || {}, b.my || {});
+  o.my = {}; o.myx = {}; /* myx : quand une étoile a été retirée, pour qu'elle ne revienne pas de l'autre appareil */
+  for (const k of keys(a.myx, b.myx)) o.myx[k] = Math.max(a.myx?.[k] || 0, b.myx?.[k] || 0);
+  for (const k of keys(a.my, b.my)) { const m = Math.max(+a.my?.[k] || 0, +b.my?.[k] || 0); if (m > (o.myx[k] || 0)) o.my[k] = m; }
   o.xp = {}; for (const k of keys(a.xp, b.xp)) o.xp[k] = Math.max(a.xp?.[k] || 0, b.xp?.[k] || 0);
   o.plan = mergePlan(a.plan, b.plan); if (!o.plan) delete o.plan;
   o.wipe = Math.max(a.wipe || 0, b.wipe || 0);
   o.vs = {}; for (const k of keys(a.vs, b.vs)) { const x = a.vs?.[k], y = b.vs?.[k]; o.vs[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; }
-  o.ear = {}; for (const k of keys(a.ear, b.ear)) { const x = a.ear?.[k], y = b.ear?.[k]; o.ear[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; } if (!Object.keys(o.ear).length) delete o.ear;
+  o.ear = {}; for (const k of keys(a.ear, b.ear)) { const x = a.ear?.[k], y = b.ear?.[k]; o.ear[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; } if (!a.ear && !b.ear) delete o.ear;
   o.rd = {}; for (const k of keys(a.rd, b.rd)) { const x = a.rd?.[k], y = b.rd?.[k]; o.rd[k] = !x ? y : !y ? x : x[1] >= y[1] ? x : y; }
   return o;
 }
@@ -422,7 +424,7 @@ async function sync(force) {
       if (r.status === 404) SY.gist = null; else { if (!r.ok) throw r.status; const f = (await r.json()).files[GF]; if (f) { let t = f.content; if (f.truncated) t = await (await fetch(f.raw_url, { cache: 'no-store' })).text(); remote = JSON.parse(t); } } }
     if (remote && (S.wipe || 0) > (remote.wipe || 0)) remote = null;
     if (remote) { if ((remote.wipe || 0) > (S.wipe || 0)) S = { v: 1, lessons: {}, cards: {}, days: [], wipe: remote.wipe }; S = mergeS(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, vs: S.vs || {}, rd: S.rd || {}, ear: S.ear || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
+    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, myx: S.myx || {}, vs: S.vs || {}, rd: S.rd || {}, ear: S.ear || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0 }) } } });
     const w = await fetch(SY.gist ? GH + '/gists/' + SY.gist : GH + '/gists', { method: SY.gist ? 'PATCH' : 'POST', headers: H, body: SY.gist ? body : body.replace(/^\{/, '{"public":false,') });
     if (!w.ok) throw w.status; if (!SY.gist) SY.gist = (await w.json()).id;
     SY.last = Date.now(); SY.err = '';
@@ -1579,7 +1581,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-a=pgl]')) { V.pgl = !V.pgl; render(); return; }
   if (e.target.closest('[data-a=tj]')) { UI.tj = UI.tj ? 0 : 1; saveUI(); sfx('tap'); if (!TK.s) stopSura(); render(); return; }
   const ctb = e.target.closest('[data-ct]'); if (ctb) { V.ct = +ctb.dataset.ct; render(); return; }
-  const my = e.target.closest('[data-my]'); if (my) { S.my = S.my || {}; const k = my.dataset.my; if (S.my[k]) delete S.my[k]; else S.my[k] = Date.now(); save(); sfx('tap'); render(); return; }
+  const my = e.target.closest('[data-my]'); if (my) { S.my = S.my || {}; const k = my.dataset.my; if (S.my[k]) { delete S.my[k]; (S.myx = S.myx || {})[k] = Date.now(); } else S.my[k] = Date.now(); save(); sfx('tap'); render(); return; }
   if (e.target.closest('[data-a=coranlist]')) { stopSura(); go({ sura: null }); return; }
   const arz = e.target.closest('[data-arz]'); if (arz) { UI.arz = +arz.dataset.arz; saveUI(); render(); return; }
   if (e.target.closest('[data-a=ropt]')) { V.ropt = !V.ropt; render(); return; }
