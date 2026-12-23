@@ -118,6 +118,10 @@ header.top:has(.back){padding-top:calc(8px + env(safe-area-inset-top));padding-b
 .pggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}.pggrid button{min-height:44px;border-radius:8px;border:1px solid var(--gold2,var(--line));background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:4px}.pggrid .on{border:2px solid var(--gold,#d6a84b);font-weight:700}
 .basm{font-family:'Th Amiri','HW Naskh',serif;font-size:calc(26px * var(--arz,1));line-height:2;margin:0 0 10px;color:var(--ink)}
 .vtr details{margin-top:4px;font-style:normal}.vtr summary{cursor:pointer;font-weight:600;list-style:none;padding:6px 0;color:light-dark(#1f5d50,#8fd3bf)}.vtr summary::-webkit-details-marker{display:none}.vtr details p{margin:2px 0 6px;font-size:15px;line-height:1.5;color:var(--ink)}
+.vs.rec{background:color-mix(in srgb,var(--gold,#d6a84b) 20%,transparent);border-radius:10px;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold,#d6a84b) 45%,transparent)}
+#tkb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));z-index:6;width:min(480px,calc(100vw - 16px));box-sizing:border-box;display:flex;align-items:center;gap:2px;padding:6px 6px 6px 14px;border-radius:12px;background:var(--card);color:var(--ink);border:1.5px solid var(--gold,#d6a84b);box-shadow:0 8px 30px rgb(0 0 0/.28)}
+#tkb .tkt{flex:1;min-width:0;line-height:1.2}#tkb b,#tkb small{display:block;white-space:nowrap}#tkb small{color:var(--mut);font-size:13px}#tkb button{flex:0 0 46px;height:48px;border:0;border-radius:10px;background:none;color:var(--ink);display:grid;place-items:center;padding:0}
+#tkb [data-tk=play]{background:var(--gold,#d6a84b);color:#1c1405}#tkb [aria-pressed=true]{background:color-mix(in srgb,var(--gold,#d6a84b) 30%,transparent)}body.qopen #tkb,body.ovl-open #tkb{display:none}body.tkon #app{padding-bottom:170px}
 .vs.hit{background:color-mix(in srgb,var(--gold,#d6a84b) 20%,transparent);border-radius:10px}
 /* Quiz : tout tient sur un écran, la réponse et « Suivant » arrivent en bas */
 body.quiz nav.tabs{display:none}body.quiz .steps,body.quiz header.top::after{display:none}body.quiz header.top{margin-bottom:12px}body.quiz #body>*,body.quiz .q{animation:none}body.quiz .q h2{font-size:20px;margin:8px 0 10px}body.quiz .q .bar{margin:4px 0 8px}
@@ -479,7 +483,7 @@ function showWord(el) {
 }
 document.addEventListener('click', e => {
   const w = e.target.closest('.wd'); if (w) { e.stopPropagation(); e.preventDefault(); showWord(w); return; }
-  const qw = e.target.closest('[data-qw]'); if (qw) { e.stopPropagation(); e.preventDefault(); stopSura(); const op = $('#wpop.qcard'); if (op && op.dataset.k === qw.dataset.qw) { closeQ(); return; } if ($('#wpop')) $('#wpop').remove(); showQWord(qw); return; }
+  const qw = e.target.closest('[data-qw]'); if (qw) { e.stopPropagation(); e.preventDefault(); if (TK.s) TK.el.pause(); else stopSura(); const op = $('#wpop.qcard'); if (op && op.dataset.k === qw.dataset.qw) { closeQ(); return; } if ($('#wpop')) $('#wpop').remove(); showQWord(qw); return; }
   const qc = e.target.closest('#wpop.qcard'); if (qc) { e.stopPropagation(); const ag = e.target.closest('[data-again]'); if (ag) { const el = document.querySelector(`[data-qw="${qc.dataset.k}"]`); const [s, a, w] = qc.dataset.k.split(':').map(Number); playFiles([audf(s, a, w)]).catch(() => speak(qvs(s, a)[0][w - 1][0])); return; } if (e.target.closest('.x')) closeQ(); return; }
   if ($('#wpop.qcard')) return;
   if ($('#wpop')) $('#wpop').remove();
@@ -779,6 +783,7 @@ function syncAuto() {
   if (ch) save();
 }
 function render() {
+  if (TK.s && !(V.sura === TK.s && V.sec === 'coran' && !V.lesson && V.view === 'parcours')) tkStop();
   syncAuto(); closeQ();
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === V.view && !V.lesson));
   const d = dueCards().length, b = $('#due'); b.textContent = d; b.classList.toggle('hide', !d);
@@ -942,14 +947,20 @@ function ficheHTML(s, F) {
   <p class="note">Thème, plan et idée : résumés écrits pour l’appli. Explication des versets : <i>Al-Mukhtasar fi Tafsir al-Quran</i> (Markaz Tafsir), traduction française, QuranEnc.com. Traduction : Muhammad Hamidullah.</p>`;
 }
 function openSura(s, a) { const P = pagesOf(s); go({ sura: s, pg: pageAt(s, a || lastAt(s)), pgl: false, qf: '' }); if (a && P.length + a > 2) V.hit = a; hitVerse(); }
-function hitVerse() { const a = V.hit, b = a && document.querySelector(`.mushaf [data-qv="${a}"]`); if (!b) return; V.hit = 0; const v = b.closest('.vs'); v.classList.add('hit'); setTimeout(() => v.scrollIntoView({ block: 'center' }), 60); setTimeout(() => v.classList.remove('hit'), 2600); }
-function goPage(p) { stopSura(); V.pg = p; V.pgl = false; closeQ(); render(); window.scrollTo(0, 0); }
+/* Amène au verset cherché ; relancé si la page se redessine juste après (explications chargées) */
+function hitVerse() {
+  if (V.hit) { V.hitA = V.hit; V.hitT = Date.now(); V.hit = 0; } if (!V.hitA || Date.now() - V.hitT > 2600) return;
+  const f = () => { const b = document.querySelector(`.mushaf [data-qv="${V.hitA}"]`); return b && b.closest('.vs'); }, v = f(); if (!v) { V.hit = V.hitA; return; }
+  v.classList.add('hit'); /* deux passes : la mise en page finit de se poser juste après l'affichage */ [60, 260].forEach(w => setTimeout(() => { const v = f(); if (!v) return; const r = v.getBoundingClientRect(), H = innerHeight; scrollBy(0, r.top - (r.height > H * .6 ? 90 : (H - r.height) / 2)); }, w)); setTimeout(() => document.querySelectorAll('.vs.hit').forEach(x => x.classList.remove('hit')), 2600);
+}
+function goPage(p) { if (TK.s && !TK.el.paused) { tkMove(pagesOf(V.sura)[p][0] - TK.a); window.scrollTo(0, 0); return; } stopSura(); V.pg = p; V.pgl = false; closeQ(); render(); window.scrollTo(0, 0); }
 function renderSura() {
   const s = V.sura, nm = QD.names[s] || ['', ''], top = p => `<header class="top secHead"><div class="in"><button class="back" data-a="coranlist">${I.back} Lire le Coran</button><h1>${esc(nm[0])}</h1><p>${esc(nm[1])} · ${p}</p></div></header>`;
   if (!SX[s] && !(SX[s] === null && QS(s))) {
     loadSura(s).catch(() => { SX[s] = null; }).then(() => { if (V.sura === s && !V.lesson && V.sec === 'coran' && V.view === 'parcours') { const y = scrollY; render(); scrollTo(0, y); hitVerse(); } });
     if (!QS(s)) { app.innerHTML = `<div class="sec-coran">${top(NB(s) + ' versets')}${SX[s] === null ? `<div class="soon">${NOSURA}<br><button class="btn" data-sura="${s}" style="margin-top:14px">Réessayer</button></div>` : '<div class="soon">Ouverture de la sourate…</div>'}</div>`; return; }
   }
+  if (!onClaude) { tkLoad().catch(() => {}); tkReady(s); if (TK.s) setTimeout(() => { if (TK.s) { tkShow(0); tkUI(); } }); }
   const st = suraStats(s), gm = UI.gm ?? 1, P = pagesOf(s), long = P.length > 1, pg = Math.min(V.pg || 0, P.length - 1), [x0, y0] = P[pg], Z = QS(s), lesson = suraLesson(s), X = SX[s] || {}, tj = UI.tj && X.tj, taf = X.taf || (window.TAFSIR || {})[s] || [];
   if (long && (S.rd?.[s] || [])[0] !== x0) { S.rd = S.rd || {}; S.rd[s] = [x0, Date.now()]; save(); }
   const F = window.FICHES && FICHES[s], fv = F && FV.s === s ? FV.on : 0;
@@ -960,14 +971,14 @@ function renderSura() {
   app.innerHTML = `<div class="sec-coran${tj ? ' tj' : ''}">${top(`${st.pct} % des mots connus${st.g ? ', ' + st.g + ' en cours' : ''}`)}
   ${tabs}${pbar}
   <div class="rbar"><button class="btn" data-a="playsura">${I.spk} Écouter</button>${lesson.items.length ? `<button class="btn ghost" data-open="${lesson.id}">${long ? 'Mots' : 'Ses mots'} (${lesson.items.length + lesson.rest})</button>` : ''}<button class="btn ghost tjb" data-a="tj" aria-pressed="${!!UI.tj}">Tajwid</button><button class="btn ghost aa" data-a="ropt" aria-expanded="${!!V.ropt}" aria-label="Réglages de lecture">Aa</button></div>
-  ${V.ropt ? `<div class="fcard ropt"><b>Sens sous les mots</b><div class="uiset">${[[2, 'Tous'], [1, 'Mots à apprendre'], [0, 'Aucun']].map(([v, n]) => `<button data-gm="${v}" class="${gm == v ? 'on' : ''}">${n}</button>`).join('')}</div>
+  ${V.ropt ? `<div class="fcard ropt">${onClaude ? '' : `<b>Récitation</b><div class="uiset">${[['tur', 'Al-Turki'], ['mot', 'Mot à mot']].map(([v, n]) => `<button data-rec="${v}" class="${(UI.rec || 'tur') === v ? 'on' : ''}">${n}</button>`).join('')}</div>`}<b>Sens sous les mots</b><div class="uiset">${[[2, 'Tous'], [1, 'Mots à apprendre'], [0, 'Aucun']].map(([v, n]) => `<button data-gm="${v}" class="${gm == v ? 'on' : ''}">${n}</button>`).join('')}</div>
   <b>Taille de l’arabe</b><div class="uiset">${[[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']].map(([z, n]) => `<button data-arz="${z}" class="${UI.arz == z ? 'on' : ''}">${n}</button>`).join('')}</div>
   <b>${tj ? 'Trait' : 'Couleur'} sous les mots</b><div class="legend" style="margin:8px 0"><span><i style="background:#15803d"></i>connu</span><span><i style="background:#d97706"></i>en cours</span><span><i style="background:#94a3b8"></i>pas encore</span></div>
   <p class="note" style="margin:0">Touche un mot pour son sens et sa voix. Touche le numéro d’un verset pour l’écouter.</p></div>` : ''}
   ${tj ? tjLegend() : ''}
   <div class="mushaf" lang="ar">${x0 === 1 && s !== 1 && s !== 9 ? '<div class="basm">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>' : ''}${Z.slice(x0 - 1, y0).map(([ws, trd], i) => { const a = x0 + i; return `<span class="vs">${ws.map((w, wi) => { const k = lemSt(w[2], w[0]); return `<button class="qw ${k}" data-qw="${s}:${a}:${wi + 1}"><span class="w">${tj ? tjHTML(w[0], X.tj[a - 1][wi]) : wqm(w[0])}</span>${gloss(w, k)}</button>`; }).join('')}<button class="vnum" data-qv="${a}">${a}</button></span><div class="vtr">${a}. ${esc(trd)}${taf[a - 1] ? `<details><summary>💡 Expliquer</summary><p>${esc(taf[a - 1])}</p></details>` : ''}</div>`; }).join('')}</div>
   ${long ? (pg < P.length - 1 ? `<button class="btn" data-pg="${pg + 1}" style="width:100%;margin-top:14px">Suite : ${pgName(P[pg + 1])} ▶</button>` : '<p class="note" style="text-align:center;margin-top:14px">Fin de la sourate.</p>') : ''}
-  <p class="note" style="margin-top:12px">Traduction : Muhammad Hamidullah (révisée). Explications : <i>Al-Mukhtasar</i>, QuranEnc.com. Analyse des mots : Quranic Arabic Corpus. Récitation mot à mot${tj ? ' et tajwid' : ''} : Quran.com. Le sens de chaque mot est écrit pour l’appli.</p></div>`;
+  <p class="note" style="margin-top:12px">Traduction : Muhammad Hamidullah (révisée). Explications : <i>Al-Mukhtasar</i>, QuranEnc.com. Analyse des mots : Quranic Arabic Corpus. ${onClaude ? '' : 'Récitation : Abdulaziz Al-Turki, diffusée par MP3Quran.net. '}Mot à mot${tj ? ' et tajwid' : ''} : Quran.com. Le sens de chaque mot est écrit pour l’appli.</p></div>`;
 }
 function closeQ() { const q = document.querySelector('#wpop.qcard'); if (q) q.remove(); document.body.classList.remove('qopen'); document.querySelectorAll('.qw.sel').forEach(x => x.classList.remove('sel')); }
 function showQWord(el) {
@@ -991,9 +1002,73 @@ function showQWord(el) {
   requestAnimationFrame(() => { const sc = el.closest('#ovl') || window, r = el.getBoundingClientRect(), top = p.getBoundingClientRect().top; if (r.bottom > top - 12) sc.scrollBy({ top: r.bottom - top + 24, behavior: 'smooth' }); else if (r.top < 70) sc.scrollBy({ top: r.top - 90, behavior: 'smooth' }); });
   playFiles([audf(s, a, w)]).catch(() => speak(W[0])).finally(() => el.classList.remove('play'));
 }
-const playBtn = on => { const b = document.querySelector('[data-a=playsura]'); if (b) b.innerHTML = on ? '⏸ Arrêter' : I.spk + ' Écouter'; };
-function stopSura() { if (!playSura.tok) return; playSura.tok = null; try { curAudio && curAudio.pause(); } catch (e) {} document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play')); playBtn(0); }
+const playBtn = on => { const b = document.querySelector('[data-a=playsura]'); if (b) b.innerHTML = on === 2 ? '⏸ Pause' : on ? '⏸ Arrêter' : I.spk + ' Écouter'; };
+function stopSura() { tkStop(); if (!playSura.tok) return; playSura.tok = null; try { curAudio && curAudio.pause(); } catch (e) {} document.querySelectorAll('.qw.play').forEach(x => x.classList.remove('play')); playBtn(0); }
+/* Récitation suivie d'Abdulaziz Al-Turki : un fichier par sourate, le texte suit verset par verset */
+const TKU = s => 'https://cdn.mp3quran.net/audio/abdulaziz-turki/r1/' + pad(s) + '.mp3', TKC = 'lire-arabe-turki-1';
+const TK = { el: null, s: 0, a: 0, to: 0, rep: 0, at: 0, wait: 0, hold: 0, blob: {}, h: 0 };
+const tkUse = () => !onClaude && UI.rec !== 'mot';
+const tkLoad = () => window.TURKI ? Promise.resolve() : TK.ld || (TK.ld = addJs('coran/turki.js').finally(() => { TK.ld = null; }));
+const TKI = { prev: '<path d="M7 5v14M19 5l-9 7 9 7z"/>', next: '<path d="M17 5v14M5 5l9 7-9 7z"/>', play: '<path d="M8 5l11 7-11 7z"/>', pause: '<path d="M8 5v14M16 5v14" stroke-width="4"/>', rep: '<path d="M4 11a7 7 0 0 1 12-5l3 3M19 4v5h-5M20 13a7 7 0 0 1-12 5l-3-3M5 20v-5h5" fill="none"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+const tkI = k => `<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TKI[k]}</svg>`;
+function tkEl() {
+  if (TK.el) return TK.el; const el = TK.el = new Audio(); el.preload = 'auto';
+  el.addEventListener('loadedmetadata', () => { if (TK.s && Math.abs(el.currentTime - TK.at) > .3) el.currentTime = TK.at; });
+  ['play', 'pause', 'playing', 'waiting', 'seeked'].forEach(n => el.addEventListener(n, tkUI)); el.addEventListener('timeupdate', tkTick);
+  el.addEventListener('ended', () => { if (!TK.s) return; if (TK.rep) { tkSeek(TK.a); el.play().catch(() => {}); return; } if (!TK.to) tkKeep(TK.s); tkStop(); });
+  el.addEventListener('error', () => { if (TK.s) tkFail(); });
+  if (navigator.mediaSession) { const m = navigator.mediaSession, h = (k, f) => { try { m.setActionHandler(k, f); } catch (e) {} }; h('play', () => tkToggle()); h('pause', () => tkToggle()); h('nexttrack', () => tkMove(1)); h('previoustrack', () => tkMove(-1)); }
+  return el;
+}
+/* Sans internet, on garde le mot à mot, qui est déjà sur l'appareil */
+function tkFail() { const { s, a, to } = TK; tkStop(); if (V.sura !== s) return; toast('La récitation d’Al-Turki demande internet. Je continue mot à mot.', 4500); playWords(a || 1, to); }
+/* Une sourate courte écoutée jusqu'au bout reste sur l'appareil */
+async function tkKeep(s) { if (TK.blob[s] || TURKI[s][TURKI[s].length - 1] > 480) return; try { const c = await caches.open(TKC), k = 'turki/' + pad(s) + '.mp3'; if (await c.match(k)) return; const r = await fetch(TKU(s)); if (r.ok) await c.put(k, r); } catch (e) {} }
+async function tkReady(s) { if (TK.blob[s]) return; try { const r = await (await caches.open(TKC)).match('turki/' + pad(s) + '.mp3'); if (r) TK.blob[s] = URL.createObjectURL(await r.blob()); } catch (e) {} }
+function tkSeek(a) { const el = TK.el; TK.a = a; TK.at = a === 1 ? 0 : TURKI[TK.s][a - 1]; TK.wait = 1; try { el.currentTime = TK.at; } catch (e) {} tkShow(1); }
+function tkPlay(from, to) {
+  const s = V.sura, el = tkEl(), nw = TK.s !== s, u = TK.blob[s] || TKU(s);
+  TK.s = s; TK.to = to; TK.hold = 0; TK.rep = nw ? 0 : TK.rep; if (nw || el.dataset.s !== '' + s || el.error) { el.src = u; el.dataset.s = s; }
+  curAudio = el; tkSeek(from); el.play().catch(e => { if (e.name === 'NotAllowedError') tkUI(); });
+  if (navigator.mediaSession && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: 'Sourate ' + (QD.names[s] || [s])[0], artist: 'Abdulaziz Al-Turki', album: 'Lire l’arabe', artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
+  clearInterval(TK.h); TK.h = setInterval(tkTick, 120); tkUI();
+}
+function tkStop() { if (!TK.s) return; TK.s = 0; TK.rep = 0; clearInterval(TK.h); try { TK.el.pause(); } catch (e) {} document.querySelectorAll('.vs.rec').forEach(x => x.classList.remove('rec')); tkUI(); }
+function tkToggle() { if (!TK.s) return; const el = TK.el; TK.hold = 0; if (el.paused) { closeQ(); curAudio = el; el.play().catch(() => {}); tkShow(1); } else el.pause(); }
+function tkMove(d) { const n = TURKI[TK.s].length, a = Math.max(1, Math.min(n, TK.a + d)); TK.to = 0; TK.hold = 0; closeQ(); tkSeek(a); curAudio = TK.el; TK.el.play().catch(() => {}); }
+function tkTick() {
+  if (!TK.s) return; const el = TK.el, t = el.currentTime, T = TURKI[TK.s];
+  if (TK.wait) { if (el.readyState < 1 || el.seeking || Math.abs(t - TK.at) > 1.5) return; TK.wait = 0; }
+  if (el.paused) return; let a = TK.a; while (a < T.length && T[a] <= t + .05) a++;
+  if (a > TK.a) { if (TK.rep) { tkSeek(TK.a); return; } if (TK.to && a > TK.to) { tkStop(); return; } TK.a = a; tkShow(1); } else tkShow(0);
+}
+/* Le verset récité est éclairé et reste à l'écran ; si on fait défiler soi-même, l'écran ne bouge plus pendant 6 secondes */
+function tkShow(nw) {
+  const { s, a } = TK; if (V.sura !== s) return; if (!(FV.on && FV.s === s) && pageAt(s, a) !== (V.pg || 0)) { V.pg = pageAt(s, a); V.pgl = false; render(); nw = 1; setTimeout(() => { if (TK.s === s) tkShow(1); }, 280); }
+  const b = document.querySelector(`.mushaf [data-qv="${a}"]`), v = b && b.closest('.vs');
+  if (v && !v.classList.contains('rec')) { document.querySelectorAll('.vs.rec').forEach(x => x.classList.remove('rec')); v.classList.add('rec'); }
+  if (nw) tkUI(); if (!v || V.ropt || V.pgl || Date.now() < TK.hold) return;
+  const r = v.getBoundingClientRect(), H = innerHeight, big = r.height > H * .5; if (!nw && !big) return;
+  const T = TURKI[s], f = big ? Math.max(0, Math.min(1, (TK.el.currentTime - T[a - 1]) / ((T[a] || TK.el.duration || T[a - 1] + 60) - T[a - 1]))) : .5, d = r.top + f * r.height - H * .4;
+  if (nw || Math.abs(d) > H * .16) scrollBy({ top: d, behavior: calm() ? 'auto' : 'smooth' });
+}
+document.addEventListener('click', e => { if (TK.s && e.target.closest('.mushaf summary')) TK.hold = Date.now() + 20000; });
+['touchmove', 'wheel'].forEach(n => addEventListener(n, () => { if (TK.s) TK.hold = Date.now() + 6000; }, { passive: true }));
+function tkUI() {
+  let p = $('#tkb'); document.body.classList.toggle('tkon', !!TK.s); if (!TK.s) { if (p) p.remove(); if (!playSura.tok) playBtn(0); return; }
+  if (!p) { p = document.createElement('div'); p.id = 'tkb'; p.setAttribute('role', 'group'); p.setAttribute('aria-label', 'Récitation'); p.innerHTML = `<div class="tkt"><b></b><small></small></div><button data-tk="prev" aria-label="Verset précédent">${tkI('prev')}</button><button data-tk="play"></button><button data-tk="next" aria-label="Verset suivant">${tkI('next')}</button><button data-tk="rep" aria-label="Répéter ce verset">${tkI('rep')}</button><button data-tk="x" aria-label="Fermer la récitation">${tkI('x')}</button>`; document.body.appendChild(p); }
+  const el = TK.el, on = !el.paused, ld = on && el.readyState < 3; p.querySelector('b').textContent = 'Verset ' + TK.a; p.querySelector('small').textContent = ld ? 'Chargement…' : TK.rep ? 'En boucle' : 'Al-Turki';
+  const b = p.querySelector('[data-tk=play]'); if (b.dataset.on !== '' + on) { b.dataset.on = on; b.innerHTML = tkI(on ? 'pause' : 'play'); b.setAttribute('aria-label', on ? 'Pause' : 'Reprendre'); }
+  p.querySelector('[data-tk=rep]').setAttribute('aria-pressed', !!TK.rep); playBtn(on ? 2 : 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-tk]'); if (!b || !TK.s) return; const k = b.dataset.tk; if (k === 'play') tkToggle(); else if (k === 'x') tkStop(); else if (k === 'rep') { TK.rep = TK.rep ? 0 : 1; TK.to = 0; tkUI(); if (TK.rep) toast('Le verset ' + TK.a + ' se répète.'); } else tkMove(k === 'next' ? 1 : -1); });
 async function playSura(from = 1, to = 0) {
+  if (!tkUse()) return playWords(from, to); if (playSura.tok) stopSura();
+  if (!window.TURKI) { try { await tkLoad(); } catch (e) { return playWords(from, to); } }
+  if (navigator.onLine === false && !TK.blob[V.sura]) { toast('La récitation d’Al-Turki demande internet. Je lis mot à mot.', 4500); return playWords(from, to); }
+  const P = pagesOf(V.sura)[V.pg || 0] || [1, 1]; tkPlay(Math.max(from, FV.on && FV.s === V.sura ? 1 : P[0]), to);
+}
+async function playWords(from = 1, to = 0) {
   stopSura(); const s = V.sura, P = pagesOf(s)[V.pg || 0] || [1, NB(s)], stop = playSura.tok = {}, Z = QS(s), L = []; playBtn(1);
   for (let a = Math.max(from, P[0]); a <= (to || P[1]); a++) for (let w = 1; w <= Z[a - 1][0].length; w++) L.push([a, w]);
   for (let i = 0; i < L.length; i++) {
@@ -1499,15 +1574,16 @@ document.addEventListener('click', e => {
   const sura0 = e.target.closest('[data-sura]'); if (sura0) { const k = +sura0.dataset.sura; if (SX[k] === null) delete SX[k]; openSura(k, +sura0.dataset.sv || 0); return; }
   const pgb = e.target.closest('[data-pg]'); if (pgb) { goPage(+pgb.dataset.pg); return; }
   if (e.target.closest('[data-a=pgl]')) { V.pgl = !V.pgl; render(); return; }
-  if (e.target.closest('[data-a=tj]')) { UI.tj = UI.tj ? 0 : 1; saveUI(); sfx('tap'); stopSura(); render(); return; }
+  if (e.target.closest('[data-a=tj]')) { UI.tj = UI.tj ? 0 : 1; saveUI(); sfx('tap'); if (!TK.s) stopSura(); render(); return; }
   const ctb = e.target.closest('[data-ct]'); if (ctb) { V.ct = +ctb.dataset.ct; render(); return; }
   const my = e.target.closest('[data-my]'); if (my) { S.my = S.my || {}; const k = my.dataset.my; if (S.my[k]) delete S.my[k]; else S.my[k] = Date.now(); save(); sfx('tap'); render(); return; }
   if (e.target.closest('[data-a=coranlist]')) { stopSura(); go({ sura: null }); return; }
   const arz = e.target.closest('[data-arz]'); if (arz) { UI.arz = +arz.dataset.arz; saveUI(); render(); return; }
   if (e.target.closest('[data-a=ropt]')) { V.ropt = !V.ropt; render(); return; }
+  const rcb = e.target.closest('[data-rec]'); if (rcb) { stopSura(); UI.rec = rcb.dataset.rec; saveUI(); render(); return; }
   const gmb = e.target.closest('[data-gm]'); if (gmb) { UI.gm = +gmb.dataset.gm; saveUI(); render(); return; }
-  if (e.target.closest('[data-a=playsura]')) { if (playSura.tok) stopSura(); else playSura(1); return; }
-  const fvb = e.target.closest('[data-fv]'); if (fvb) { playSura.tok = null; FV = { s: V.sura, on: +fvb.dataset.fv, b: -1 }; render(); scrollTo(0, 0); return; }
+  if (e.target.closest('[data-a=playsura]')) { if (TK.s) tkToggle(); else if (playSura.tok) stopSura(); else playSura(1); return; }
+  const fvb = e.target.closest('[data-fv]'); if (fvb) { stopSura(); FV = { s: V.sura, on: +fvb.dataset.fv, b: -1 }; render(); scrollTo(0, 0); return; }
   const fbb = e.target.closest('[data-fb]'); if (fbb) { const i = +fbb.dataset.fb; FV.b = FV.b === i ? -1 : i; render(); const el = document.querySelectorAll('.fplan li')[i]; el && el.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
   const qv = e.target.closest('[data-qv]'); if (qv) { const a = +qv.dataset.qv; playSura(a, FV.on && FV.s === V.sura ? a : 0); return; }
   const vl = e.target.closest('.daily li[data-a]'); if (vl) { if (vl.dataset.a === 'vday') openVerset(); else { R = null; V.session = true; setHash('reviser'); } return; }
