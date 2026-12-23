@@ -1,11 +1,99 @@
-/* Subtilités : la différence entre des mots proches du Coran, en une minute chacune. */
+/* Subtilités : chaque explication résume la source citée (src) ; versets : Hamidullah révisé. Construit par outils-verif/textes.js */
 window.SUBTIL = [
-  { a: ['رَحْمَٰن', 'رَحِيم'], t: 'Raḥmân et Raḥîm', x: 'Les deux viennent de رحم (miséricorde). <b>Ar-Raḥmân</b> : une miséricorde immense qui touche toute la création, croyants et non-croyants. <b>Ar-Raḥîm</b> : une miséricorde constante, qui accompagne surtout les croyants.', v: 'ٱلرَّحْمَٰنِ ٱلرَّحِيمِ', vr: 'Al-Fâtiha 1:3', vf: 'le Tout Miséricordieux, le Très Miséricordieux' },
-  { a: ['خَوْف', 'خَشْيَة'], t: 'Khawf et khachya', x: '<b>Khawf</b> : la peur d’un danger, même chez quelqu’un de faible. <b>Khachya</b> : une crainte pleine de respect, qui vient de la connaissance de la grandeur de celui qu’on craint. C’est pourquoi le Coran dit que ce sont les savants qui ont la khachya.', v: 'إِنَّمَا يَخْشَى ٱللَّهَ مِنْ عِبَادِهِ ٱلْعُلَمَٰٓؤُا۟', vr: 'Fâtir 35:28', vf: 'Parmi Ses serviteurs, seuls les savants craignent Allah' },
-  { a: ['سَنَة', 'عَام'], t: 'Sana et ʿâm (année)', x: 'Les deux veulent dire « année ». Beaucoup de savants remarquent que <b>sana</b> est souvent employé pour des années dures, et <b>ʿâm</b> pour des années de soulagement. Dans l’histoire de Noé : 950 ans de lutte (sana), les 50 restants (ʿâm).', v: 'أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا', vr: 'Al-ʿAnkabût 29:14', vf: 'mille ans moins cinquante années' },
-  { a: ['إِيَّاكَ نَعْبُدُ', 'نَعْبُدُكَ'], t: 'L’ordre des mots : « Toi seul »', x: '« Nous T’adorons » se dirait نَعْبُدُكَ. En mettant <b>إِيَّاكَ</b> (Toi) en premier, le sens devient <b>exclusif</b> : c’est Toi, et personne d’autre, que nous adorons. En arabe, ce qui est placé en tête est mis en valeur.', v: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ', vr: 'Al-Fâtiha 1:5', vf: 'C’est Toi seul que nous adorons, et Toi seul dont nous implorons le secours' },
-  { a: ['أَنزَلَ', 'نَزَّلَ'], t: 'Anzala et nazzala (faire descendre)', x: '<b>Anzala</b> : faire descendre en une fois. <b>Nazzala</b> (avec chadda) : faire descendre peu à peu, par étapes. Le Coran est descendu progressivement sur 23 ans (nazzala) ; la Torah et l’Évangile sont décrits avec anzala.', v: 'نَزَّلَ عَلَيْكَ ٱلْكِتَٰبَ بِٱلْحَقِّ … وَأَنزَلَ ٱلتَّوْرَىٰةَ وَٱلْإِنجِيلَ', vr: 'Âl ʿImrân 3:3', vf: 'Il a fait descendre sur toi le Livre avec la vérité… et Il fit descendre la Torah et l’Évangile' },
-  { a: ['غَيْث', 'مَطَر'], t: 'Ghayth et maṭar (pluie)', x: '<b>Ghayth</b> : la pluie qui secourt, attendue après la sécheresse ; un bienfait. <b>Maṭar</b> : dans le Coran, ce mot sert souvent pour une « pluie » de châtiment (pierres sur le peuple de Loth).', v: 'وَهُوَ ٱلَّذِى يُنَزِّلُ ٱلْغَيْثَ مِنۢ بَعْدِ مَا قَنَطُوا۟', vr: 'Ach-Choûrâ 42:28', vf: 'C’est Lui qui fait descendre la pluie après qu’on a désespéré' },
-  { a: ['بَشَر', 'إِنسَٰن'], t: 'Bachar et insân (l’être humain)', x: '<b>Bachar</b> (de bachara, la peau) : l’homme vu de l’extérieur, son corps, sa nature humaine. <b>Insân</b> : l’homme avec son esprit, ses sentiments, sa faiblesse et son oubli. Le Prophète dit : « Je ne suis qu’un bachar comme vous. »', v: 'قُلْ إِنَّمَآ أَنَا۠ بَشَرٌ مِّثْلُكُمْ', vr: 'Al-Kahf 18:110', vf: 'Dis : Je suis en fait un être humain comme vous' },
-  { a: ['قَلْب', 'فُؤَاد'], t: 'Qalb et fou’âd (le cœur)', x: '<b>Qalb</b> : le cœur qui comprend, croit et change (de qalaba, tourner). <b>Fou’âd</b> : le cœur quand il brûle d’émotion, inquiet ou bouleversé. Le cœur de la mère de Moïse devint « vide » (fou’âd) d’angoisse.', v: 'وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَٰرِغًا', vr: 'Al-Qasas 28:10', vf: 'Le cœur de la mère de Moïse devint vide' }
+ {
+  "a": [
+   "رَحْمَٰن",
+   "رَحِيم"
+  ],
+  "t": "Raḥmân et Raḥîm",
+  "x": "<b>Ar-Raḥmân</b> ne se dit que d’Allah : Sa miséricorde embrasse toute chose. <b>Raḥîm</b> : celui dont la miséricorde est abondante ; le mot peut aussi se dire d’un autre, comme du Prophète ﷺ en 9:128.",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine رحم",
+  "v": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+  "r": "1:3",
+  "vf": "Le Tout Miséricordieux, le Très Miséricordieux"
+ },
+ {
+  "a": [
+   "خَوْف",
+   "خَشْيَة"
+  ],
+  "t": "Khawf et khachya",
+  "x": "<b>Khawf</b> : s’attendre à un mal, d’après un signe qui le laisse supposer ou qui le montre. <b>Khachya</b> : une peur mêlée de vénération, qui vient le plus souvent de ce que l’on sait de Celui que l’on craint. C’est pourquoi ce verset la réserve aux savants.",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racines خوف et خشي",
+  "v": "إِنَّمَا يَخْشَى ٱللَّهَ مِنْ عِبَادِهِ ٱلْعُلَمَٰٓؤُا۟",
+  "r": "35:28",
+  "vf": "Parmi Ses serviteurs, seuls les savants craignent Allah."
+ },
+ {
+  "a": [
+   "سَنَة",
+   "عَام"
+  ],
+  "t": "Sana et ʿâm (année)",
+  "x": "Les deux veulent dire « année ». <b>Sana</b> s’emploie souvent pour une année de dureté ou de sécheresse, <b>ʿâm</b> pour une année d’aisance et d’abondance. Ce verset emploie les deux mots l’un après l’autre.",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine عوم",
+  "v": "أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا",
+  "r": "29:14",
+  "vf": "mille ans moins cinquante années"
+ },
+ {
+  "a": [
+   "إِيَّاكَ نَعْبُدُ",
+   "نَعْبُدُكَ"
+  ],
+  "t": "L’ordre des mots : « Toi seul »",
+  "x": "« Nous T’adorons » se dirait <span lang=\"ar\">نَعْبُدُكَ</span>. Ici <b>إِيَّاكَ</b> (Toi) est placé en premier, et répété, pour marquer l’importance et l’<b>exclusivité</b> : nous n’adorons que Toi.",
+  "src": "Ibn Kathîr, Tafsîr, sourate 1, verset 5",
+  "v": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+  "r": "1:5",
+  "vf": "C’est Toi [Seul] que nous adorons, et c’est Toi [Seul] dont nous implorons secours."
+ },
+ {
+  "a": [
+   "أَنزَلَ",
+   "نَزَّلَ"
+  ],
+  "t": "Anzala et nazzala (faire descendre)",
+  "x": "<b>Nazzala</b> (avec chadda) se dit de ce qui descend par parties, une fois après l’autre. <b>Anzala</b> est général : il se dit de toute descente, en une fois ou non.",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racine نزل",
+  "v": "نَزَّلَ عَلَيْكَ ٱلْكِتَٰبَ بِٱلْحَقِّ … وَأَنزَلَ ٱلتَّوْرَىٰةَ وَٱلْإِنجِيلَ",
+  "r": "3:3",
+  "vf": "Il a fait descendre sur toi le Livre avec la vérité … Et Il fit descendre la Thora et l’Évangile"
+ },
+ {
+  "a": [
+   "غَيْث",
+   "مَطَر"
+  ],
+  "t": "Ghayth et maṭar (pluie)",
+  "x": "<b>Ghayth</b> est la pluie qui vient après qu’on en a désespéré, dans le verset ci-dessous. <b>Maṭar</b>, dans le Coran, désigne le plus souvent une pluie de châtiment. Ce n’est pas une règle absolue : en 4:102, c’est une pluie ordinaire.",
+  "src": "Ibn ʿUyayna, cité par Al-Boukhârî (Sahîh, livre du Tafsîr, sourate 8), et la remarque d’Ibn Hajar",
+  "v": "وَهُوَ ٱلَّذِى يُنَزِّلُ ٱلْغَيْثَ مِنۢ بَعْدِ مَا قَنَطُوا۟",
+  "r": "42:28",
+  "vf": "Et c’est Lui qui fait descendre la pluie après qu’on en a désespéré"
+ },
+ {
+  "a": [
+   "بَشَر",
+   "إِنسَٰن"
+  ],
+  "t": "Bachar et insân (l’être humain)",
+  "x": "<b>Bachar</b> vient de <span lang=\"ar\">بَشَرَة</span>, la peau : le Coran l’emploie quand il s’agit du corps et de l’apparence de l’homme. <b>Insân</b> : plusieurs origines sont rapportées, dont <span lang=\"ar\">أُنْس</span> (les hommes ont besoin les uns des autres) et <span lang=\"ar\">نِسْيَان</span>, l’oubli.",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racines بشر et أنس",
+  "v": "إِنَّمَآ أَنَا۠ بَشَرٌ مِّثْلُكُمْ",
+  "r": "18:110",
+  "vf": "Je ne suis qu’un être humain comme vous."
+ },
+ {
+  "a": [
+   "قَلْب",
+   "فُؤَاد"
+  ],
+  "t": "Qalb et fou’âd (le cœur)",
+  "x": "<b>Qalb</b> : le cœur, appelé ainsi, dit-on, parce qu’il se retourne souvent. <b>Fou’âd</b> : le même cœur, quand on pense à ce qui brûle en lui (<span lang=\"ar\">فَأَدْتُ ٱللَّحْم</span> : j’ai grillé la viande).",
+  "src": "Ar-Râghib al-Asfahânî, Al-Mufradât fî Gharîb al-Qur’ân, racines قلب et فأد",
+  "v": "وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَٰرِغًا",
+  "r": "28:10",
+  "vf": "Et le cœur de la mère de Moïse devient vide."
+ }
 ];

@@ -96,7 +96,7 @@
     ov('subtil', head('💎 Subtilités', `Carte ${SI + 1} sur ${L.length}`) + `<div class="ovb">
       <div class="scard"><div class="spair" lang="ar">${c.a.map(w => `<button data-x="ssay" data-w="${esc(w)}">${esc(w)}</button>`).join('<span>≠</span>')}</div>
       <h3>${esc(c.t)}</h3><p>${c.x}</p>
-      <div class="sverse"><span class="ar" lang="ar">${esc(c.v)}</span><span class="note">${esc(c.vf)} (${esc(c.vr)})</span></div></div>
+      <div class="sverse"><span class="ar" lang="ar">${esc(c.v)}</span><span class="note">« ${esc(c.vf)} »<br>Sourate ${ref(c.r)}</span></div><p class="note" style="margin:12px 0 0">D’après : ${esc(c.src)}.<br>Traduction du verset : Hamidullah, édition révisée.</p></div>
       <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn ghost" data-x="sprev" ${SI ? '' : 'disabled'}>‹ Précédente</button><button class="btn" data-x="snext">${SI < L.length - 1 ? 'Suivante ›' : 'Terminer'}</button></div>
     </div>`);
   }
@@ -170,13 +170,13 @@
   function thOpen(t) {
     TH.t = t; stopRead();
     const d = ov('themes', head(t.em + ' ' + esc(t.t), `${t.v.length} versets, puis un petit test`) + `<div class="ovb">
-      <div class="fcard"><p>${esc(t.i)}</p></div>
+      <div class="fcard thc">${t.c.map(([r, x]) => `<p>« ${esc(x)} » <small>${r}</small></p>`).join('')}</div>
       <p class="tapnote">Touche un mot pour son sens, sa racine et sa voix.</p>
       ${t.v.map(r => { const [ws, tr] = vt(r); return `<section class="thv"><h4><span>Sourate ${ref(r)}</span><button class="btn ghost" data-x="thp" data-r="${r}">${I.spk} Écouter</button></h4>
         <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const k = lemSt(w[2], w[0]), g = k === 'k-known' ? '' : mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${k}" data-qw="${r}:${i + 1}"><span class="w">${wqm(w[0])}</span>${g ? `<span class="g">${esc(g.split(/[,;]/)[0])}</span>` : ''}</button>`; }).join('')}</span></div>
         <div class="fvs"><div class="tr">${esc(tr)}</div><details><summary>💡 Explication simple</summary><p>${esc((window.TAFV || {})[r] || '')}</p></details></div></section>`; }).join('')}
       <button class="btn" data-x="thq" style="width:100%">✏️ Faire le petit test</button>
-      <p class="note" style="margin-top:14px">Traduction : Muhammad Hamidullah. Explications : <i>Al-Mukhtasar fi Tafsir al-Quran</i>, traduction française, QuranEnc.com. Mots : Quranic Arabic Corpus. Récitation mot à mot : Quran.com. La phrase de présentation et les questions du test sont écrites pour l’appli à partir de ces versets.</p></div>`);
+      <p class="note" style="margin-top:14px">Traduction : Muhammad Hamidullah. Explications : <i>Al-Mukhtasar fi Tafsir al-Quran</i>, traduction française, QuranEnc.com. Mots : Quranic Arabic Corpus. Récitation mot à mot : Quran.com. En haut : citations de ces versets. Les questions du test sont écrites pour l’appli ; chaque réponse montre le verset.</p></div>`);
     d && (d.scrollTop = 0);
   }
   async function thPlay(r) {
