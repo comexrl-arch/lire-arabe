@@ -260,7 +260,7 @@ window.GLOSS_TXT = `
 النُّقُودَ|l'argent
 يَعُدُّ|il compte
 الْأَيَّامَ|les jours
-شَمَمْتُ|j'ai senti (une odeur)
+شَمِمْتُ|j'ai senti (une odeur)
 مِثْلَهُ|son pareil
 أَنْسَاكَ|que je t'oublie
 طَعَامٌ|nourriture
@@ -819,4 +819,40 @@ window.GLOSS_TXT = `
 =لَمَاتَ|il serait mort
 =فَإِذَا|et voilà que
 =لَفِي|certes dans
+=الْبَرِيدِ|la poste
+=الْمَنَامِ|le sommeil, le rêve
+=أَمَا|est-ce que… ne… pas ?
+=فَهِمْتَ|tu as compris
+=إِحْدَى|une (sur plusieurs) ; « un » de 11 et de 21
+=كُرَةُ|ballon, balle
+=الْقَدَمِ|le pied
+=السَّلَّةِ|le panier
+=بَحَثَ|il a cherché
+=بَحَثْتَ|tu as cherché
+=بِمَ|avec quoi ?
+=لِمَ|pourquoi ?
+=عَمَّ|sur quoi, de quoi ?
+=قَتَلْتَ|tu as tué
+=قَتَلْتُهَا|je l’ai tuée (elle)
+=خَرَجْتَ|tu es sorti
+=خَمْسٌ|cinq
+=أُخْرَى|autre (f.)
+=وَزِيرُ|ministre
+=الْخَارِجِيَّةِ|les Affaires étrangères
+=السَّبْتِ|samedi
+=الِاثْنَيْنِ|lundi
+=الثُّلَاثَاءِ|mardi
+=الْأَرْبِعَاءِ|mercredi
+=الْخَمِيسِ|jeudi
+=الْأُجْرَةِ|le prix de la course, le salaire
+=أَبَتِ|mon père
+=أَثْنَاءِ|le cours, la durée (de)
+=الْمُقْبِلُ|prochain, qui vient
+=الْحَيَوَانَاتِ|les animaux
+=وَجْهَيْنِ|deux visages
+=ثَلَاثُمِائَةِ|trois cents
+=كِيلُو|kilo
+=غِرَامٌ|gramme
+=الْقَعْدَةِ|dans ذُو الْقَعْدَةِ : le 11e mois
+=مُنْتَصَفُ|milieu, moitié
 `;

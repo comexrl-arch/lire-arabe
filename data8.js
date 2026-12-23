@@ -74,7 +74,7 @@
       'Phrase <b>nominale</b> : commence par un nom (' + a('اللَّهُ غَفُورٌ') + '). Phrase <b>verbale</b> : commence par un verbe (' + a('شَرِبَ مُحَمَّدٌ') + ').',
       'Les verbes « <b>se mettre à</b> » : ' + a('بَدَأَ') + ', ' + a('أَخَذَ') + ', ' + a('جَعَلَ') + ', ' + a('شَرَعَ') + ', ' + a('طَفِقَ') + ' + présent : ' + a('أَخَذَ الطَّالِبُ يَكْتُبُ') + ' (l’étudiant s’est mis à écrire).',
       a('أَيْضًا') + ' = aussi. ' + a('إِنَّمَا') + ' = « ne… que, seulement ».'],
-      [W('اللَّهُ غَفُورٌ','allâhou ghafouroun','Allah est pardonneur'),W('شَرِبَ مُحَمَّدٌ الْمَاءَ','chariba mouḥammadoun l-mâ’a','Mohammed a bu de l’eau','💧'),
+      [W('اللَّهُ غَفُورٌ','allâhou ghafouroun','Allah est pardonneur'),W('شَرِبَ مُحَمَّدٌ الْمَاءَ','chariba mouḥammadouni l-mâ’a','Mohammed a bu de l’eau','💧'),
        W('أَخَذَ الطَّالِبُ يَكْتُبُ','akhadha ṭ-ṭâlibou yaktoubou','l’étudiant s’est mis à écrire','✍️'),W('بَدَأَ الْمُدَرِّسُ يَشْرَحُ','bada’a l-moudarrisou yachraḥou','le professeur a commencé à expliquer','👨‍🏫'),
        W('جَعَلَ الطِّفْلُ يَبْكِي','djaʿala ṭ-ṭiflou yabkî','l’enfant s’est mis à pleurer','😢'),W('وَطَفِقَا يَخْصِفَانِ عَلَيْهِمَا مِنْ وَرَقِ الْجَنَّةِ','wa ṭafiqâ yakhṣifâni ʿalayhimâ min waraqi l-djannati','et ils se mirent à se couvrir de feuilles du Paradis','🍃'),
        W('أَنَا أَيْضًا طَالِبٌ','anâ ayḍan ṭâliboun','moi aussi je suis étudiant')]),
