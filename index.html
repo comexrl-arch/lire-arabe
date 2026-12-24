@@ -364,6 +364,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 @media(min-width:700px){.cv{--f:44px}.cv-coran{--f:88px;aspect-ratio:1.75}.cv-themes{--f:50px;aspect-ratio:1}.cv-m1,.cv-m2,.cv-m3,.cv-m4{--f:84px}.noms{font-size:17px}.noms small{font-size:15px}.rayon h2{font-size:21px}.sig{width:22px;height:62px}.rang,.noms{gap:22px}}
 .mnt{padding:0 14px 10px;margin:0}.the{flex:none;font-size:24px;line-height:1}.the .ic{width:28px;height:28px}section.mch>div>.mls:first-child{border-top:0}
 .mko{position:fixed;inset:0;z-index:90;perspective:1800px;overflow:hidden}.mko .bgd{position:absolute;inset:0}.mko .dim{position:absolute;inset:0;background:rgb(12 8 0/.62)}.mko .lv{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
+.mko .dos,.mko .blc,.mko .flt{position:absolute;left:0;top:0;width:100%}.mko .dos{inset:-1.2% -3.4% auto -1%;margin-bottom:0;transform:translateZ(-2px);border-radius:2% 4% 4% 2%;background:linear-gradient(#0003,#0003),var(--c);box-shadow:0 1.2em 2.6em rgb(0 0 0/.55);padding-bottom:3%;box-sizing:content-box;width:auto}.mko .blc{transform:translateZ(-1px);width:102.2%;padding-bottom:1.8%;box-sizing:content-box;border-radius:0 1.5% 1.5% 0;background:repeating-linear-gradient(90deg,light-dark(#f7ebcf,#e3d6b6) 0 2px,light-dark(#c9b182,#a8946a) 2px 4px)}.mko .flt{transform-origin:0 50%;border-radius:0 2% 2% 0;background:linear-gradient(90deg,rgba(60,35,5,.32),rgba(60,35,5,.06) 9%,transparent 24%),light-dark(#fdf6e6,#1b2947);box-shadow:inset 0 0 0 1px rgba(90,60,20,.18);will-change:transform}
 .mko .pg{position:absolute;inset:0;background:var(--bg);overflow:hidden}.mko .cvb{position:absolute;left:0;top:0;width:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}.mko .cvb>*{position:absolute;inset:0;width:auto;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2% 5% 5% 2%}.mko .cvb .in{background:linear-gradient(270deg,#0005,transparent 12%),light-dark(#efe0bd,#26385f);transform:rotateY(180deg)}
 #app.lbk{height:100dvh;display:flex;flex-direction:column;padding-bottom:0}.lbk header.top{flex:none;margin-bottom:0;padding-bottom:8px}.lbk header.top::after{display:none}.lbk .mst{flex:none;margin:0;padding:8px 0 2px}.lbk .mst button{min-height:54px;font-size:14px;padding:0}.lbk .mst i{width:30px;height:30px;font-size:15px;margin-bottom:3px}.lbk .mst button::before,.lbk .mst button::after{top:14px!important}
 @media(max-width:350px){.bk .ft td.fa{font-size:18px;padding-inline:2px;white-space:normal!important}.bk .bsm button{font-size:15px}.lbk .mst{margin-inline:-10px}.lbk .mst button{font-size:12.2px}}
@@ -812,6 +813,8 @@ function levels() {
   if (!useHist || quiet) return; const d = depth();
   try { while (guards < d) { history.pushState({ niv: ++guards }, '', location.hash || '#parcours'); } if (guards > d) { quiet = true; const n = guards - d; guards = d; history.go(-n); } } catch (e) {}
 }
+/* sinon le navigateur remonte la page en haut pendant que le livre rejoint son étagère */
+try { history.scrollRestoration = 'manual'; } catch (e) {}
 addEventListener('popstate', () => {
   if (quiet) { quiet = false; setTimeout(levels, 0); return; }
   guards = Math.max(0, guards - 1); if (isIOS && window.stillOnce) stillOnce();
@@ -1434,20 +1437,42 @@ function renderTome(i) {
   sommaire('medine', `Tome ${i + 1} · ${m.n}`, reussi(c.lessons.filter(mdDone).length, c.lessons.length), ch, cur, ch.find(x => x[1].includes(cur)) || last || ch[0]);
 }
 /* Le livre touché s'agrandit et sa couverture s'ouvre sur le tome */
-/* Le livre sort de l'étagère, vient au centre, sa couverture s'ouvre, puis la page grandit ; `back` : le même film à l'envers */
+/* Le livre sort de l'étagère, vient au centre, sa couverture s'ouvre, puis la page grandit ; `back` : voir rentre() */
 function film(cv, bg, pg, back, done) {
-  const vw = innerWidth, vh = innerHeight, r = cv.getBoundingClientRect(), PH = vw * r.height / r.width, H = Math.max(vh, PH), k0 = r.width / vw, k1 = Math.min(.66, 420 / vw, vh * .62 / PH), o = document.createElement('div'); o.className = 'mko bk';
-  o.innerHTML = `<div class="bgd"></div><div class="dim"></div><div class="lv" style="width:${vw}px;height:${H}px"><div class="pg"></div><div class="cvb" style="height:${PH}px"><div class="${cv.className}" style="--c:${cv.style.getPropertyValue('--c')};--f:${parseFloat(getComputedStyle(cv).fontSize) / k0}px">${cv.innerHTML}</div><div class="in"></div></div></div>`;
-  const [b0, dim, lv] = o.children, [p, c] = lv.children; if (bg) b0.append(bg); p.append(pg); document.body.append(o); cv.style.visibility = 'hidden';
+  const vw = innerWidth, vh = innerHeight, r = cv.getBoundingClientRect(), PH = vw * r.height / r.width, H = Math.max(vh, PH), k0 = r.width / vw, k1 = Math.min(.66, 420 / vw, vh * .62 / PH), o = document.createElement('div'); o.className = 'mko bk'; o.style.perspective = Math.max(1800, vw * 3.4) + 'px';
+  o.innerHTML = `<div class="bgd"></div><div class="dim"></div><div class="lv" style="width:${vw}px;height:${H}px;--c:${cv.style.getPropertyValue('--c')}"><i class="dos" style="height:${PH}px"></i><i class="blc" style="height:${PH}px"></i><div class="pg"></div>${'<i class="flt"></i>'.repeat(back ? 3 : 0).replace(/class="flt"/g, `$& style="height:${PH}px"`)}<div class="cvb" style="height:${PH}px"><div class="${cv.className}" style="--c:${cv.style.getPropertyValue('--c')};--f:${parseFloat(getComputedStyle(cv).fontSize) / k0}px">${cv.innerHTML}</div><div class="in"></div></div></div>`;
+  const [b0, dim, lv] = o.children, p = lv.querySelector('.pg'), c = lv.querySelector('.cvb'); if (bg) b0.append(bg); p.append(pg); document.body.append(o); cv.style.visibility = 'hidden';
   if (bg) { const x = [...bg.querySelectorAll('.liv .cv')].find(e => e.className === cv.className); if (x) x.style.visibility = 'hidden'; }
-  const D = back ? 1500 : 2000, at = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`, mx = (vw - vw * k1) / 2 + vw * k1 * .06, my = (vh - PH * k1) / 2, cut = `inset(0 0 ${H - PH}px 0 round ${vw * .03}px)`;
-  const opt = { duration: D, fill: 'both', direction: back ? 'reverse' : 'normal' }, E = 'cubic-bezier(.45,.05,.25,1)';
+  if (back) return rentre(o, cv, { vw, vh, r, PH, H, k0, k1, dim, lv, p, c }, done);
+  const D = 2000, at = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`, mx = (vw - vw * k1) / 2 + vw * k1 * .06, my = (vh - PH * k1) / 2, cut = `inset(0 0 ${H - PH}px 0 round ${vw * .03}px)`;
+  const opt = { duration: D, fill: 'both' }, E = 'cubic-bezier(.45,.05,.25,1)';
   /* 0 à .32 : vers le centre ; .4 à .74 : la couverture s'ouvre ; .72 à 1 : la page remplit l'écran */
   const A = [lv.animate([{ transform: at(r.left, r.top, k0), easing: E }, { transform: at(mx, my, k1), offset: .32 }, { transform: at(mx, my, k1), offset: .7, easing: E }, { transform: at(0, 0, 1) }], opt),
     p.animate([{ clipPath: cut }, { clipPath: cut, offset: .7, easing: E }, { clipPath: 'inset(0 0 0 0 round 0px)' }], opt),
     c.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(0)', offset: .39, easing: 'cubic-bezier(.45,0,.35,1)' }, { transform: 'rotateY(-168deg)', offset: .78 }, { transform: 'rotateY(-168deg)' }], opt),
     dim.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }], opt)];
   let over = 0; const end = () => { if (over) return; over = 1; film.end = null; cv.style.visibility = ''; o.remove(); done && done(); }; film.end = end; o.onclick = end; A[0].onfinish = end; setTimeout(end, D + 250);
+}
+/* Fermer un livre : la page redevient un livre ouvert, les feuilles puis la couverture se rabattent, le livre se soulève et reprend sa place sur l'étagère */
+function rentre(o, cv, { vw, vh, r, PH, H, k0, k1, dim, lv, p, c }, done) {
+  const D = 2400, w = vw * k1, y1 = (vh - PH * k1) / 2, cx = vw / 2, cy = PH / 2, opt = { duration: D, fill: 'both' }, E = 'cubic-bezier(.45,.05,.25,1)', doux = 'cubic-bezier(.4,0,.3,1)';
+  const at = (x, y, k, ry = 0, rz = 0) => `translate(${x}px,${y}px) scale3d(${k},${k},${k}) translate(${cx}px,${cy}px) rotateY(${ry}deg) rotateZ(${rz}deg) translate(${-cx}px,${-cy}px)`;
+  const x1 = Math.max((vw - w) / 2, Math.min(vw - w - 16, vw / 2 - w * .1)), x2 = (vw - w) / 2, k3 = k0 * 1.16, x3 = r.left - (k3 - k0) * vw / 2, y3 = r.top - r.height * .2 - (k3 - k0) * PH / 2, sens = r.left + r.width / 2 < vw / 2 ? 1 : -1;
+  /* 0 à .24 : l'écran rétrécit en livre ouvert ; .2 à .58 : il se ferme ; .66 à .9 : il va au-dessus de sa place ; .9 à 1 : il s'y pose */
+  const A = [lv.animate([{ transform: at(0, 0, 1), easing: E }, { transform: at(x1, y1, k1), offset: .24, easing: doux }, { transform: at(x2, y1, k1), offset: .54, easing: 'ease-out' }, { transform: at(x2, y1 + 5, k1 * .985), offset: .59, easing: 'ease-in-out' }, { transform: at(x2, y1, k1), offset: .66, easing: 'cubic-bezier(.5,0,.3,1)' }, { transform: at(x3, y3, k3, sens * 16, sens * -2.5), offset: .89, easing: 'cubic-bezier(.4,0,.6,1)' }, { transform: at(r.left, r.top + 2, k0 * .99), offset: .965, easing: 'ease-out' }, { transform: at(r.left, r.top, k0) }], opt),
+    p.animate([{ clipPath: 'inset(0 0 0 0 round 0px)', easing: E }, { clipPath: `inset(0 0 ${H - PH}px 0 round ${vw * .03}px)`, offset: .24 }, { clipPath: `inset(0 0 ${H - PH}px 0 round ${vw * .03}px)` }], opt),
+    c.animate([{ transform: 'translateZ(4px) rotateY(-172deg)' }, { transform: 'translateZ(4px) rotateY(-172deg)', offset: .27, easing: 'cubic-bezier(.5,0,.45,1)' }, { transform: 'translateZ(4px) rotateY(0deg)', offset: .57 }, { transform: 'translateZ(4px) rotateY(0deg)' }], opt),
+    dim.animate([{ opacity: 1 }, { opacity: 1, offset: .64, easing: 'ease-in-out' }, { opacity: 0, offset: .93 }, { opacity: 0 }], opt)];
+  lv.querySelectorAll('.flt').forEach((f, i) => { const z = `translateZ(${3 - i * .8}px)`, d = .20 + i * .035; f.animate([{ transform: `${z} rotateY(${-171 + i}deg)` }, { transform: `${z} rotateY(${-171 + i}deg)`, offset: d, easing: 'cubic-bezier(.45,0,.4,1)' }, { transform: `${z} rotateY(0deg)`, offset: d + .25 }, { transform: `${z} rotateY(0deg)` }], opt); });
+  /* une fois fermé, seules la reliure et la tranche restent : rien ne dépasse quand le livre s'incline */
+  lv.querySelectorAll('.pg,.flt').forEach(x => x.animate([{ visibility: 'visible' }, { visibility: 'visible', offset: .6 }, { visibility: 'hidden', offset: .601 }, { visibility: 'hidden' }], opt));
+  lv.querySelectorAll('.dos,.blc').forEach(x => x.animate([{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], opt));
+  const son = setTimeout(() => sfx('tap'), D * .55); let over = 0;
+  const end = e => { if (over) return; over = 1; clearTimeout(son); film.end = null; cv.style.visibility = ''; o.remove();
+    /* les voisins bougent à peine quand le livre se pose */
+    if (e && e.type === 'finish') { const l = cv.closest('.liv'), v = (x, s) => x && x.matches('.liv') && x.animate([{ transform: 'none' }, { transform: `translateX(${s}px)`, offset: .4 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); v(l.previousElementSibling, -2); v(l.nextElementSibling, 2); }
+    done && done(); };
+  film.end = end; o.onclick = () => end(); A[0].onfinish = end; setTimeout(() => end(), D + 250);
 }
 let homeY = 0;
 function openBook(k) {
