@@ -128,11 +128,11 @@ header.top:has(.back){padding-top:calc(8px + env(safe-area-inset-top));padding-b
 #tkb [data-tk=play]{background:var(--gold,#d6a84b);color:#1c1405}#tkb [aria-pressed=true]{background:color-mix(in srgb,var(--gold,#d6a84b) 30%,transparent)}body.qopen #tkb,body.ovl-open #tkb{display:none}body.tkon #app{padding-bottom:170px}
 .vs.hit{background:color-mix(in srgb,var(--gold,#d6a84b) 20%,transparent);border-radius:10px}
 /* Quiz : tout tient sur un écran, la réponse et « Suivant » arrivent en bas */
-body.quiz nav.tabs{display:none}body.quiz .steps,body.quiz header.top::after{display:none}body.quiz header.top{margin-bottom:12px}body.quiz #body>*,body.quiz .q{animation:none}body.quiz .q h2{font-size:20px;margin:8px 0 10px}body.quiz .q .bar{margin:4px 0 8px}
-body.quiz .q .prompt{min-height:110px;padding:8px;margin-bottom:10px}body.quiz .q .prompt .pic.sc{width:min(230px,58vw)}body.quiz .q .prompt .ar{font-size:64px}body.quiz .q .prompt .ar.w{font-size:44px}body.quiz .opt{min-height:58px;padding:4px 8px}body.quiz .opt .ar{font-size:32px;line-height:1.45}
-#qfoot.on{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:2px solid var(--gold,#d6a84b);box-shadow:0 -8px 28px rgb(0 0 0/.22);padding:10px 16px calc(12px + env(safe-area-inset-bottom));max-height:56vh;overflow:auto}#qfoot #nx{width:100%;max-width:560px;min-height:50px}#qfoot .fb{border:0;background:none;padding:0;margin:0 auto 8px;max-width:560px}#qfoot .fb .sentence{line-height:1.6}#qfoot p{margin:0 0 4px}body.quiz:has(#qfoot.on) #body{padding-bottom:46vh}
+body.quiz nav.tabs{display:none}.qz .steps,.qz header.top::after{display:none}.qz header.top{margin-bottom:12px}.qz #body>*,.qz .q{animation:none}.qz .q h2{font-size:20px;margin:8px 0 10px}.qz .q .bar{margin:4px 0 8px}
+.qz .q .prompt{min-height:110px;padding:8px;margin-bottom:10px}.qz .q .prompt .pic.sc{width:min(230px,58vw)}.qz .q .prompt .ar{font-size:64px}.qz .q .prompt .ar.w{font-size:44px}.qz .opt{min-height:58px;padding:4px 8px}.qz .opt .ar{font-size:32px;line-height:1.45}
+#qfoot.on{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:2px solid var(--gold,#d6a84b);box-shadow:0 -8px 28px rgb(0 0 0/.22);padding:10px 16px calc(12px + env(safe-area-inset-bottom));max-height:56vh;overflow:auto}#qfoot #nx{width:100%;max-width:560px;min-height:50px}#qfoot .fb{border:0;background:none;padding:0;margin:0 auto 8px;max-width:560px}#qfoot .fb .sentence{line-height:1.6}#qfoot p{margin:0 0 4px}body:has(#qfoot.on) .qz #body{padding-bottom:46vh}
 .ic{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.24em}.ic svg{width:100%;height:100%;display:block}.btn .ic,.chip .ic{--icg:currentColor}
-#app.in-r{animation:inR .26s cubic-bezier(.2,.7,.2,1)}#app.in-l{animation:inL .26s cubic-bezier(.2,.7,.2,1)}#app.in-r *,#app.in-l *{animation-duration:0s!important;animation-delay:0s!important}@keyframes inR{from{opacity:.2;transform:translateX(34px)}}@keyframes inL{from{opacity:.2;transform:translateX(-34px)}}
+#app.in-r{animation:inR .44s cubic-bezier(.2,.7,.2,1)}#app.in-l{animation:inL .44s cubic-bezier(.2,.7,.2,1)}#app.in-r *,#app.in-l *{animation-duration:0s!important;animation-delay:0s!important}@keyframes inR{from{opacity:.2;transform:translateX(34px)}}@keyframes inL{from{opacity:.2;transform:translateX(-34px)}}
 .spk{position:fixed;z-index:70;pointer-events:none}.spk i{position:absolute;width:7px;height:7px;margin:-3px;border-radius:50%;background:#d8b56a;animation:spk .7s ease-out both}.spk i.st{width:12px;height:12px;margin:-6px;border-radius:0;background:#e6c77d;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}@keyframes spk{0%{transform:scale(.2);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}
 .bravo{margin-inline-end:6px;color:light-dark(#2f7d4a,#7fd3a3);font-size:17px;display:inline-block;animation:okPop .4s}
 .bar i.grow{animation:grow .5s ease-out}@keyframes grow{from{width:var(--w0)}}
@@ -343,7 +343,6 @@ header.top.secHead{background:var(--sh);color:#fff}
 .fdl td{text-align:start;padding:9px 12px;cursor:pointer}.fdl .q{color:var(--fo);font-size:14px;font-weight:600;display:block;opacity:1}.fdl .fa{display:block;direction:rtl;text-align:right;font-family:'HW Naskh','Scheherazade New',serif;font-size:calc(28px*var(--arz,1));line-height:1.75}.fdl i{display:block;font-style:normal;opacity:.8;font-size:15px}.fdl b{display:block;font-size:17px;font-weight:600;margin-top:2px}
 .ft.f2 td.fa{white-space:nowrap}.ft.fm td.fa{font-size:calc(24px*var(--arz,1));padding-inline:3px}.ft.fm td.fr{font-size:15px;padding-left:6px}.fi p .ar-i{display:inline-block;max-width:100%}
 .fleg{display:flex;flex-wrap:wrap;gap:5px 14px;margin:-4px 2px 12px;font-size:14px}.fleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px;background:currentColor}
-.fbk{width:100%;margin:0 0 14px}
 </style>
 <style id="med-css">
 /* ---------- Médine : entrée, tomes, leçon en 4 étapes ---------- */
@@ -355,7 +354,11 @@ header.top.secHead{background:var(--sh);color:#fff}
 .mbk .bar{display:block;height:7px;border-radius:9px;overflow:hidden;margin:0;background:color-mix(in srgb,var(--mut) 22%,transparent)}.mbk .bar i{display:block;height:100%;background:var(--sc)}
 .mcv{flex:none;width:66px;height:87px;border-radius:4px 9px 9px 4px;display:grid;place-items:center;color:#f7e2ae;font:46px/1 "Th Ruqaa","HW Ruqaa",serif;background:var(--cv);box-shadow:inset 7px 0 0 #00000038,inset 0 0 0 2px #f0c86966,0 3px 7px #0004}.mcv span{display:block;transform:translate(3px,-3px)}
 .cv1{--cv:#2f7d4a}.cv2{--cv:#1f4d7a}.cv3{--cv:#8a5a0c}.cv4{--cv:#7d2231}
-.mko{position:fixed;inset:0;z-index:90;perspective:1500px;pointer-events:none;overflow:hidden}.mko>div{position:absolute;transform-origin:0 0;transform-style:preserve-3d}.mko .pg{position:absolute;inset:0;background:var(--bg);border-radius:2%}.mko .mcv{position:absolute;inset:0;width:auto;height:auto;transform-origin:0 50%;border-radius:2%;backface-visibility:hidden}
+.mko{position:fixed;inset:0;z-index:90;perspective:1800px;overflow:hidden}.mko .bgd{position:absolute;inset:0}.mko .dim{position:absolute;inset:0;background:rgb(12 8 0/.62)}.mko .lv{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
+.mko .pg{position:absolute;inset:0;background:var(--bg);overflow:hidden}.mko .cvb{position:absolute;left:0;top:0;width:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}.mko .cvb>*{position:absolute;inset:0;width:auto;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2% 5% 5% 2%}.mko .cvb .in{background:linear-gradient(270deg,#0005,transparent 12%),light-dark(#efe0bd,#26385f);transform:rotateY(180deg)}
+#app.lbk{height:100dvh;display:flex;flex-direction:column;padding-bottom:0}.lbk header.top{flex:none;margin-bottom:0;padding-bottom:8px}.lbk header.top::after{display:none}.lbk .mst{flex:none;margin:0;padding:8px 0 2px}.lbk .mst button{min-height:54px;font-size:14px;padding:0}.lbk .mst i{width:30px;height:30px;font-size:15px;margin-bottom:3px}.lbk .mst button::before,.lbk .mst button::after{top:14px!important}
+@media(max-width:350px){.bk .ft td.fa{font-size:18px;padding-inline:2px;white-space:normal!important}.bk .bsm button{font-size:15px}.lbk .mst{margin-inline:-10px}.lbk .mst button{font-size:12.2px}}
+.lbk .pgz{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;margin:4px -16px 0;padding:10px 16px 20px}.lbk .pgz.full{overflow:hidden;padding:0}.pgz.full #body{height:100%}.lbk #mft{position:relative;flex:none;margin:0 -16px}
 .mch{background:var(--card);border:1px solid var(--gold2,var(--line));border-radius:18px;margin:0 0 12px;overflow:hidden}.mch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px}.mch>summary::-webkit-details-marker{display:none}
 .mch>summary b{flex:1;font-size:18px;line-height:1.25}.mch>summary small{font-size:14px;color:var(--mut);white-space:nowrap}.mch>summary::after{content:"";width:9px;height:9px;flex:none;border:solid var(--gold,#a3782c);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-5px 4px 0;transition:transform .25s}.mch[open]>summary::after{transform:rotate(-135deg);margin-top:5px}
 .mnb{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:color-mix(in srgb,var(--mut) 20%,transparent)}.mnb.ok{background:var(--sh);color:#fff}
@@ -367,15 +370,13 @@ header.top.secHead{background:var(--sh);color:#fff}
 .mst .d i{background:var(--sh);color:#fff}.mst .on{color:var(--ink);font-weight:700}.mst .on i{background:var(--gold,#d6a84b);color:#231a06;box-shadow:0 0 0 4px color-mix(in srgb,var(--gold,#d6a84b) 35%,transparent)}
 .mseg{display:flex;gap:4px;background:color-mix(in srgb,var(--mut) 16%,transparent);border-radius:14px;padding:4px;margin:0 0 14px}.mseg button{flex:1;min-height:46px;border-radius:11px;font-size:17px;font-weight:600;color:var(--ink)}.mseg .on{background:var(--card);box-shadow:0 1px 4px #0003}
 #mft{position:fixed;left:0;right:0;bottom:0;z-index:6;background:light-dark(#efe3c8,#08101f);border-top:1.5px solid var(--gold,#d6a84b);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}#mft .btn{display:flex;width:100%;max-width:560px;margin:0 auto;min-height:52px;font-size:18px;background:var(--sh);color:#fff}
-body.mles nav.tabs,body.quiz .mst,body.quiz .mseg{display:none}body.mles #body>.row{display:none}
+body.mles nav.tabs,.qz .mst{display:none}body.mles #body>.row{display:none}
 html{overflow-x:hidden}@media(max-width:350px){.mst{margin-inline:-10px}.mst button{font-size:12.2px}}
 @media(min-width:700px){.mch>summary b{font-size:20px}.mls>span:nth-child(2){font-size:18px}}
 @media(prefers-reduced-motion:no-preference){
 .mch[open]>div{animation:mun .28s cubic-bezier(.2,.7,.2,1)}@keyframes mun{from{opacity:0;transform:translateY(-10px)}}
 .fs[open]>div{animation:mun .24s cubic-bezier(.2,.7,.2,1)}
-#body.s-r{animation:inR .28s cubic-bezier(.2,.7,.2,1)}#body.s-l{animation:inL .28s cubic-bezier(.2,.7,.2,1)}#body.s-r>*,#body.s-l>*{animation:none!important}
 .mst .new i{animation:mpop .4s cubic-bezier(.3,1.7,.5,1)}@keyframes mpop{from{transform:scale(.4)}}.mst .new:not(:last-child)::after{animation:mln .35s ease-out both}@keyframes mln{from{transform:scaleX(0)}}
-#mft{animation:mup .28s ease-out}#mft.st{animation:none}@keyframes mup{from{transform:translateY(100%)}}
 .mshelf .mbk{animation:fadeUp .3s ease-out both}.mshelf .mbk:nth-child(2){animation-delay:.05s}.mshelf .mbk:nth-child(3){animation-delay:.1s}.mshelf .mbk:nth-child(4){animation-delay:.15s}}
 </style>
 </head>
@@ -722,8 +723,17 @@ function recognize(key, row) {
 
 /* ---------- Navigation ---------- */
 let V = { view: 'parcours', lesson: null, step: 0 };
+/* Trois mouvements, toujours les mêmes : la couverture (ouvrir ou refermer un livre), la page qui tourne (avancer ou reculer dans une leçon), le glissement (changer de partie de l'appli) */
+const STO = [4, 0, 1, 2, 3];
+let ready = null;
 const go = (patch) => {
-  const was = V, d0 = lvl0(V); if (was.lesson !== patch.lesson || patch.step !== undefined) { try { curAudio && curAudio.pause(); } catch (e) {} } V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0); if (was.lesson === V.lesson && V.lesson && patch.step !== undefined) stepSlide(was.step); else if (!patch.quiet) slide(lvl0(V) - d0); delete V.quiet;
+  const n = Object.assign({}, V, patch), q = patch.quiet || !window.turnScreen;
+  if (!q && inTome(V) && !V.lesson && n.sub == null && n.sec === V.sec && !n.lesson && n.view === 'parcours') return closeTome(V.sub, () => move(Object.assign({ quiet: true }, patch)));
+  let d = 0, z = null; if (!q && (V.lesson || n.lesson)) { if (V.lesson !== n.lesson) d = n.lesson ? 1 : -1; else if (patch.step !== undefined) { d = STO.indexOf(n.step) - STO.indexOf(V.step); if (LIVRE[n.lesson] && n.step !== 3 && V.step !== 3) z = '.pgz'; } }
+  if (d) turnScreen(d, () => { move(patch, true); return ready; }, z); else move(patch);
+};
+const move = (patch, turned) => {
+  const was = V, d0 = lvl0(V); if (was.lesson !== patch.lesson || patch.step !== undefined) { try { curAudio && curAudio.pause(); } catch (e) {} } V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0); if (!patch.quiet && !turned) slide(lvl0(V) - d0); delete V.quiet;
   if (V.lesson || V.view !== 'parcours' || !V.sec) return;
   /* On rouvre la liste là où on en était : la leçon quittée, sinon la leçon en cours */
   const at = (was.lesson && document.querySelector(`.path [data-open="${was.lesson}"],.mch [data-open="${was.lesson}"]`)) || (was.sura && !V.sura && document.querySelector(`[data-sura="${was.sura}"]`)) || (!V.sura && document.querySelector('.path .node.cur,.mch[open] .mls.cur'));
@@ -732,8 +742,8 @@ const go = (patch) => {
 /* Passage d'écran : on avance vers la gauche, on revient vers la droite */
 const inTome = v => v.sec === 'medine' && v.sub != null;
 const lvl0 = v => v.lesson ? 3 : v.view !== 'parcours' ? 1 : v.sec ? (v.sura || inTome(v) ? 2 : 1) : 0;
-const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-function slide(k) { if (!k || calm()) return; app.classList.remove('in-r', 'in-l'); void app.offsetWidth; const c = k > 0 ? 'in-r' : 'in-l'; app.classList.add(c); clearTimeout(slide.h); slide.h = setTimeout(() => app.classList.remove(c), 300); }
+const calm = () => (window.APPX && APPX.still) ? APPX.still() : matchMedia('(prefers-reduced-motion: reduce)').matches;
+function slide(k) { if (!k || calm()) return; app.classList.remove('in-r', 'in-l'); void app.offsetWidth; const c = k > 0 ? 'in-r' : 'in-l'; app.classList.add(c); clearTimeout(slide.h); slide.h = setTimeout(() => app.classList.remove(c), 480); }
 /* Étincelles dorées autour de la bonne réponse */
 function sparkle(el) {
   if (!el || calm()) return; const r = el.getBoundingClientRect(), box = document.createElement('div'); box.className = 'spk'; box.style.left = r.left + r.width / 2 + 'px'; box.style.top = r.top + r.height / 2 + 'px';
@@ -756,7 +766,7 @@ function levels() {
 }
 addEventListener('popstate', () => {
   if (quiet) { quiet = false; setTimeout(levels, 0); return; }
-  guards = Math.max(0, guards - 1);
+  guards = Math.max(0, guards - 1); if (isIOS && window.stillOnce) stillOnce();
   if (window.ovDepth && ovDepth()) ovBack(); else if (V.view !== 'parcours' && !V.lesson) setHash('parcours'); else { const b = document.querySelector('header .back'); if (b) b.click(); }
   setTimeout(levels, 0);
 });
@@ -866,10 +876,10 @@ function render() {
   syncAuto(); closeQ();
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === V.view && !V.lesson));
   const d = dueCards().length, b = $('#due'); b.textContent = d; b.classList.toggle('hide', !d);
-  app.onclick = null;
+  app.onclick = null; app.classList.remove('lbk');
   if (!(V.lesson && V.step === 2)) releaseMic();
   const th = V.lesson ? secOf(lessonById(V.lesson).course).id : (V.view === 'parcours' && V.sec) ? V.sec : '';
-  if (!V.lesson) document.body.classList.remove('quiz'); document.body.className = th ? 'th sec-' + th : '';
+  if (!V.lesson) document.body.classList.remove('quiz'); app.classList.remove('qz'); document.body.className = th ? 'th sec-' + th : '';
   if (V.lesson) return renderLesson();
   if (V.view === 'parcours' && V.sec) return renderSection();
   ({ parcours: renderHome, reviser: renderReview, progres: renderProgress })[V.view]();
@@ -1307,10 +1317,9 @@ async function stepLivre(l, el) {
   if (!here()) return;
   livreUrls.forEach(u => URL.revokeObjectURL(u)); livreUrls = [];
   if (P.length && P.every(Boolean)) {
-    el.innerHTML = `${bookBtn(l)}<p class="note">Écarte deux doigts pour agrandir.</p>
-    <div class="livre">${P.map((p, i) => { const u = URL.createObjectURL(new Blob([p.d], { type: 'image/jpeg' })); livreUrls.push(u); return `<img src="${u}" width="${p.w}" height="${p.h}" loading="lazy" alt="Page ${i + 1} sur ${P.length} de la leçon">`; }).join('')}</div>
-    <div class="row"><button class="btn" data-step="0">Comprendre la leçon</button></div>`;
-    el.onclick = e => { if (e.target.closest('[data-a=book]')) openBook({ title: l.title, imgs: [...el.querySelectorAll('.livre img')].map(i => i.src) }); };
+    const imgs = P.map(p => { const u = URL.createObjectURL(new Blob([p.d], { type: 'image/jpeg' })); livreUrls.push(u); return u; });
+    let vu = 1; try { vu = localStorage['lire-arabe.zoom']; localStorage['lire-arabe.zoom'] = 1; } catch (e) {} if (!vu) setTimeout(() => here() && toast('Écarte deux doigts pour agrandir la page.', 4000), 2600);
+    await mdBook(l, el, { imgs });
     return;
   }
   el.innerHTML = `<div class="soon livre0"><b>Les pages du livre ne sont pas encore sur cet appareil.</b>
@@ -1366,27 +1375,42 @@ function renderTome(i) {
       return `<button class="mls${l === cur ? ' cur' : ''}" data-open="${l.id}"><span class="mnb${ok ? ' ok' : /-/.test(l.no) ? ' rg' : ''}">${ok ? '✓' : l.no}</span><span>${xHTML(l.nm)}${s?.auto ? '<small>Mots déjà connus, quiz conseillé</small>' : ok ? `<small>Quiz : ${s.best} %</small>` : s && s.sp != null ? `<small>Étape ${stPos(s.sp) + 1} sur 4</small>` : l === cur ? '<small>À commencer</small>' : ''}</span><span class="ar" lang="ar">${esc(l.glyph)}</span></button>`; }).join('')}</div></details>`; }).join('')}</div>`;
 }
 /* Le livre touché s'agrandit et sa couverture s'ouvre sur le tome */
+/* Le livre sort de l'étagère, vient au centre, sa couverture s'ouvre, puis la page grandit ; `back` : le même film à l'envers */
+function film(cv, bg, pg, back, done) {
+  const vw = innerWidth, vh = innerHeight, r = cv.getBoundingClientRect(), PH = vw * r.height / r.width, H = Math.max(vh, PH), k0 = r.width / vw, k1 = Math.min(.66, 420 / vw, vh * .62 / PH), o = document.createElement('div'); o.className = 'mko bk';
+  o.innerHTML = `<div class="bgd"></div><div class="dim"></div><div class="lv" style="width:${vw}px;height:${H}px"><div class="pg"></div><div class="cvb" style="height:${PH}px"><div class="${cv.className}" style="font-size:${46 / k0}px;box-shadow:inset ${7 / k0}px 0 0 #00000038,inset 0 0 0 ${1 / k0}px #f0c86966">${cv.innerHTML}</div><div class="in"></div></div></div>`;
+  const [b0, dim, lv] = o.children, [p, c] = lv.children; if (bg) b0.append(bg); p.append(pg); document.body.append(o); cv.style.visibility = 'hidden';
+  if (bg) { const x = [...bg.querySelectorAll('[data-tome] .mcv')].find(e => e.innerHTML === cv.innerHTML); if (x) x.style.visibility = 'hidden'; }
+  const D = back ? 1500 : 2000, at = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`, mx = (vw - vw * k1) / 2 + vw * k1 * .06, my = (vh - PH * k1) / 2, cut = `inset(0 0 ${H - PH}px 0 round ${vw * .03}px)`;
+  const opt = { duration: D, fill: 'both', direction: back ? 'reverse' : 'normal' }, E = 'cubic-bezier(.45,.05,.25,1)';
+  /* 0 à .32 : vers le centre ; .4 à .74 : la couverture s'ouvre ; .72 à 1 : la page remplit l'écran */
+  const A = [lv.animate([{ transform: at(r.left, r.top, k0), easing: E }, { transform: at(mx, my, k1), offset: .32 }, { transform: at(mx, my, k1), offset: .7, easing: E }, { transform: at(0, 0, 1) }], opt),
+    p.animate([{ clipPath: cut }, { clipPath: cut, offset: .7, easing: E }, { clipPath: 'inset(0 0 0 0 round 0px)' }], opt),
+    c.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(0)', offset: .39, easing: 'cubic-bezier(.45,0,.35,1)' }, { transform: 'rotateY(-168deg)', offset: .78 }, { transform: 'rotateY(-168deg)' }], opt),
+    dim.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }], opt)];
+  let over = 0; const end = () => { if (over) return; over = 1; film.end = null; cv.style.visibility = ''; o.remove(); done && done(); }; film.end = end; o.onclick = end; A[0].onfinish = end; setTimeout(end, D + 250);
+}
 function openTome(b) {
-  const i = +b.dataset.tome, cv = b.querySelector('.mcv'), to = q => go({ sub: i, quiet: q }); if (calm() || !cv.animate) return to(); if (openTome.on) return; openTome.on = 1;
-  const r = cv.getBoundingClientRect(), H = Math.max(innerHeight, innerWidth * r.height / r.width) * 1.04, W = H * r.width / r.height, k = r.width / W, o = document.createElement('div'); o.className = 'mko';
-  o.innerHTML = `<div style="width:${W}px;height:${H}px"><div class="pg"></div><div class="${cv.className}" style="font-size:${46 / k}px;box-shadow:inset ${7 / k}px 0 0 #00000038">${cv.innerHTML}</div></div>`; document.body.append(o); cv.style.visibility = 'hidden';
-  const x = o.firstChild, D = 620, end = () => { o.remove(); openTome.on = 0; };
-  x.animate([{ transform: `translate(${r.left}px,${r.top}px) scale(${k})` }, { transform: `translate(${(innerWidth - W) / 2}px,${(innerHeight - H) / 2}px) scale(1)` }], { duration: D, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' });
-  x.lastChild.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(0)', offset: .12 }, { transform: 'rotateY(-125deg)' }], { duration: D, easing: 'ease-in-out', fill: 'forwards' });
-  setTimeout(() => { to(true); levels(); o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); setTimeout(end, 210); }, D - 190);
+  const i = +b.dataset.tome, cv = b.querySelector('.mcv'); if (film.end) return film.end(); if (calm() || !cv.animate || !APPX.snap) return go({ sub: i, quiet: true });
+  const bg = APPX.snap(), r = cv.getBoundingClientRect(), ghost = cv.cloneNode(true); ghost.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.append(ghost);
+  go({ sub: i, quiet: true }); levels(); sfx('tap'); film(ghost, bg, APPX.snap(), false); ghost.remove();
 }
-/* Dans la leçon : le contenu glisse d'une étape à l'autre */
-function stepSlide(from) {
-  if (!LIVRE[V.lesson] || calm()) return; const a = [4, 0, 1, 2, 3], d = a.indexOf(V.step) - a.indexOf(from), b = $('#body'); if (!d || !b) return; b.classList.add(d > 0 ? 's-r' : 's-l'); const f = $('#mft'); if (f && from !== 3) f.classList.add('st'); setTimeout(() => b.classList.remove('s-r', 's-l'), 320);
+function closeTome(i, change) {
+  if (film.end) film.end(); if (calm() || !APPX.snap) return change(); const pg = APPX.snap(); change(); document.querySelectorAll('.mbk').forEach(x => { x.style.animation = 'none'; }); const cv = document.querySelector(`[data-tome="${i}"] .mcv`); if (!cv) return;
+  const r = cv.getBoundingClientRect(); if (r.bottom > innerHeight - 70) cv.scrollIntoView({ block: 'center' }); sfx('tap'); film(cv, null, pg, true);
 }
-let mdNew = -1; /* étape qui vient d'être cochée */
+let mdNew = -1;
 function mdSteps(l) {
   const s = S.lessons[l.id], at = stPos(V.step);
   if (s.sp !== V.step || !S.md || S.md[0] !== l.id) { s.sp = V.step; S.md = [l.id, Date.now()]; save(); }
-  const h = `<div class="mst" role="group" aria-label="Étapes de la leçon">${MST.map(([k, t, bit], i) => { const ok = s.done || (s.sv || 0) & bit; return `<button class="${i === at ? 'on' : ''}${ok ? ' d' : ''}${mdNew === i ? ' new' : ''}" data-step="${k}"${i === at ? ' aria-current="step"' : ''}><i>${ok && i !== at ? '✓' : i + 1}</i>${t}</button>`; }).join('')}</div>
-    ${at === 2 ? `<div class="mseg"><button class="${V.step === 1 ? 'on' : ''}" data-step="1">Écouter</button><button class="${V.step === 2 ? 'on' : ''}" data-step="2">Répéter</button></div>` : ''}`; mdNew = -1; return h;
+  const h = `<div class="mst" role="group" aria-label="Étapes de la leçon">${MST.map(([k, t, bit], i) => { const ok = s.done || (s.sv || 0) & bit; return `<button class="${i === at ? 'on' : ''}${ok ? ' d' : ''}${mdNew === i ? ' new' : ''}" data-step="${k}"${i === at ? ' aria-current="step"' : ''}><i>${ok && i !== at ? '✓' : i + 1}</i>${t}</button>`; }).join('')}</div>`; mdNew = -1; return h;
 }
-const mdFoot = () => V.step === 3 ? '' : `<div id="mft"><button class="btn" data-mnx="${{ 4: 0, 0: 1, 1: 2, 2: 3 }[V.step]}">Continuer : ${{ 4: 'comprendre', 0: 's’entraîner', 1: 'répéter à voix haute', 2: 'le quiz' }[V.step]}</button></div>`;
+const MNX = { 4: [0, 'Comprendre'], 0: [1, 'S’entraîner'], 1: [2, 'Répéter à voix haute'], 2: [3, 'Faire le quiz'] };
+/* Pose les pages dans la leçon ; après la dernière page on passe à l'étape suivante, avant la première à la précédente */
+let bkAt = {};
+const mdBook = (l, el, o) => { const k = V.lesson + '/' + V.step, st = V.step, at = bkAt[k]; el.closest('.pgz').classList.add('full'); return mountBook(el, $('#mft'), Object.assign({ at, next: MNX[st], back: st === 0, on: i => { bkAt[k] = i; }, past: d => { if (d > 0) mdNext(MNX[st][0]); else if (st === 0) { bkAt[V.lesson + '/4'] = 'end'; go({ step: 4 }); } } }, o)); };
+const mdSeg = () => stPos(V.step) === 2 ? `<div class="mseg"><button class="${V.step === 1 ? 'on' : ''}" data-step="1">Écouter</button><button class="${V.step === 2 ? 'on' : ''}" data-step="2">Répéter</button></div>` : '';
+const mdFoot = () => V.step === 3 ? '' : `<div id="mft"><button class="btn" data-mnx="${MNX[V.step][0]}">${MNX[V.step][1]}</button></div>`;
 function mdNext(k) {
   const s = S.lessons[V.lesson], bit = { 4: 1, 0: 2, 2: 4 }[V.step]; if (bit && !((s.sv || 0) & bit)) { s.sv = (s.sv || 0) | bit; mdNew = stPos(V.step); save(); } go({ step: k });
 }
@@ -1397,8 +1421,9 @@ function renderLesson() {
   app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(backLabel(l))}</button>
     <h1>${esc(l.title)}</h1></div></header>
     ${LIVRE[l.id] ? mdSteps(l) : `<div class="steps">${STEPS.map((s, i) => `<button class="${i === V.step ? 'on' : ''}" data-step="${i}">${s}</button>`).join('')}</div>`}
-    <section id="body"></section>${LIVRE[l.id] ? mdFoot() : ''}`; document.body.classList.toggle('mles', !!LIVRE[l.id] && V.step !== 3);
-  [stepIntro, stepListen, stepSay, stepQuiz, stepLivre][V.step](l, $('#body'));
+    ${LIVRE[l.id] ? `<div class="pgz">${mdSeg()}<section id="body"></section></div>${mdFoot()}` : '<section id="body"></section>'}`;
+  const fr = !!LIVRE[l.id] && V.step !== 3; document.body.classList.toggle('mles', fr); app.classList.toggle('lbk', fr);
+  ready = [stepIntro, stepListen, stepSay, stepQuiz, stepLivre][V.step](l, $('#body'));
 }
 /* Code couleur de la grammaire (leçons seulement, jamais dans les quiz) */
 const GCAT = { a: ['article', '#0d9488'], c: ['cas (fin du mot)', '#dc2626'], f: ['féminin', '#db2777'], d: ['duel', '#2563eb'], p: ['pluriel', '#16a34a'], r: ['pronom', '#7c3aed'], x: ['particule', '#ea580c'], v: ['préfixe du présent', '#0891b2'] };
@@ -1490,21 +1515,17 @@ function dlgPlay(i, tr) {
   const u = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); try { speechSynthesis.cancel(); } catch (e) {} playUrl(u, t).then(() => { end(); URL.revokeObjectURL(u); });
 }
 const DLGNO = `<p>Ces phrases viennent du livre : elles restent dans un fichier à toi. Choisis « Medine-complet » une seule fois, et tu les auras ici, traduites et avec le son.</p><label class="btn">Choisir le fichier<input type="file" hidden data-dlgf></label><p class="note" role="status"></p>`;
-/* Leçons où l'on peut lire comme dans un livre, page par page */
-const BOOKS = /^m([1-9]|1\d|20)$/; // tome 1
-const bookBtn = l => BOOKS.test(l.id) && window.openBook ? `<button class="btn fbk" data-a="book">📖 Lire en tournant les pages</button>` : '';
-function stepFiche(l, el, f) {
-  el.innerHTML = `<div class="fi"><section class="fres">${fRes(f)}</section>${bookBtn(l)}${fParts(f).map(([t, h]) => h === null ? `<details class="fs" id="fdlg"><summary><span>${t}</span></summary><div>${DLGNO}</div></details>` : fFold(t, h)).join('')}</div>
-  <div class="row"><button class="btn" data-step="1">Écouter les exemples</button></div>`;
-  const box = el.querySelector('#fdlg > div'), fill = async () => { const d = await dlgLoad(l.id); if (d && box.isConnected) box.innerHTML = '<p>Touche une phrase pour l’entendre.</p>' + fDlg(d.t); return d; };
-  fill();
-  el.onchange = async e => { const i = e.target.closest('[data-dlgf]'); if (!i || !i.files[0]) return; const st = box.querySelector('[role=status]'); st.textContent = 'Lecture du fichier…';
-    try { const r = await livreImport(i.files[0], n => { st.textContent = `Phrases rangées : ${n} %`; }); if (r === 'dlg') { toast('Les dialogues sont dans l’appli.'); fill(); } else st.textContent = 'Les pages du livre sont bien rangées. Pour les phrases, choisis « Medine-complet ».'; }
+/* « Comprendre » se lit comme le livre, page par page */
+async function stepFiche(l, el, f) {
+  const d = await dlgLoad(l.id); if (!el.isConnected) return;
+  el.onchange = async e => { const i = e.target.closest('[data-dlgf]'); if (!i || !i.files[0]) return; const st = i.closest('.bi').querySelector('[role=status]'); st.textContent = 'Lecture du fichier…';
+    try { const r = await livreImport(i.files[0], n => { st.textContent = `Phrases rangées : ${n} %`; }); if (r === 'dlg') { toast('Les dialogues sont dans l’appli.'); if (el.isConnected) stepFiche(l, el, f); } else st.textContent = 'Les pages du livre sont bien rangées. Pour les phrases, choisis « Medine-complet ».'; }
     catch (x) { st.textContent = x === 'format' ? 'Ce n’est pas le bon fichier. Choisis « Medine-complet ».' : 'Le fichier n’a pas pu être enregistré ici. Vérifie la place libre, puis réessaie.'; } i.value = ''; };
-  el.onclick = async e => { if (e.target.closest('[data-a=book]')) { const d = DLG.id === l.id && DLG.t ? DLG : await dlgLoad(l.id); openBook({ title: l.title, parts: [['', fRes(f)]].concat(fParts(f, 1).map(p => p[1] === null ? [p[0], d && d.t ? fDlg(d.t) : '<p>Pour lire ces phrases ici, choisis d’abord le fichier « Medine-complet » dans « Comprendre ».</p>'] : p)) }); } };
+  await mdBook(l, el, { parts: [['', fRes(f)]].concat(fParts(f, 1).map(p => p[1] === null ? [p[0], d && d.t ? '<p>Touche une phrase pour l’entendre.</p>' + fDlg(d.t) : DLGNO] : p)) });
 }
 function stepIntro(l, el) {
   const f = (window.MFICHES || {})[l.id]; if (f) return stepFiche(l, el, f); el.onclick = el.onchange = null;
+  if (LIVRE[l.id] && window.mountBook) return mdBook(l, el, { parts: [['', `<h2>Dans cette leçon</h2>` + l.intro.map(p => `<p class="itx">${seqAll(p)}</p>`).join('')]] });
   el.innerHTML = `<div class="intro">${l.intro.map(p => `<p>${seqAll(p)}</p>`).join('')}</div>${l.course === 'grammaire' && gcLegend(l) ? `<p class="note">Dans les exemples, chaque partie du mot a sa couleur :</p>${gcLegend(l)}<div class="gcex">${l.items.slice(0, 6).map(it => `<span lang="ar">${gcHTML(it.ar)}</span>`).join('')}</div>` : ''}
   <div class="row"><button class="btn" data-step="1">Écouter les ${l.kind === 'verse' ? 'versets' : 'exemples'}</button></div>`;
 }
@@ -1634,7 +1655,7 @@ function stepQuiz(l, el) {
   if (Q.i >= Q.qs.length) return quizEnd(l, el);
   const q = Q.qs[Q.i], big = q.it.ar.length > 3;
   const head = `<div class="note">${q.retry ? '<span class="retry">↻ À revoir</span><br>' : ''}Question ${Math.min(Q.i + 1, Q.qs.length)} sur ${Q.qs.length}</div><div class="bar"><i class="grow" style="--w0:${(Q.pw || 0)}%;width:${Q.pw = Q.i / Q.qs.length * 100}%"></i></div>`;
-  const tail = `<div id="qfoot"><div id="qfb"></div><button class="btn hide" id="nx">Suivant</button></div>`; document.body.classList.add('quiz');
+  const tail = `<div id="qfoot"><div id="qfb"></div><button class="btn hide" id="nx">Suivant</button></div>`; document.body.classList.add('quiz'); app.classList.add('qz');
   if (q.type === 'order') {
     const bank = q.bank || (q.bank = shuffle(q.words.map((w, k) => ({ w, k }))));
     if (JSON.stringify(bank.map(x => x.k)) === JSON.stringify(q.words.map((_, k) => k)) && bank.length > 1) bank.reverse();
@@ -1708,7 +1729,7 @@ function stepQuiz(l, el) {
   };
 }
 function quizEnd(l, el) {
-  document.body.classList.remove('quiz'); scrollTo(0, 0);
+  document.body.classList.remove('quiz'); app.classList.remove('qz'); scrollTo(0, 0);
   const pct = Math.round(Q.ok / Q.base * 100), pass = pct >= 70, s = S.lessons[l.id];
   if (!Q.saved) {
     Q.saved = 1; s.best = Math.max(s.best || 0, pct); if (pass && (!s.done || s.auto)) addXP(10); if (pass) { s.done = true; delete s.auto; planMark(l.id); } s.at = today(); if (pass) sfx('goal');
@@ -1871,7 +1892,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-a=home]')) { leaveLesson(); return; }
   const dl = e.target.closest('[data-dl]'); if (dl) { dlgPlay(+dl.dataset.dl, dl); return; }
   const fsay = e.target.closest('.fi [data-say],.bk [data-say]'); if (fsay) { document.querySelectorAll('.ft td.on').forEach(x => x.classList.remove('on')); fsay.classList.add('on'); speak(fsay.dataset.say).then(() => fsay.classList.remove('on')); return; }
-  const say = e.target.closest('.intro .ar-i,.gcex > span'); if (say) { speak(say.textContent.replace(/\u200D/g, '').trim()); return; }
+  const say = e.target.closest('.intro .ar-i,.itx .ar-i,.gcex > span'); if (say) { speak(say.textContent.replace(/\u200D/g, '').trim()); return; }
   const sb = e.target.closest('[data-sec]'); if (sb) { go({ sec: sb.dataset.sec, sub: null }); return; }
   const su = e.target.closest('[data-sub]'); if (su) { go({ sub: +su.dataset.sub }); return; }
   const tm = e.target.closest('[data-tome]'); if (tm) { openTome(tm); return; }
