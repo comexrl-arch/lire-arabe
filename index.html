@@ -555,13 +555,19 @@ const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } ca
 let sctx = null;
 /* Bruits de papier : page tournée (4 prises, jamais deux fois la même de suite), livre ouvert, refermé, reposé */
 const BRV = { page: .5, open: .4, close: .4, place: .3 }, BUF = {}; let brk = -1;
-function actSon() { if (!sctx) { sctx = new (window.AudioContext || window.webkitAudioContext)(); Object.entries(window.SONS || {}).forEach(([k, L]) => { BUF[k] = []; L.forEach(b => sctx.decodeAudioData(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, x => BUF[k].push(x), () => {})); }); } if (sctx.state !== 'running') sctx.resume().catch(() => {}); }
+/* iPhone : sans cela, le mode silencieux coupe ces sons (mais pas la récitation). Jamais pendant l'usage du micro, qu'il bloquerait */
+let sesMic = false; const session = mic => { sesMic = mic; try { const a = navigator.audioSession, t = mic ? 'auto' : 'playback'; if (a && a.type !== t) a.type = t; } catch (e) {} };
+/* au retour dans l'appli, l'iPhone peut laisser un moteur de son muet : on en refait un au toucher suivant */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible' && sctx) { const c = sctx; sctx = null; try { c.close().catch(() => {}); } catch (e) {} } });
+function actSon() { if (!sesMic) session(false); if (!sctx) { sctx = new (window.AudioContext || window.webkitAudioContext)(); Object.entries(window.SONS || {}).forEach(([k, L]) => { if (BUF[k]) return; BUF[k] = []; L.forEach(b => sctx.decodeAudioData(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, x => BUF[k].push(x), () => {})); }); } if (sctx.state !== 'running') sctx.resume().catch(() => {}); }
 function bruit(k) {
   const L = BUF[k]; if (!L || !L.length) return false; let i = Math.floor(Math.random() * L.length); if (k === 'page') { if (i === brk && L.length > 1) i = (i + 1) % L.length; brk = i; }
   const s = sctx.createBufferSource(), g = sctx.createGain(); s.buffer = L[i]; s.playbackRate.value = .96 + Math.random() * .08; g.gain.value = BRV[k]; s.connect(g); g.connect(sctx.destination); s.start(); return true;
 }
 /* l'iPhone n'autorise le son qu'après un toucher : on le prépare au premier */
 ['pointerup', 'click'].forEach(t => addEventListener(t, () => { if (UI.snd && (!sctx || sctx.state !== 'running')) try { actSon(); } catch (e) {} }, true));
+/* Réglages, « Oui » : fait entendre une page, et le dit si le téléphone refuse */
+function essaiSon() { try { actSon(); } catch (e) {} setTimeout(() => { sfx('page'); if (!sctx || sctx.state !== 'running') toast('Le téléphone bloque le son. Ferme l’appli, rouvre-la et réessaie.'); }, 250); }
 function sfx(kind) {
   if (!UI.snd) return;
   try {
@@ -725,9 +731,9 @@ let micStream = null;
 async function getMic() {
   const t = micStream && micStream.getAudioTracks()[0];
   if (t && t.readyState === 'live') return micStream;
-  micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); return micStream;
+  session(true); micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); return micStream;
 }
-function releaseMic() { if (rec) return; try { micStream && micStream.getTracks().forEach(t => t.stop()); } catch (e) {} micStream = null; }
+function releaseMic() { if (rec) return; try { micStream && micStream.getTracks().forEach(t => t.stop()); } catch (e) {} micStream = null; sesMic = false; }
 async function startRec(key, row) {
   if (rec) { stopRec(); return; }
   let stream;
@@ -773,7 +779,7 @@ function recognize(key, row) {
       res.innerHTML = hit ? `<b style="color:var(--ok)">Reconnu : bien prononcé.</b>` : `Entendu : <span class="ar-i">${esc(alts[0])}</span>. Réessaie en écoutant le modèle lentement.`;
     };
     sr.onerror = () => { res.textContent = 'Réécoute ta voix puis le modèle, et compare.'; };
-    sr.start();
+    session(true); sr.start();
   } catch (e) {}
 }
 
@@ -1938,7 +1944,7 @@ function renderProgress() {
   <div class="row"><button class="btn ghost" data-a="reset">Tout remettre à zéro</button></div><div id="rz"></div>`;
   app.onclick = e => {
     if (e.target.closest('[data-a=synon]')) { const v = $('#tok').value.trim(); if (!v) return; SY = { token: v }; saveSY(); toast('Synchro en cours…'); sync(true); }
-    const sn = e.target.closest('[data-snd]'); if (sn) { UI.snd = +sn.dataset.snd; saveUI(); sfx('ok'); render(); return; }
+    const sn = e.target.closest('[data-snd]'); if (sn) { UI.snd = +sn.dataset.snd; saveUI(); if (UI.snd) essaiSon(); render(); return; }
     const lt = e.target.closest('[data-lt]'); if (lt) { const it = C[0].lessons.concat(allLessons).flatMap(l => l.kind === 'letters' ? l.items : []).find(x => x.ar === lt.dataset.lt); speak((it && it.say) || lt.dataset.lt); return; }
     if (e.target.closest('[data-a=lesgo]')) { $('#les').scrollIntoView({ behavior: 'smooth' }); return; }
     if (e.target.closest('[data-a=syncnow]')) { toast('Synchro en cours…'); sync(true); }
