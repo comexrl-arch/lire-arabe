@@ -553,10 +553,19 @@ const UIK = 'lire-arabe.ui'; let UI = { arz: 1, snd: 1 }; try { UI = Object.assi
 const applyUI = () => document.documentElement.style.setProperty('--arz', UI.arz); applyUI();
 const saveUI = () => { try { localStorage.setItem(UIK, JSON.stringify(UI)); } catch (e) {} applyUI(); };
 let sctx = null;
+/* Bruits de papier : page tournée (4 prises, jamais deux fois la même de suite), livre ouvert, refermé, reposé */
+const BRV = { page: .5, open: .4, close: .4, place: .3 }, BUF = {}; let brk = -1;
+function actSon() { if (!sctx) { sctx = new (window.AudioContext || window.webkitAudioContext)(); Object.entries(window.SONS || {}).forEach(([k, L]) => { BUF[k] = []; L.forEach(b => sctx.decodeAudioData(Uint8Array.from(atob(b), c => c.charCodeAt(0)).buffer, x => BUF[k].push(x), () => {})); }); } if (sctx.state !== 'running') sctx.resume().catch(() => {}); }
+function bruit(k) {
+  const L = BUF[k]; if (!L || !L.length) return false; let i = Math.floor(Math.random() * L.length); if (k === 'page') { if (i === brk && L.length > 1) i = (i + 1) % L.length; brk = i; }
+  const s = sctx.createBufferSource(), g = sctx.createGain(); s.buffer = L[i]; s.playbackRate.value = .96 + Math.random() * .08; g.gain.value = BRV[k]; s.connect(g); g.connect(sctx.destination); s.start(); return true;
+}
+/* l'iPhone n'autorise le son qu'après un toucher : on le prépare au premier */
+['pointerup', 'click'].forEach(t => addEventListener(t, () => { if (UI.snd && (!sctx || sctx.state !== 'running')) try { actSon(); } catch (e) {} }, true));
 function sfx(kind) {
   if (!UI.snd) return;
   try {
-    sctx = sctx || new (window.AudioContext || window.webkitAudioContext)(); if (sctx.state === 'suspended') sctx.resume();
+    actSon(); if (bruit(kind)) return; if (BRV[kind]) kind = 'tap';
     const notes = { ok: [[660, 0], [880, .09]], ko: [[220, 0], [196, .12]], goal: [[523, 0], [659, .1], [784, .2], [1047, .3]], tap: [[520, 0]] }[kind] || [];
     notes.forEach(([f, t]) => { const o = sctx.createOscillator(), g = sctx.createGain(), t0 = sctx.currentTime + t; o.type = kind === 'ko' ? 'triangle' : 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(kind === 'tap' ? .05 : .12, t0 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + (kind === 'ko' ? .25 : .22)); o.connect(g); g.connect(sctx.destination); o.start(t0); o.stop(t0 + .3); });
     if (navigator.vibrate && kind === 'ko') navigator.vibrate(60);
@@ -1451,7 +1460,8 @@ function film(cv, bg, pg, back, done) {
     p.animate([{ clipPath: cut }, { clipPath: cut, offset: .7, easing: E }, { clipPath: 'inset(0 0 0 0 round 0px)' }], opt),
     c.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(0)', offset: .39, easing: 'cubic-bezier(.45,0,.35,1)' }, { transform: 'rotateY(-168deg)', offset: .78 }, { transform: 'rotateY(-168deg)' }], opt),
     dim.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }], opt)];
-  let over = 0; const end = () => { if (over) return; over = 1; film.end = null; cv.style.visibility = ''; o.remove(); done && done(); }; film.end = end; o.onclick = end; A[0].onfinish = end; setTimeout(end, D + 250);
+  const son = [[.37, 'open'], [.5, 'page']].map(([t, k]) => setTimeout(() => sfx(k), D * t));
+  let over = 0; const end = () => { if (over) return; over = 1; son.forEach(clearTimeout); film.end = null; cv.style.visibility = ''; o.remove(); done && done(); }; film.end = end; o.onclick = end; A[0].onfinish = end; setTimeout(end, D + 250);
 }
 /* Fermer un livre : la page redevient un livre ouvert, les feuilles puis la couverture se rabattent, le livre se soulève et reprend sa place sur l'étagère */
 function rentre(o, cv, { vw, vh, r, PH, H, k0, k1, dim, lv, p, c }, done) {
@@ -1467,8 +1477,8 @@ function rentre(o, cv, { vw, vh, r, PH, H, k0, k1, dim, lv, p, c }, done) {
   /* une fois fermé, seules la reliure et la tranche restent : rien ne dépasse quand le livre s'incline */
   lv.querySelectorAll('.pg,.flt').forEach(x => x.animate([{ visibility: 'visible' }, { visibility: 'visible', offset: .6 }, { visibility: 'hidden', offset: .601 }, { visibility: 'hidden' }], opt));
   lv.querySelectorAll('.dos,.blc').forEach(x => x.animate([{ opacity: 1 }, { opacity: 1, offset: .9 }, { opacity: 0 }], opt));
-  const son = setTimeout(() => sfx('tap'), D * .55); let over = 0;
-  const end = e => { if (over) return; over = 1; clearTimeout(son); film.end = null; cv.style.visibility = ''; o.remove();
+  const son = [[.2, 'page'], [.545, 'close'], [.945, 'place']].map(([t, k]) => setTimeout(() => sfx(k), D * t)); let over = 0;
+  const end = e => { if (over) return; over = 1; son.forEach(clearTimeout); film.end = null; cv.style.visibility = ''; o.remove();
     /* les voisins bougent à peine quand le livre se pose */
     if (e && e.type === 'finish') { const l = cv.closest('.liv'), v = (x, s) => x && x.matches('.liv') && x.animate([{ transform: 'none' }, { transform: `translateX(${s}px)`, offset: .4 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); v(l.previousElementSibling, -2); v(l.nextElementSibling, 2); }
     done && done(); };
@@ -1479,11 +1489,11 @@ function openBook(k) {
   const to = { sec: BKS[k][0], sub: BKS[k][1], sura: null, quiet: true }, cv = document.querySelector(`.liv[data-bk="${k}"] .cv`); if (film.end) return film.end(); lastL = null; homeY = scrollY;
   if (calm() || !cv || !cv.animate || !APPX.snap) return go(to);
   const bg = APPX.snap(), r = cv.getBoundingClientRect(), ghost = cv.cloneNode(true); ghost.style.cssText += `;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;font-size:${getComputedStyle(cv).fontSize}`; document.body.append(ghost);
-  go(to); levels(); sfx('tap'); film(ghost, bg, APPX.snap(), false); ghost.remove();
+  go(to); levels(); film(ghost, bg, APPX.snap(), false); ghost.remove();
 }
 function closeBook(k, change) {
   if (film.end) film.end(); const still = calm() || !APPX.snap, pg = still ? null : APPX.snap(); change(); app.querySelectorAll('.daily,.rayon').forEach(e => { e.style.animation = 'none'; }); scrollTo(0, homeY);
-  const cv = document.querySelector(`.liv[data-bk="${k}"] .cv`); if (still || !cv) return; const r = cv.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight - 70) cv.scrollIntoView({ block: 'center' }); sfx('tap'); film(cv, null, pg, true);
+  const cv = document.querySelector(`.liv[data-bk="${k}"] .cv`); if (still || !cv) return; const r = cv.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight - 70) cv.scrollIntoView({ block: 'center' }); film(cv, null, pg, true);
 }
 let mdNew = -1;
 function mdSteps(l) {
@@ -1918,7 +1928,7 @@ function renderProgress() {
   ${window.NO ? NO.progress() : ''}
   <h2>Réglages</h2>
   <div class="uiset"><span>Taille de l’arabe :</span>${[[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']].map(([z, n]) => `<button data-arz="${z}" class="${UI.arz == z ? 'on' : ''}">${n}</button>`).join('')}</div>
-  <div class="uiset"><span>Sons de réussite :</span><button data-snd="1" class="${UI.snd ? 'on' : ''}">Oui</button><button data-snd="0" class="${UI.snd ? '' : 'on'}">Non</button></div>
+  <div class="uiset"><span>Sons (pages, réussite) :</span><button data-snd="1" class="${UI.snd ? 'on' : ''}">Oui</button><button data-snd="0" class="${UI.snd ? '' : 'on'}">Non</button></div>
   <p class="note">Objectif du jour : ${GOAL} points (une bonne réponse = 2 points, une carte révisée = 1, une leçon réussie = 10).</p>
   ${syncBox()}
   <h2>L’alphabet</h2><p class="note">Touche une lettre pour l’entendre. Bleu clair : apprise. Bleu foncé : bien mémorisée.</p>
