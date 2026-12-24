@@ -328,6 +328,23 @@ header.top.secHead{background:var(--sh);color:#fff}
 .nrule{margin-top:18px}.nrule summary{min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:underline;cursor:pointer}.nlist{display:grid;gap:8px;margin:10px 0}.nrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:start;font:inherit;background:var(--card);color:var(--ink);border:1.5px solid var(--gold2,#ccc);border-radius:14px;padding:12px 14px;min-height:54px}.nrow b{font-weight:600;font-size:16px;line-height:1.35}.nrow span:last-child{flex:none;display:flex;gap:8px;align-items:center;font-size:14px}.notion .ovb>.nlist .nrow:not(button){flex-wrap:wrap}.npip{display:inline-flex;gap:4px}.npip i{width:10px;height:10px;border-radius:50%;border:1.5px solid light-dark(#92600a,#f2c869)}.npip .on{background:light-dark(#92600a,#f2c869)}.nlink{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;padding:10px 0;min-height:44px}#nquiz{margin:18px 0}
 </style>
 <link rel="stylesheet" href="theme.css">
+<style id="fiche-css">
+.fi,.bk{--fo:light-dark(#92600a,#f2c869);--fl:color-mix(in srgb,var(--fo) 32%,transparent);--g-r:light-dark(#7c3aed,#c4a5ff);--g-d:light-dark(#2563eb,#8db4ff);--g-p:light-dark(#157f3c,#6fdc95);--g-f:light-dark(#db2777,#ff9acb);--g-c:light-dark(#dc2626,#ff8a80);--g-a:light-dark(#0b7d73,#5fd8cb);--g-x:light-dark(#c2410c,#ffb07a);--g-v:light-dark(#0e7490,#6fd6ea)}
+.fi h2{font-size:21px;line-height:1.3;margin:0 0 8px}.fs>div>h3:first-child{margin-top:2px!important}.fi h3{font-size:18px;line-height:1.3;margin:18px 0 8px}.fi p{margin:0 0 10px;line-height:1.5;font-size:17px}
+.fres{background:var(--card);border:1.5px solid var(--fl);border-radius:18px;padding:16px;margin:0 0 14px}
+.fpts{display:grid;gap:9px}.fpts div{display:flex;gap:12px;align-items:center;font-size:17px;line-height:1.35}.fpts i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--fo);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:16px}
+.fs{background:var(--card);border:1.5px solid var(--fl);border-radius:16px;margin:0 0 10px;overflow:hidden}.fs>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;font-size:18px;font-weight:600;line-height:1.3}.fs summary::-webkit-details-marker{display:none}.fs>summary::after{content:'';flex:none;width:10px;height:10px;border-right:2.5px solid var(--fo);border-bottom:2.5px solid var(--fo);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}.fs[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}.fs>div{padding:2px 12px 14px}
+.fs .fs{border-radius:12px;margin:12px 0 0}.fs .fs>summary{font-size:16px;min-height:48px;padding:8px 12px}.fs .fs>div{padding:2px 6px 10px}
+.ft{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1.5px solid var(--fl);border-radius:14px;overflow:hidden;margin:0 0 12px}.ft:last-child{margin-bottom:0}
+.ft th{font-size:14px;font-weight:600;text-align:center;padding:9px 4px;line-height:1.25;background:color-mix(in srgb,var(--fo) 13%,transparent)}.ft th.ar{font-size:20px}.ft td{border-top:1px solid var(--fl);padding:5px 4px;text-align:center;vertical-align:middle;font-size:16px;line-height:1.3}.ft tr:first-child td{border-top:0}
+.ft td.fa{font-family:'HW Naskh','Scheherazade New',serif;font-size:calc(26px*var(--arz,1));line-height:1.75;direction:rtl;cursor:pointer}.ft td.fa.lg{font-size:calc(23px*var(--arz,1))}.ft td.fa:active,.fdl tr:active{background:color-mix(in srgb,var(--fo) 14%,transparent)}.ft .on{background:color-mix(in srgb,var(--fo) 20%,transparent)}
+.ft td.fr{text-align:start;padding-inline:10px 4px;font-size:15.5px}.ft td.fr small,.ft small{font-size:14px;opacity:.85;display:block}.ft td.em{font-size:23px;width:36px;padding-left:8px}.ft td.fr b{font-weight:600}
+.fe{border:1.5px solid var(--fl);border-radius:14px;padding:8px 12px;text-align:center;margin:0 0 12px;cursor:pointer}.fe .fa{display:block;font-family:'HW Naskh','Scheherazade New',serif;font-size:calc(29px*var(--arz,1));line-height:1.8;direction:rtl}.fe small{font-size:15px}
+.fdl td{text-align:start;padding:9px 12px;cursor:pointer}.fdl .q{color:var(--fo);font-size:14px;font-weight:600;display:block;opacity:1}.fdl .fa{display:block;direction:rtl;text-align:right;font-family:'HW Naskh','Scheherazade New',serif;font-size:calc(28px*var(--arz,1));line-height:1.75}.fdl i{display:block;font-style:normal;opacity:.8;font-size:15px}.fdl b{display:block;font-size:17px;font-weight:600;margin-top:2px}
+.ft.f2 td.fa{white-space:nowrap}.ft.fm td.fa{font-size:calc(24px*var(--arz,1));padding-inline:3px}.ft.fm td.fr{font-size:15px;padding-left:6px}.fi p .ar-i{display:inline-block;max-width:100%}
+.fleg{display:flex;flex-wrap:wrap;gap:5px 14px;margin:-4px 2px 12px;font-size:14px}.fleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px;background:currentColor}
+.fbk{width:100%;margin:0 0 14px}
+</style>
 </head>
 <body>
 <main id="app"><p style="padding:40px 0">Chargement des leçons…</p></main>
@@ -1234,7 +1251,8 @@ const livreDB = () => new Promise((ok, ko) => { const r = indexedDB.open('lire-a
 const livreGet = async keys => { const db = await livreDB(); try { return await Promise.all(keys.map(k => new Promise((ok, ko) => { const q = db.transaction('p').objectStore('p').get(k); q.onsuccess = () => ok(q.result); q.onerror = () => ko(q.error); }))); } finally { db.close(); } };
 /* Le fichier est un PDF normal ; « %LIVRE position longueur », à la fin, donne la place de chaque page */
 async function livreImport(file, tell) {
-  const tail = await file.slice(-3000).text(), m = tail.match(/%LIVRE (\d+) (\d+)/); if (!m) throw 'format';
+  const tail = await file.slice(-3000).text(), dm = tail.match(/%DIALOGUES (\d+) (\d+)/); if (dm) return dlgImport(file, +dm[1], +dm[2], tell);
+  const m = tail.match(/%LIVRE (\d+) (\d+)/); if (!m) throw 'format';
   const ix = JSON.parse(await file.slice(+m[1], +m[1] + +m[2]).text()), db = await livreDB();
   try {
     for (let i = 0; i < ix.length; i += 40) {
@@ -1252,9 +1270,10 @@ async function stepLivre(l, el) {
   if (!here()) return;
   livreUrls.forEach(u => URL.revokeObjectURL(u)); livreUrls = [];
   if (P.length && P.every(Boolean)) {
-    el.innerHTML = `<p class="note">Les pages du livre, tome ${t}. Écarte deux doigts pour agrandir.</p>
+    el.innerHTML = `<p class="note">Les pages du livre, tome ${t}. Écarte deux doigts pour agrandir.</p>${bookBtn(l)}
     <div class="livre">${P.map((p, i) => { const u = URL.createObjectURL(new Blob([p.d], { type: 'image/jpeg' })); livreUrls.push(u); return `<img src="${u}" width="${p.w}" height="${p.h}" loading="lazy" alt="Page ${i + 1} sur ${P.length} de la leçon">`; }).join('')}</div>
     <div class="row"><button class="btn" data-step="0">Comprendre la leçon</button></div>`;
+    el.onclick = e => { if (e.target.closest('[data-a=book]')) openBook({ title: l.title, imgs: [...el.querySelectorAll('.livre img')].map(i => i.src) }); };
     return;
   }
   el.innerHTML = `<div class="soon livre0"><b>Les pages du livre ne sont pas encore sur cet appareil.</b>
@@ -1263,7 +1282,7 @@ async function stepLivre(l, el) {
   el.querySelector('input').onchange = async e => {
     const f = e.target.files[0], st = el.querySelector('[role=status]'); if (!f) return;
     st.textContent = 'Lecture du fichier…';
-    try { await livreImport(f, n => { st.textContent = `Pages rangées : ${n} %`; }); toast('Les quatre tomes sont dans l’appli.'); if (here()) stepLivre(l, el); }
+    try { await livreImport(f, n => { st.textContent = `Pages rangées : ${n} %`; }); toast('Le fichier est rangé dans l’appli.'); if (here()) stepLivre(l, el); }
     catch (x) { st.textContent = x === 'format' ? 'Ce n’est pas le bon fichier. Choisis « Livres-Medine », celui préparé pour l’appli.' : 'Les pages n’ont pas pu être enregistrées ici. Vérifie la place libre sur l’appareil, puis réessaie.'; }
     e.target.value = '';
   };
@@ -1293,7 +1312,7 @@ function gcHTML(ar, mk) {
     // chaque morceau est mis en forme seul (inline-block), les ZWJ gardent les formes liées
     const lead = t.match(/^\s*/)[0], trail = t.match(/\s*$/)[0], core = t.trim();
     const pieces = core.split(/(\s+)/);
-    const html = pieces.map((s, j) => /^\s+$/.test(s) ? s : `<span class="gcp"${c ? ` style="color:${GCAT[c][1]}"` : ''}>${(j === 0 && joinBefore ? '\u200D' : '') + esc(s) + (j === pieces.length - 1 && joinAfter ? '\u200D' : '')}</span>`).join('');
+    const html = pieces.map((s, j) => /^\s+$/.test(s) ? s : `<span class="gcp"${c ? ` style="color:var(--g-${c},${GCAT[c][1]})"` : ''}>${(j === 0 && joinBefore ? '\u200D' : '') + esc(s) + (j === pieces.length - 1 && joinAfter ? '\u200D' : '')}</span>`).join('');
     out += lead + html + trail;
     prev = t;
   });
@@ -1329,7 +1348,60 @@ function autoGC(ar, fr) {
   }).join('');
 }
 const gcMark = (l, it) => l.course === 'grammaire' ? (window.GCOL || {})[it.ar] : /^medine/.test(l.course) ? autoGC(it.ar, it.fr) : null;
+/* ---------- « Comprendre » de Médine : résumé ouvert, le reste replié (contenu : window.MFICHES, outils-comprendre) ---------- */
+const FAR = /[\u0600-\u06FF]/, fPlain = s => s.replace(/\{[a-z]:([^}]*)\}/g, '$1').replace(/\+/g, ' ').replace(/\s+/g, ' ').trim();
+const fAr = a => { const m = a.match(/^(.*\s)?(\S+ ؟)$/); // le « ؟ » reste avec le dernier mot
+  return m && !/\}[^{]*$/.test((m[2].match(/^[^{]*\}/) || [''])[0]) ? gcHTML(m[1] || '', m[1] || '') + `<span style="white-space:nowrap">${gcHTML(m[2], m[2])}</span>` : gcHTML(a, a); };
+/* la marque de sens (LRM) seulement APRÈS la phrase arabe : à l'intérieur, elle en changerait l'ordre des mots */
+const fIn = t => esc(t).replace(/\[([^\]]+)\]/g, (_, a) => `<span class="ar-i" lang="ar" dir="rtl" data-say="${fPlain(a)}">${fAr(a)}</span>\u200E`);
+const fCell = (x, k) => {
+  if (!FAR.test(x)) return `<td class="${k ? '' : 'fr'}">${esc(x).replace(/~(.*)/, '<small>$1</small>')}</td>`;
+  if (/[a-zà-ÿ]/i.test(x.replace(/\{[a-z]:/g, ''))) return `<td class="fr">${esc(x.split('~')[0])}<small>${fIn((x.split('~')[1] || '').replace(/[\u0600-\u06FF]+/g, '[$&]'))}</small></td>`;
+  const p = fPlain(x), say = p.length > 2; return `<td class="fa${p.length > 16 ? ' lg' : ''}" lang="ar"${say ? ` data-say="${p}"` : ''}>${fAr(x)}</td>`;
+};
+const fLeg = r => { const u = new Set(); r.flat().forEach(x => x.replace(/\{([a-z]):/g, (_, c) => u.add(c))); return u.size > 1 ? `<div class="fleg">${[...u].map(c => `<span><i style="color:var(--g-${c},${GCAT[c][1]})"></i>${GCAT[c][0]}</span>`).join('')}</div>` : ''; };
+const fTab = t => `<table class="ft${t.h.length === 2 ? ' f2' : ''}">${t.h.some(Boolean) ? `<thead><tr>${t.h.map(h => `<th${FAR.test(h) ? ' class="ar"' : ''}>${esc(h).replace(/~(.*)/, '<small>$1</small>')}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.r.map(r => `<tr>${r.map((x, i) => fCell(x, i)).join('')}</tr>`).join('')}</tbody></table>${fLeg(t.r)}`;
+const fFold = (t, h) => `<details class="fs"><summary><span>${fIn(t)}</span></summary><div>${h}</div></details>`;
+const fBlocks = (b, flat) => b.map(x => typeof x === 'string' ? `<p>${fIn(x)}</p>` : x.e ? `<div class="fe" data-say="${fPlain(x.e[0])}"><span class="fa" lang="ar">${fAr(x.e[0])}</span><small>${esc(x.e[1])}</small></div>` : x.d ? (flat ? `<h3>${esc(x.d.replace(/^Voir /, '').replace(/^./, c => c.toUpperCase()))}</h3>${fBlocks(x.b, 1)}` : fFold(x.d, fBlocks(x.b))) : fTab(x)).join('');
+const fWho = w => `<table class="ft"><tbody>${w.map(([e, n, d]) => `<tr><td class="em">${e}</td><td class="fr"><b>${esc(n)}</b><small style="font-size:15px">${esc(d)}</small></td></tr>`).join('')}</tbody></table>`;
+const fMots = m => m.map(t => `<h3>${esc(t.t)}</h3><table class="ft fm"><thead><tr><th></th><th></th>${t.h.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map(([e, f, a, b]) => `<tr><td class="em">${e}</td><td class="fr">${esc(f)}</td>${fCell(a, 1)}${fCell(b, 1)}</tr>`).join('')}</tbody></table>`).join('');
+const fExo = x => `<table class="ft"><tbody>${x.map(([n, t]) => `<tr><td class="fr" style="width:1%;white-space:nowrap;padding-right:10px"><b>${esc(n)}</b></td><td class="fr">${fIn(t)}</td></tr>`).join('')}</tbody></table>`;
+const fRes = f => `<h2>Dans cette leçon</h2><p>${fIn(f.r)}</p>${f.p.length ? `<div class="fpts">${f.p.map((p, i) => `<div><i>${i + 1}</i><span>${fIn(p)}</span></div>`).join('')}</div>` : ''}`;
+const fDlg = t => { let i = -1; return t.map(x => x.length === 1 ? `</tbody></table><h3>${esc(x[0])}</h3><table class="ft fdl"><tbody>` : `<tr data-dl="${++i}"><td>${x[0] ? `<small class="q">${esc(x[0])}</small>` : ''}<span class="fa" lang="ar">${fAr(x[1])}</span><i>${esc(x[2])}</i><b>${esc(x[3])}</b></td></tr>`).join('').replace('</tbody></table>', '') + '</tbody></table>'; };
+/* Toutes les parties, dans l'ordre : [titre, html] ; flat = tout déplié (livre) */
+const fParts = (f, flat) => [].concat(f.w ? [['De qui, de quoi parle-t-on ?', fWho(f.w)]] : [], [['Le texte du livre, phrase par phrase', null]], f.s.map(s => [s.t, fBlocks(s.b, flat)]), f.m ? [['Les mots de la leçon', fMots(f.m)]] : [], f.x ? [['Ce que demandent les exercices', fExo(f.x)]] : []);
+/* Dialogues : fichier personnel « Dialogues-Medine », gardé sur l'appareil seulement (texte protégé, jamais en ligne) */
+let DLG = { id: null, a: [] };
+async function dlgImport(file, o, n, tell) {
+  const ix = JSON.parse(await file.slice(o, o + n).text()), db = await livreDB(); let k = 0;
+  try { for (const [id, t, s] of ix) { const a = s.length ? s[0][0] : 0, z = s.length ? s[s.length - 1] : [0, 0], buf = await file.slice(a, z[0] + z[1]).arrayBuffer();
+    await new Promise((ok, ko) => { const x = db.transaction('p', 'readwrite'); x.objectStore('p').put({ t, a: s.map(([p, l]) => buf.slice(p - a, p - a + l)) }, 'dlg-' + id); x.oncomplete = ok; x.onerror = x.onabort = () => ko(x.error); });
+    tell(Math.round(++k / ix.length * 100)); } } finally { db.close(); }
+  try { navigator.storage.persist(); } catch (e) {}
+  return 'dlg';
+}
+const dlgLoad = async id => { let d = null; try { [d] = await livreGet(['dlg-' + id]); } catch (e) {} DLG = { id, a: d ? d.a : [], t: d && d.t }; return d; };
+function dlgPlay(i, tr) {
+  const b = DLG.a[i], t = tr && tr.querySelector('.fa').textContent; document.querySelectorAll('.fdl .on').forEach(x => x.classList.remove('on')); if (tr) tr.classList.add('on');
+  const end = () => tr && tr.classList.remove('on'); if (!b) return speak(t).then(end);
+  const u = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); try { speechSynthesis.cancel(); } catch (e) {} playUrl(u, t).then(() => { end(); URL.revokeObjectURL(u); });
+}
+const DLGNO = `<p>Ces phrases viennent du livre : elles restent dans un fichier à toi. Choisis « Dialogues-Medine » une seule fois, et tu les auras ici, traduites et avec le son.</p><label class="btn">Choisir le fichier<input type="file" hidden data-dlgf></label><p class="note" role="status"></p>`;
+/* Leçons où l'on peut lire comme dans un livre, page par page (essai) */
+const BOOKS = new Set(['m10']);
+const bookBtn = l => BOOKS.has(l.id) && window.openBook ? `<button class="btn fbk" data-a="book">📖 Lire en tournant les pages</button>` : '';
+function stepFiche(l, el, f) {
+  el.innerHTML = `<div class="fi"><section class="fres">${fRes(f)}</section>${bookBtn(l)}${fParts(f).map(([t, h]) => h === null ? `<details class="fs" id="fdlg"><summary><span>${t}</span></summary><div>${DLGNO}</div></details>` : fFold(t, h)).join('')}</div>
+  <div class="row"><button class="btn" data-step="1">Écouter les exemples</button></div>`;
+  const box = el.querySelector('#fdlg > div'), fill = async () => { const d = await dlgLoad(l.id); if (d && box.isConnected) box.innerHTML = '<p>Touche une phrase pour l’entendre.</p>' + fDlg(d.t); return d; };
+  fill();
+  el.onchange = async e => { const i = e.target.closest('[data-dlgf]'); if (!i || !i.files[0]) return; const st = box.querySelector('[role=status]'); st.textContent = 'Lecture du fichier…';
+    try { const r = await livreImport(i.files[0], n => { st.textContent = `Phrases rangées : ${n} %`; }); if (r === 'dlg') { toast('Les dialogues sont dans l’appli.'); fill(); } else st.textContent = 'Les pages du livre sont bien rangées. Pour les phrases, choisis « Dialogues-Medine ».'; }
+    catch (x) { st.textContent = x === 'format' ? 'Ce n’est pas le bon fichier. Choisis « Dialogues-Medine ».' : 'Le fichier n’a pas pu être enregistré ici. Vérifie la place libre, puis réessaie.'; } i.value = ''; };
+  el.onclick = async e => { if (e.target.closest('[data-a=book]')) { const d = DLG.id === l.id && DLG.t ? DLG : await dlgLoad(l.id); openBook({ title: l.title, parts: [['', fRes(f)]].concat(fParts(f, 1).map(p => p[1] === null ? [p[0], d && d.t ? fDlg(d.t) : '<p>Pour lire ces phrases ici, choisis d’abord le fichier « Dialogues-Medine » dans « Comprendre ».</p>'] : p)) }); } };
+}
 function stepIntro(l, el) {
+  const f = (window.MFICHES || {})[l.id]; if (f) return stepFiche(l, el, f); el.onclick = el.onchange = null;
   el.innerHTML = `<div class="intro">${l.intro.map(p => `<p>${seqAll(p)}</p>`).join('')}</div>${l.course === 'grammaire' && gcLegend(l) ? `<p class="note">Dans les exemples, chaque partie du mot a sa couleur :</p>${gcLegend(l)}<div class="gcex">${l.items.slice(0, 6).map(it => `<span lang="ar">${gcHTML(it.ar)}</span>`).join('')}</div>` : ''}
   <div class="row"><button class="btn" data-step="1">Écouter les ${l.kind === 'verse' ? 'versets' : 'exemples'}</button></div>`;
 }
@@ -1694,6 +1766,8 @@ document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]'); if (o) { const l = lessonById(o.dataset.open); if (!unlocked(l)) { toast('Réussis d’abord la leçon précédente.'); return; } go({ lesson: l.id, step: openStep(l.id), from: V.view === 'progres' ? 'progres' : V.sec === 'coran' && !/^su-/.test(l.id) ? 'coran' : null }); return; }
   const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
   if (e.target.closest('[data-a=home]')) { leaveLesson(); return; }
+  const dl = e.target.closest('[data-dl]'); if (dl) { dlgPlay(+dl.dataset.dl, dl); return; }
+  const fsay = e.target.closest('.fi [data-say],.bk [data-say]'); if (fsay) { document.querySelectorAll('.ft td.on').forEach(x => x.classList.remove('on')); fsay.classList.add('on'); speak(fsay.dataset.say).then(() => fsay.classList.remove('on')); return; }
   const say = e.target.closest('.intro .ar-i,.gcex > span'); if (say) { speak(say.textContent.replace(/\u200D/g, '').trim()); return; }
   const sb = e.target.closest('[data-sec]'); if (sb) { go({ sec: sb.dataset.sec, sub: null }); return; }
   const su = e.target.closest('[data-sub]'); if (su) { go({ sub: +su.dataset.sub }); return; }
