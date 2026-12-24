@@ -468,9 +468,11 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
       const heads = () => { const a = []; while (box.lastElementChild && /^H[23]$/.test(box.lastElementChild.tagName)) { a.unshift(box.lastElementChild); box.lastElementChild.remove(); } return a; };
       for (const [t, h] of o.parts) {
         const tmp = document.createElement('div'); tmp.innerHTML = (t ? `<h2>${t.replace(/\[|\]/g, '')}</h2>` : '') + h;
-        if (used() > max() * .5) flush();
+        if (used() > max() * .5 || tmp.querySelector('.cid')) flush();
         for (const b of [...tmp.children]) {
           box.append(b); if (!full()) continue;
+          if (b.matches('.fleg') && b.previousElementSibling?.matches('.cj')) { b.remove(); continue; } /* pas de légende seule sur une page */
+          if (b.matches('.cj') && box.children.length > 1) { b.remove(); const hs = heads(); if (box.children.length) flush(); box.append(...hs, b); if (!full()) continue; } /* un tableau de conjugaison reste entier s'il tient sur une page */
           if (b.tagName === 'TABLE') {
             const rows = [...b.tBodies[0].rows], head = b.tHead; let cur = b; rows.forEach(r => r.remove());
             const fresh = () => { const c = b.cloneNode(false); if (head) c.append(head.cloneNode(true)); c.append(document.createElement('tbody')); return c; };

@@ -342,7 +342,7 @@ header.top.secHead{background:var(--sh);color:#fff}
 .ft td.fr{text-align:start;padding-inline:10px 4px;font-size:15.5px}.ft td.fr small,.ft small{font-size:14px;opacity:.85;display:block}.ft td.em{font-size:23px;width:36px;padding-left:8px}.ft td.fr b{font-weight:600}
 .fe{border:1.5px solid var(--fl);border-radius:14px;padding:8px 12px;text-align:center;margin:0 0 12px;cursor:pointer}.fe .fa{display:block;font-family:'HW Naskh','Scheherazade New',serif;font-size:calc(29px*var(--arz,1));line-height:1.8;direction:rtl}.fe small{font-size:15px}
 .fdl td{text-align:start;padding:9px 12px;cursor:pointer}.fdl .q{color:var(--fo);font-size:14px;font-weight:600;display:block;opacity:1}.fdl .fa{display:block;direction:rtl;text-align:right;font-family:'HW Naskh','Scheherazade New',serif;font-size:calc(28px*var(--arz,1));line-height:1.75}.fdl i{display:block;font-style:normal;opacity:.8;font-size:15px}.fdl b{display:block;font-size:17px;font-weight:600;margin-top:2px}
-.ft.f2 td.fa{white-space:nowrap}.ft.fm td.fa{font-size:calc(24px*var(--arz,1));padding-inline:3px}.ft.fm td.fr{font-size:15px;padding-left:6px}.fi p .ar-i{display:inline-block;max-width:100%}
+.ft.lgc td.fa{font-size:calc(22px*var(--arz,1));padding-inline:2px}.fi h3 .ar-i{display:inline-block;font-size:24px;line-height:1.7;font-weight:400}.cid td.fa{line-height:1.55}.fq small i{display:block;opacity:.75;font-style:normal;font-size:13.5px;margin-top:2px}.ft.f2 td.fa{white-space:nowrap}.ft.fm td.fa{font-size:calc(24px*var(--arz,1));padding-inline:3px}.ft.fm td.fr{font-size:15px;padding-left:6px}.fi p .ar-i{display:inline-block;max-width:100%}
 .fleg{display:flex;flex-wrap:wrap;gap:5px 14px;margin:-4px 2px 12px;font-size:14px}.fleg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px;background:currentColor}
 </style>
 <style id="med-css">
@@ -738,11 +738,13 @@ function recognize(key, row) {
 let V = { view: 'parcours', lesson: null, step: 0 };
 /* Trois mouvements, toujours les mêmes : la couverture (ouvrir ou refermer un livre), la page qui tourne (avancer ou reculer dans une leçon), le glissement (changer de partie de l'appli) */
 const STO = [4, 0, 1, 2, 3];
+/* Leçons présentées comme un livre à feuilleter : Médine et la grammaire (sans l'étape « Lire ») */
+const enLivre = l => !!l && (!!LIVRE[l.id] || (l.course === 'grammaire' && !!(window.MFICHES || {})[l.id]));
 let ready = null;
 const go = (patch) => {
   const n = Object.assign({}, V, patch), q = patch.quiet || !window.turnScreen;
   if (!q && V.sec && !V.lesson && !n.sec && !n.lesson && V.view === 'parcours' && n.view === 'parcours') return closeBook(bkOf(V), () => move(Object.assign({ quiet: true }, patch)));
-  let d = 0, z = null; if (!q && (V.lesson || n.lesson)) { if (V.lesson !== n.lesson) d = n.lesson ? 1 : -1; else if (patch.step !== undefined) { d = STO.indexOf(n.step) - STO.indexOf(V.step); if (LIVRE[n.lesson] && n.step !== 3 && V.step !== 3) z = '.pgz'; } }
+  let d = 0, z = null; if (!q && (V.lesson || n.lesson)) { if (V.lesson !== n.lesson) d = n.lesson ? 1 : -1; else if (patch.step !== undefined) { d = STO.indexOf(n.step) - STO.indexOf(V.step); if (enLivre(lessonById(n.lesson)) && n.step !== 3 && V.step !== 3) z = '.pgz'; } }
   if (!q && !V.lesson && !n.lesson && V.sec === 'coran' && n.sec === 'coran' && n.view === V.view && (V.sura || null) !== (n.sura || null)) d = n.sura ? 1 : -1;
   if (d) turnScreen(d, () => { move(patch, true); return ready; }, z); else move(patch);
 };
@@ -846,7 +848,7 @@ const backLabel = l => ({ home: 'Bibliothèque', plan: 'Semaine ' + getPlan().n,
 function openStep(id) {
   if (WQ && (WQ.id !== id || WQ.saved)) WQ = null;
   if (Q && Q.l === id && !Q.saved && (Q.i > 0 || Q.ans !== null)) { toast('Ton quiz reprend où tu l’avais laissé.'); return 3; }
-  Q = null; if (LIVRE[id]) { const s = S.lessons[id]; return s && !s.done && s.sp != null ? s.sp : LV.ok ? 4 : 0; } return 0;
+  Q = null; if (LIVRE[id]) { const s = S.lessons[id]; return s && !s.done && s.sp != null ? s.sp : LV.ok ? 4 : 0; } if (enLivre(lessonById(id))) { const s = S.lessons[id]; return s && !s.done && s.sp != null ? s.sp : 0; } return 0;
 }
 function leaveLesson() {
   const l = lessonById(V.lesson), f = V.from; stopRec(); lastL = V.lesson;
@@ -1215,6 +1217,7 @@ function renderSection() {
   if (sc.id === 'vocab') { ch = cs.map((c, i) => ['Niveau ' + (i + 1), c.lessons, c.sub]); if (VOCALL.filter(it => !S.cards[it.ar]).length >= 10) plus = `<div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="test"><b>🎯 Tu en connais déjà ?</b><span>Teste-toi : les mots reconnus sont validés, tu n’apprends que les nouveaux.</span></button></div>`; }
   else if (sc.id === 'ecrit') { const G = [['Lettres', /^(Lettres|Test) · /], ['Mots courts du Coran', /^Mots courts/], ['Phrases à trou', /^Phrases à trou · /], ['Voyelles', /^Voyelles · /]]; ch = G.map(([t, re]) => [t, ls.filter(l => re.test(l.title)), '', cut]); }
   else if (sc.id === 'bases') { const at = re => ls.findIndex(l => re.test(l.title)), a = at(/^La fat/), b = at(/^Sourate/); ch = [['Les lettres', ls.slice(0, a)], ['Les voyelles et l’article', ls.slice(a, b)], ['Premières sourates', ls.slice(b)]]; }
+  else if (sc.id === 'gram') { const g = (...a) => a.map(x => ls.find(l => l.id === 'g' + x)).filter(Boolean); ch = [['Le nom', g(1, 2, 6, 7)], ['Les pronoms et les petits mots', g(3, 4, 5, 8, 13)], ['Le verbe', g(9, 10, 11, 12, '-schemes')], ['Conjugaison', ls.filter(l => /^c\d/.test(l.id)), '32 verbes du Coran, à toutes les personnes. Formes contrôlées avec le Quranic Arabic Corpus ; versets traduits par Hamidullah.']]; }
   else ch = [['', ls]];
   sommaire(sc.id, `${sc.em} ${esc(sc.name)}`, reussi(ls.filter(mdDone).length, ls.length), ch, cur, ch.find(c => c[1].some(l => l.id === lastL)) || ch.find(c => c[1].includes(cur)) || ch[0], plus);
 }
@@ -1386,7 +1389,7 @@ function sommaire(sec, titre, sous, ch, cur, op, plus = '') {
   app.innerHTML = `<div class="sec-${sec}">${mdHead('Bibliothèque', 'accueil', titre, sous)}${plus}
   ${ch.map((x, j) => { const [t, ls, note, nom] = x, dn = ls.filter(mdDone).length, all = dn === ls.length;
     const body = `<div>${note ? `<p class="note mnt">${esc(note)}</p>` : ''}${ls.map((l, i) => { const s = S.lessons[l.id], ok = mdDone(l), md = !!LIVRE[l.id], no = md ? l.no : i + 1 + (one || nom ? 0 : 0), g = l.glyph || '';
-      return `<button class="mls${l === cur ? ' cur' : ''}" ${l.v ? 'data-thb' : 'data-open'}="${l.id}"><span class="mnb${ok ? ' ok' : /-/.test(no) ? ' rg' : ''}">${ok ? '✓' : no}</span><span>${xHTML(md ? l.nm : l.v ? l.t : nom ? nom(l) : l.title)}${s?.auto ? '<small>Mots déjà connus, quiz conseillé</small>' : ok ? `<small>${l.v ? 'Test' : l.kind === 'write' ? 'Réussi' : 'Quiz'} : ${s.best} %</small>` : s && s.sp != null && md ? `<small>Étape ${stPos(s.sp) + 1} sur 4</small>` : s ? '<small>En cours</small>' : l === cur ? '<small>À commencer</small>' : l.v ? `<small>${l.v.length} versets</small>` : ''}</span>${l.v ? `<span class="the">${l.em}</span>` : `<span class="${/[\u0600-\u06FF]/.test(g) ? 'ar' : 'the'}" lang="ar">${esc(g)}</span>`}</button>`; }).join('')}</div>`;
+      return `<button class="mls${l === cur ? ' cur' : ''}" ${l.v ? 'data-thb' : 'data-open'}="${l.id}"><span class="mnb${ok ? ' ok' : /-/.test(no) ? ' rg' : ''}">${ok ? '✓' : no}</span><span>${xHTML(md ? l.nm : l.v ? l.t : nom ? nom(l) : l.title)}${s?.auto ? '<small>Mots déjà connus, quiz conseillé</small>' : ok ? `<small>${l.v ? 'Test' : l.kind === 'write' ? 'Réussi' : 'Quiz'} : ${s.best} %</small>` : s && s.sp != null && (md || enLivre(l)) ? `<small>Étape ${stPos(s.sp) + (md ? 1 : 0)} sur ${md ? 4 : 3}</small>` : s ? '<small>En cours</small>' : l === cur ? '<small>À commencer</small>' : l.v ? `<small>${l.v.length} versets</small>` : ''}</span>${l.v ? `<span class="the">${l.em}</span>` : `<span class="${/[\u0600-\u06FF]/.test(g) ? 'ar' : 'the'}" lang="ar">${esc(g)}</span>`}</button>`; }).join('')}</div>`;
     return one ? `<section class="mch">${body}</section>` : `<details class="mch" name="mch"${x === op ? ' open' : ''}><summary><span class="mnb${all ? ' ok' : ''}">${all ? '✓' : j + 1}</span><b>${esc(t)}</b><small>${dn && !all ? dn + ' sur ' + ls.length : ls.length + (sec === 'themes' ? '' : ls.length > 1 ? ' leçons' : ' leçon')}</small></summary>${body}</details>`; }).join('')}</div>`;
 }
 const reussi = (n, N, f) => f ? `${n} réussi${n > 1 ? 's' : ''} sur ${N}` : `${n} leçon${n > 1 ? 's' : ''} réussie${n > 1 ? 's' : ''} sur ${N}`;
@@ -1426,14 +1429,14 @@ function closeBook(k, change) {
 }
 let mdNew = -1;
 function mdSteps(l) {
-  const s = S.lessons[l.id], at = stPos(V.step);
-  if (s.sp !== V.step || !S.md || S.md[0] !== l.id) { s.sp = V.step; S.md = [l.id, Date.now()]; save(); }
-  const h = `<div class="mst" role="group" aria-label="Étapes de la leçon">${MST.map(([k, t, bit], i) => { const ok = s.done || (s.sv || 0) & bit; return `<button class="${i === at ? 'on' : ''}${ok ? ' d' : ''}${mdNew === i ? ' new' : ''}" data-step="${k}"${i === at ? ' aria-current="step"' : ''}><i>${ok && i !== at ? '✓' : i + 1}</i>${t}</button>`; }).join('')}</div>`; mdNew = -1; return h;
+  const md = !!LIVRE[l.id], s = S.lessons[l.id], T = md ? MST : MST.slice(1), at = stPos(V.step) - (md ? 0 : 1);
+  if (!md) { if (s.sp !== V.step) { s.sp = V.step; save(); } } else if (s.sp !== V.step || !S.md || S.md[0] !== l.id) { s.sp = V.step; S.md = [l.id, Date.now()]; save(); }
+  const h = `<div class="mst" role="group" aria-label="Étapes de la leçon">${T.map(([k, t, bit], i) => { const ok = s.done || (s.sv || 0) & bit; return `<button class="${i === at ? 'on' : ''}${ok ? ' d' : ''}${mdNew === i + (md ? 0 : 1) ? ' new' : ''}" data-step="${k}"${i === at ? ' aria-current="step"' : ''}><i>${ok && i !== at ? '✓' : i + 1}</i>${t}</button>`; }).join('')}</div>`; mdNew = -1; return h;
 }
 const MNX = { 4: [0, 'Comprendre'], 0: [1, 'S’entraîner'], 1: [2, 'Répéter à voix haute'], 2: [3, 'Faire le quiz'] };
 /* Pose les pages dans la leçon ; après la dernière page on passe à l'étape suivante, avant la première à la précédente */
 let bkAt = {};
-const mdBook = (l, el, o) => { const k = V.lesson + '/' + V.step, st = V.step, at = bkAt[k]; el.closest('.pgz').classList.add('full'); return mountBook(el, $('#mft'), Object.assign({ at, next: MNX[st], back: st === 0, on: i => { bkAt[k] = i; }, past: d => { if (d > 0) mdNext(MNX[st][0]); else if (st === 0) { bkAt[V.lesson + '/4'] = 'end'; go({ step: 4 }); } } }, o)); };
+const mdBook = (l, el, o) => { const k = V.lesson + '/' + V.step, st = V.step, at = bkAt[k]; el.closest('.pgz').classList.add('full'); return mountBook(el, $('#mft'), Object.assign({ at, next: MNX[st], back: st === 0 && !!LIVRE[l.id], on: i => { bkAt[k] = i; }, past: d => { if (d > 0) mdNext(MNX[st][0]); else if (st === 0 && LIVRE[l.id]) { bkAt[V.lesson + '/4'] = 'end'; go({ step: 4 }); } } }, o)); };
 const mdSeg = () => stPos(V.step) === 2 ? `<div class="mseg"><button class="${V.step === 1 ? 'on' : ''}" data-step="1">Écouter</button><button class="${V.step === 2 ? 'on' : ''}" data-step="2">Répéter</button></div>` : '';
 const mdFoot = () => V.step === 3 ? '' : `<div id="mft"><button class="btn" data-mnx="${MNX[V.step][0]}">${MNX[V.step][1]}</button></div>`;
 function mdNext(k) {
@@ -1445,9 +1448,9 @@ function renderLesson() {
   if (l.kind === 'write') return renderWrite(l);
   app.innerHTML = `<header class="top"><div class="in"><button class="back" data-a="home">${I.back} ${esc(backLabel(l))}</button>
     <h1>${esc(l.title)}</h1></div></header>
-    ${LIVRE[l.id] ? mdSteps(l) : `<div class="steps">${STEPS.map((s, i) => `<button class="${i === V.step ? 'on' : ''}" data-step="${i}">${s}</button>`).join('')}</div>`}
-    ${LIVRE[l.id] ? `<div class="pgz">${mdSeg()}<section id="body"></section></div>${mdFoot()}` : '<section id="body"></section>'}`;
-  const fr = !!LIVRE[l.id] && V.step !== 3; document.body.classList.toggle('mles', fr); app.classList.toggle('lbk', fr);
+    ${enLivre(l) ? mdSteps(l) : `<div class="steps">${STEPS.map((s, i) => `<button class="${i === V.step ? 'on' : ''}" data-step="${i}">${s}</button>`).join('')}</div>`}
+    ${enLivre(l) ? `<div class="pgz">${mdSeg()}<section id="body"></section></div>${mdFoot()}` : '<section id="body"></section>'}`;
+  const fr = enLivre(l) && V.step !== 3; document.body.classList.toggle('mles', fr); app.classList.toggle('lbk', fr);
   ready = [stepIntro, stepListen, stepSay, stepQuiz, stepLivre][V.step](l, $('#body'));
 }
 /* Code couleur de la grammaire (leçons seulement, jamais dans les quiz) */
@@ -1513,16 +1516,16 @@ const fCell = (x, k) => {
   const p = fPlain(x), say = p.length > 2; return `<td class="fa${p.length > 16 ? ' lg' : ''}" lang="ar"${say ? ` data-say="${p}"` : ''}>${fAr(x)}</td>`;
 };
 const fLeg = r => { const u = new Set(); r.flat().forEach(x => x.replace(/\{([a-z]):/g, (_, c) => u.add(c))); return u.size > 1 ? `<div class="fleg">${[...u].map(c => `<span><i style="color:var(--g-${c},${GCAT[c][1]})"></i>${GCAT[c][0]}</span>`).join('')}</div>` : ''; };
-const fTab = t => `<table class="ft${t.h.length === 2 ? ' f2' : ''}">${t.h.some(Boolean) ? `<thead><tr>${t.h.map(h => `<th${FAR.test(h) ? ' class="ar"' : ''}>${esc(h).replace(/~(.*)/, '<small>$1</small>')}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.r.map(r => `<tr>${r.map((x, i) => fCell(x, i)).join('')}</tr>`).join('')}</tbody></table>${fLeg(t.r)}`;
+const fTab = t => `<table class="ft${t.h.length === 2 ? ' f2' : ''}${t.c ? ' cj' : ''}${t.c === 1 && t.r.flat().some(x => FAR.test(x) && x.replace(/\{[a-z]:|[^\u0621-\u064A]/g, '').length > 7) ? ' lgc' : ''}${t.c === 2 ? ' cid' : ''}">${t.h.some(Boolean) ? `<thead><tr>${t.h.map(h => `<th${FAR.test(h) ? ' class="ar"' : ''}>${esc(h).replace(/~(.*)/, '<small>$1</small>')}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.r.map(r => `<tr>${r.map((x, i) => fCell(x, i)).join('')}</tr>`).join('')}</tbody></table>${fLeg(t.r)}`;
 const fFold = (t, h) => `<details class="fs"><summary><span>${fIn(t)}</span></summary><div>${h}</div></details>`;
-const fBlocks = (b, flat) => b.map(x => typeof x === 'string' ? `<p>${fIn(x)}</p>` : x.e ? `<div class="fe" data-say="${fPlain(x.e[0])}"><span class="fa" lang="ar">${fAr(x.e[0])}</span><small>${esc(x.e[1])}</small></div>` : x.d ? (flat ? `<h3>${esc(x.d.replace(/^Voir /, '').replace(/^./, c => c.toUpperCase()))}</h3>${fBlocks(x.b, 1)}` : fFold(x.d, fBlocks(x.b))) : fTab(x)).join('');
+const fBlocks = (b, flat) => b.map(x => typeof x === 'string' ? `<p>${fIn(x)}</p>` : x.t3 ? `<h3>${fIn(x.t3)}</h3>` : x.q ? `<div class="fe fq" data-qr="${x.q}:${x.w.join(':')}" data-say="${fPlain(x.e[0])}"><span class="fa" lang="ar">${esc(x.e[0])}</span><small>${esc(x.e[1])}<i>${esc((QD.names[x.q.split(':')[0]] || [''])[0])} ${x.q}</i></small></div>` : x.e ? `<div class="fe" data-say="${fPlain(x.e[0])}"><span class="fa" lang="ar">${fAr(x.e[0])}</span><small>${esc(x.e[1])}</small></div>` : x.d ? (flat ? `<h3>${esc(x.d.replace(/^Voir /, '').replace(/^./, c => c.toUpperCase()))}</h3>${fBlocks(x.b, 1)}` : fFold(x.d, fBlocks(x.b))) : fTab(x)).join('');
 const fWho = w => `<table class="ft"><tbody>${w.map(([e, n, d]) => `<tr><td class="em">${e}</td><td class="fr"><b>${esc(n)}</b><small style="font-size:15px">${esc(d)}</small></td></tr>`).join('')}</tbody></table>`;
 const fMots = m => m.map(t => `<h3>${esc(t.t)}</h3><table class="ft fm"><thead><tr><th></th><th></th>${t.h.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map(([e, f, a, b]) => `<tr><td class="em">${e}</td><td class="fr">${esc(f)}</td>${fCell(a, 1)}${fCell(b, 1)}</tr>`).join('')}</tbody></table>`).join('');
 const fExo = x => `<table class="ft"><tbody>${x.map(([n, t]) => `<tr><td class="fr" style="width:1%;white-space:nowrap;padding-right:10px"><b>${esc(n)}</b></td><td class="fr">${fIn(t)}</td></tr>`).join('')}</tbody></table>`;
 const fRes = f => `<h2>Dans cette leçon</h2><p>${fIn(f.r)}</p>${f.p.length ? `<div class="fpts">${f.p.map((p, i) => `<div><i>${i + 1}</i><span>${fIn(p)}</span></div>`).join('')}</div>` : ''}`;
 const fDlg = t => { let i = -1; return t.map(x => x.length === 1 ? `</tbody></table><h3>${esc(x[0])}</h3><table class="ft fdl"><tbody>` : `<tr data-dl="${++i}"><td>${x[0] ? `<small class="q">${esc(x[0])}</small>` : ''}<span class="fa" lang="ar">${fAr(x[1])}</span><i>${esc(x[2])}</i><b>${esc(x[3])}</b></td></tr>`).join('').replace('</tbody></table>', '') + '</tbody></table>'; };
 /* Toutes les parties, dans l'ordre : [titre, html] ; flat = tout déplié (livre) */
-const fParts = (f, flat) => [].concat(f.w ? [['De qui, de quoi parle-t-on ?', fWho(f.w)]] : [], [['Le texte du livre, phrase par phrase', null]], f.s.map(s => [s.t, fBlocks(s.b, flat)]), f.m ? [['Les mots de la leçon', fMots(f.m)]] : [], f.x ? [['Ce que demandent les exercices', fExo(f.x)]] : []);
+const fParts = (f, flat) => [].concat(f.w ? [['De qui, de quoi parle-t-on ?', fWho(f.w)]] : [], f.g ? [] : [['Le texte du livre, phrase par phrase', null]], f.s.map(s => [s.t, fBlocks(s.b, flat)]), f.m ? [['Les mots de la leçon', fMots(f.m)]] : [], f.x ? [['Ce que demandent les exercices', fExo(f.x)]] : []);
 /* Dialogues : fichier personnel « Dialogues-Medine », gardé sur l'appareil seulement (texte protégé, jamais en ligne) */
 let DLG = { id: null, a: [] };
 async function dlgImport(file, o, n, tell) {
@@ -1542,6 +1545,7 @@ function dlgPlay(i, tr) {
 const DLGNO = `<p>Ces phrases viennent du livre : elles restent dans un fichier à toi. Choisis « Medine-complet » une seule fois, et tu les auras ici, traduites et avec le son.</p><label class="btn">Choisir le fichier<input type="file" hidden data-dlgf></label><p class="note" role="status"></p>`;
 /* « Comprendre » se lit comme le livre, page par page */
 async function stepFiche(l, el, f) {
+  if (!LIVRE[l.id]) { el.onchange = null; return mdBook(l, el, { parts: [['', fRes(f)]].concat(fParts(Object.assign({ g: 1 }, f), 1)) }); }
   const d = await dlgLoad(l.id); if (!el.isConnected) return;
   el.onchange = async e => { const i = e.target.closest('[data-dlgf]'); if (!i || !i.files[0]) return; const st = i.closest('.bi').querySelector('[role=status]'); st.textContent = 'Lecture du fichier…';
     try { const r = await livreImport(i.files[0], n => { st.textContent = `Phrases rangées : ${n} %`; }); if (r === 'dlg') { toast('Les dialogues sont dans l’appli.'); if (el.isConnected) stepFiche(l, el, f); } else st.textContent = 'Les pages du livre sont bien rangées. Pour les phrases, choisis « Medine-complet ».'; }
@@ -1572,9 +1576,9 @@ function stepListen(l, el) {
     return;
   }
   const words = l.kind !== 'letters' && l.kind !== 'forms';
-  el.innerHTML = `${l.full && !LIVRE[l.id] ? '<p class="detail" style="margin-top:0">Les cases marquées <b>récitation</b> sont lues par un vrai récitateur, avec leur terminaison (audio de Quran.com). Les autres sont lues par une voix arabe qui suit les voyelles écrites.</p>' : ''}<p class="note">Touche une ${words ? 'case' : 'lettre'} pour l’entendre${l.kind === 'letters' ? ' et voir sa prononciation' : ''}.</p>
+  el.innerHTML = `${l.full && !enLivre(l) ? '<p class="detail" style="margin-top:0">Les cases marquées <b>récitation</b> sont lues par un vrai récitateur, avec leur terminaison (audio de Quran.com). Les autres sont lues par une voix arabe qui suit les voyelles écrites.</p>' : ''}<p class="note">Touche une ${words ? 'case' : 'lettre'} pour l’entendre${l.kind === 'letters' ? ' et voir sa prononciation' : ''}.</p>
   ${gcLegend(l)}<div class="grid">${l.items.map((it, i) => `${it.mot && !(l.items[i - 1] || {}).mot ? '<h3 class="gh">Les mots nouveaux du livre</h3>' : ''}<button class="tile ${words && it.ar.length > 2 ? 'w' : ''}" data-i="${i}">${picHTML(it.pic)}<span class="ar" lang="ar">${gcHTML(it.ar, gcMark(l, it) || '')}</span><b>${esc(it.tr)}</b>${it.fr && words ? `<span>${esc(it.fr)}</span>` : ''}${it.x ? `<span class="tx">${xHTML(it.x)}</span>` : ''}${it.heard ? `<span>entendu : <span class="ar-i">${esc(it.heard)}</span></span>` : ''}${it.n ? `<span>${it.n.toLocaleString('fr-FR')} fois</span>` : ''}${AUD[it.ar] && !(window.VOIX || {})[it.ar] ? '<span class="rq">récitation</span>' : ''}</button>`).join('')}</div>
-  <div id="det"></div>${LIVRE[l.id] && el.querySelector ? '<p class="note rqn">« Récitation » : dit par un vrai récitateur (audio de Quran.com). Les autres cases sont lues par une voix arabe de synthèse.</p>' : ''}
+  <div id="det"></div>${enLivre(l) && el.querySelector ? '<p class="note rqn">« Récitation » : dit par un vrai récitateur (audio de Quran.com). Les autres cases sont lues par une voix arabe de synthèse.</p>' : ''}
   <div class="row"><button class="btn" data-step="2">S’entraîner à prononcer</button></div>`;
   el.onclick = e => {
     const t = e.target.closest('[data-i]'); if (t) {
@@ -1602,11 +1606,11 @@ function showDetail(l, it) {
 }
 function stepSay(l, el) {
   const list = l.kind === 'verse' ? l.verses.map(v => ({ ar: v[0], tr: v[1] })).concat(l.items) : l.items.filter(it => !it.mot);
-  el.innerHTML = `${LIVRE[l.id] ? '<p class="note">Écoute 🔊, puis touche le micro et répète. Touche-le encore pour arrêter.</p>' : ''}<p class="note"${LIVRE[l.id] ? ' hidden' : ''}>1. Écoute le modèle. 2. Touche le micro et lis à voix haute, puis touche à nouveau pour arrêter. 3. Réécoute ta voix et compare.</p>
+  el.innerHTML = `${enLivre(l) ? '<p class="note">Écoute 🔊, puis touche le micro et répète. Touche-le encore pour arrêter.</p>' : ''}<p class="note"${enLivre(l) ? ' hidden' : ''}>1. Écoute le modèle. 2. Touche le micro et lis à voix haute, puis touche à nouveau pour arrêter. 3. Réécoute ta voix et compare.</p>
   <div class="rec">${list.map((it, i) => `<div class="rrow" data-k="${i}"><div><div class="ar" lang="ar" ${it.ar.length > 30 ? 'style="font-size:30px"' : ''}>${esc(it.ar)}</div><div class="tr">${esc(it.tr)}</div></div>
     <div class="ctl"><button class="btn ghost" data-a="model" aria-label="Écouter le modèle">${I.spk}</button><button class="btn red" data-a="rec" aria-label="M’enregistrer">${I.mic}</button><button class="btn ghost" data-a="me" aria-label="Réécouter ma voix" ${myRec[it.ar] ? '' : 'disabled'}>${I.me}</button></div>
     <div class="res"></div></div>`).join('')}</div>
-  <p class="note"${LIVRE[l.id] && useHist ? ' hidden' : ''}>Sur le lien Claude, le micro n’est pas autorisé : le bouton ouvre alors l’enregistreur ou tes mémos vocaux. Installée sur ton propre site, l’appli enregistre directement et vérifie ta lecture par reconnaissance vocale.</p>
+  <p class="note"${enLivre(l) && useHist ? ' hidden' : ''}>Sur le lien Claude, le micro n’est pas autorisé : le bouton ouvre alors l’enregistreur ou tes mémos vocaux. Installée sur ton propre site, l’appli enregistre directement et vérifie ta lecture par reconnaissance vocale.</p>
   <div class="row"><button class="btn" data-step="3">Passer au quiz</button></div>`;
   el.onclick = e => {
     const row = e.target.closest('.rrow'), b = e.target.closest('[data-a]'); if (!row) return; const it = list[row.dataset.k]; if (!b) { speak(it.say || it.ar, true); return; }
@@ -1916,7 +1920,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
   if (e.target.closest('[data-a=home]')) { leaveLesson(); return; }
   const dl = e.target.closest('[data-dl]'); if (dl) { dlgPlay(+dl.dataset.dl, dl); return; }
-  const fsay = e.target.closest('.fi [data-say],.bk [data-say]'); if (fsay) { document.querySelectorAll('.ft td.on').forEach(x => x.classList.remove('on')); fsay.classList.add('on'); speak(fsay.dataset.say).then(() => fsay.classList.remove('on')); return; }
+  const fsay = e.target.closest('.fi [data-say],.bk [data-say]'); if (fsay) { document.querySelectorAll('.ft td.on').forEach(x => x.classList.remove('on')); fsay.classList.add('on'); (fsay.dataset.qr ? (([s, a, b, z]) => playFiles(Array.from({ length: z - b + 1 }, (_, k) => audf(s, a, b + k))))(fsay.dataset.qr.split(':').map(Number)).catch(() => speak(fsay.dataset.say)) : speak(fsay.dataset.say)).then(() => fsay.classList.remove('on')); return; }
   const say = e.target.closest('.intro .ar-i,.itx .ar-i,.gcex > span'); if (say) { speak(say.textContent.replace(/\u200D/g, '').trim()); return; }
   const bk = e.target.closest('[data-bk],[data-bkn]'); if (bk) { openBook(bk.dataset.bk || bk.dataset.bkn); return; }
   const tb2 = e.target.closest('[data-thb]'); if (tb2) { lastL = tb2.dataset.thb; openTheme(lastL, 'book'); return; }
