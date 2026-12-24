@@ -1387,9 +1387,9 @@ function dlgPlay(i, tr) {
   const u = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })); try { speechSynthesis.cancel(); } catch (e) {} playUrl(u, t).then(() => { end(); URL.revokeObjectURL(u); });
 }
 const DLGNO = `<p>Ces phrases viennent du livre : elles restent dans un fichier à toi. Choisis « Dialogues-Medine » une seule fois, et tu les auras ici, traduites et avec le son.</p><label class="btn">Choisir le fichier<input type="file" hidden data-dlgf></label><p class="note" role="status"></p>`;
-/* Leçons où l'on peut lire comme dans un livre, page par page (essai) */
-const BOOKS = new Set(['m10']);
-const bookBtn = l => BOOKS.has(l.id) && window.openBook ? `<button class="btn fbk" data-a="book">📖 Lire en tournant les pages</button>` : '';
+/* Leçons où l'on peut lire comme dans un livre, page par page */
+const BOOKS = /^m([1-9]|1\d|20)$/; // tome 1
+const bookBtn = l => BOOKS.test(l.id) && window.openBook ? `<button class="btn fbk" data-a="book">📖 Lire en tournant les pages</button>` : '';
 function stepFiche(l, el, f) {
   el.innerHTML = `<div class="fi"><section class="fres">${fRes(f)}</section>${bookBtn(l)}${fParts(f).map(([t, h]) => h === null ? `<details class="fs" id="fdlg"><summary><span>${t}</span></summary><div>${DLGNO}</div></details>` : fFold(t, h)).join('')}</div>
   <div class="row"><button class="btn" data-step="1">Écouter les exemples</button></div>`;
