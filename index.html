@@ -346,14 +346,22 @@ header.top.secHead{background:var(--sh);color:#fff}
 </style>
 <style id="med-css">
 /* ---------- Médine : entrée, tomes, leçon en 4 étapes ---------- */
-.mgo{background:linear-gradient(150deg,var(--sh),color-mix(in srgb,var(--sh) 55%,#000));color:#fff;border:2px solid var(--gold,#d6a84b);border-radius:20px;padding:16px;margin:0 0 16px;display:block;width:100%;text-align:start}
-.mgo small{display:block;font-size:15px;opacity:.95}.mgo b{display:block;font-size:22px;line-height:1.25;margin:3px 0 12px}.mgo .gb{display:block;text-align:center;background:linear-gradient(#efcf85,#cda450);color:#231a06;font-weight:700;font-size:18px;border-radius:12px;padding:12px}
-.mshelf{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.mbk{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--gold2,var(--line));border-radius:18px;padding:11px;text-align:start;color:var(--ink);transition:transform .15s}.mbk:active,.mgo:active,.mch>summary:active,.mls:active{transform:scale(.98)}
-.mbk>span:last-child{flex:1;min-width:0}.mbk b{display:block;font-size:19px;line-height:1.25}.mbk em{display:block;font-style:normal;font-size:16px;line-height:1.3;color:var(--mut);margin:2px 0 7px}.mbk small{display:block;font-size:14px;color:var(--mut);margin-top:5px}
-.mbk .bar{display:block;height:7px;border-radius:9px;overflow:hidden;margin:0;background:color-mix(in srgb,var(--mut) 22%,transparent)}.mbk .bar i{display:block;height:100%;background:var(--sc)}
-.mcv{flex:none;width:66px;height:87px;border-radius:4px 9px 9px 4px;display:grid;place-items:center;color:#f7e2ae;font:46px/1 "Th Ruqaa","HW Ruqaa",serif;background:var(--cv);box-shadow:inset 7px 0 0 #00000038,inset 0 0 0 2px #f0c86966,0 3px 7px #0004}.mcv span{display:block;transform:translate(3px,-3px)}
-.cv1{--cv:#2f7d4a}.cv2{--cv:#1f4d7a}.cv3{--cv:#8a5a0c}.cv4{--cv:#7d2231}
+.sec-themes{--sh:#1d3a6b;--sc:light-dark(#1d3a6b,#a9c4f5);--sc2:light-dark(#dfe8f6,#1b2c4e)}
+/* ---------- Bibliothèque : le livre du jour, les étagères ---------- */
+.daily.jr{grid-template-columns:.72fr 1.28fr;gap:0;padding:0;margin:0 2px 8px;background:light-dark(#fdf6e6,#16213a);color:var(--ink);border:0;outline:0;border-radius:8px 14px 14px 8px;box-shadow:0 2px 0 3px #8a1f2b,0 12px 22px #0004;position:relative;align-items:stretch}
+.daily.jr::before{content:"";position:absolute;left:36%;top:0;bottom:0;width:44px;margin-left:-22px;pointer-events:none;background:linear-gradient(90deg,transparent,rgb(90 54 8/.18) 48%,rgb(90 54 8/.34) 50%,rgb(90 54 8/.18) 52%,transparent)}
+.jr>div{padding:16px 14px 16px 24px;min-width:0}.daily.jr .ring{padding:0;margin:auto;position:relative}.daily.jr .ring circle:first-of-type{stroke:light-dark(#eadcbc,#33456e)}.daily.jr .ring circle:last-child{stroke:light-dark(#b98322,#e6c77d)}.daily.jr .ring b small{opacity:1;color:var(--mut)}
+.daily.jr h2{color:var(--ink)}.daily.jr ol{color:var(--ink)}.daily.jr ol li.ok{opacity:1;color:var(--mut)}.daily.jr .btn{width:100%;color:#231a06!important;background:linear-gradient(#efcf85,#cda450)}
+.rayon{padding:16px 0 0}.rayon h2{font-family:var(--serif);font-size:18px;margin:0 2px 11px}.rang,.noms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 8px}.rang{align-items:end}
+.plk{height:15px;margin:0 -2px;background:linear-gradient(light-dark(#9a6532,#6d4622),light-dark(#6d431c,#3f2610));border-radius:2px;box-shadow:0 9px 14px #0004,inset 0 1px 0 #ffffff40}
+.noms{padding-top:8px;text-align:center;font-size:14px;font-weight:600;line-height:1.2}.noms>span{cursor:pointer}.noms small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.av{display:block;height:4px;border-radius:4px;margin:5px auto 0;width:80%;max-width:90px;background:color-mix(in srgb,var(--mut) 28%,transparent);overflow:hidden}.av i{display:block;height:100%;background:var(--gold,#d6a84b)}
+.liv{display:block;position:relative;width:100%;padding:0;transition:transform .2s}.liv:active{transform:translateY(-8px)}
+.cv{--f:23px;display:grid;place-items:center;width:100%;aspect-ratio:.74;border-radius:3px 7px 7px 3px;background:var(--c);color:#f7e2ae;font:400 var(--f)/1.15 "Th Ruqaa","HW Ruqaa",serif;text-align:center;position:relative;box-shadow:inset .09em 0 0 #0004,2px 0 0 #efe3c4,3px 1px 5px #0006}
+.cv::after{content:"";position:absolute;inset:.16em .16em .16em .28em;border:max(1px,.03em) solid #f0c869a0;border-radius:.08em}.cv span{display:block;transform:translate(.06em,-.06em)}.cv-coran{--f:50px;aspect-ratio:1.32}.cv-themes{--f:27px}.cv-m1,.cv-m2,.cv-m3,.cv-m4{--f:46px}
+.sig{position:absolute;right:16%;top:-5px;width:13px;height:38px;background:#c0392b;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:2}
+@media(max-width:350px){.rang,.noms{gap:8px;padding-inline:4px}.noms{font-size:13px}.cv{--f:19px}.cv-coran{--f:42px}.cv-themes{--f:23px}}
+@media(min-width:700px){.cv{--f:44px}.cv-coran{--f:88px;aspect-ratio:1.75}.cv-themes{--f:50px;aspect-ratio:1}.cv-m1,.cv-m2,.cv-m3,.cv-m4{--f:84px}.noms{font-size:17px}.noms small{font-size:15px}.rayon h2{font-size:21px}.sig{width:22px;height:62px}.rang,.noms{gap:22px}}
+.mnt{padding:0 14px 10px;margin:0}.the{flex:none;font-size:24px;line-height:1}.the .ic{width:28px;height:28px}section.mch>div>.mls:first-child{border-top:0}
 .mko{position:fixed;inset:0;z-index:90;perspective:1800px;overflow:hidden}.mko .bgd{position:absolute;inset:0}.mko .dim{position:absolute;inset:0;background:rgb(12 8 0/.62)}.mko .lv{position:absolute;left:0;top:0;transform-origin:0 0;transform-style:preserve-3d;will-change:transform}
 .mko .pg{position:absolute;inset:0;background:var(--bg);overflow:hidden}.mko .cvb{position:absolute;left:0;top:0;width:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}.mko .cvb>*{position:absolute;inset:0;width:auto;height:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2% 5% 5% 2%}.mko .cvb .in{background:linear-gradient(270deg,#0005,transparent 12%),light-dark(#efe0bd,#26385f);transform:rotateY(180deg)}
 #app.lbk{height:100dvh;display:flex;flex-direction:column;padding-bottom:0}.lbk header.top{flex:none;margin-bottom:0;padding-bottom:8px}.lbk header.top::after{display:none}.lbk .mst{flex:none;margin:0;padding:8px 0 2px}.lbk .mst button{min-height:54px;font-size:14px;padding:0}.lbk .mst i{width:30px;height:30px;font-size:15px;margin-bottom:3px}.lbk .mst button::before,.lbk .mst button::after{top:14px!important}
@@ -377,13 +385,13 @@ html{overflow-x:hidden}@media(max-width:350px){.mst{margin-inline:-10px}.mst but
 .mch[open]>div{animation:mun .28s cubic-bezier(.2,.7,.2,1)}@keyframes mun{from{opacity:0;transform:translateY(-10px)}}
 .fs[open]>div{animation:mun .24s cubic-bezier(.2,.7,.2,1)}
 .mst .new i{animation:mpop .4s cubic-bezier(.3,1.7,.5,1)}@keyframes mpop{from{transform:scale(.4)}}.mst .new:not(:last-child)::after{animation:mln .35s ease-out both}@keyframes mln{from{transform:scaleX(0)}}
-.mshelf .mbk{animation:fadeUp .3s ease-out both}.mshelf .mbk:nth-child(2){animation-delay:.05s}.mshelf .mbk:nth-child(3){animation-delay:.1s}.mshelf .mbk:nth-child(4){animation-delay:.15s}}
+}
 </style>
 </head>
 <body>
 <main id="app"><p style="padding:40px 0">Chargement des leçons…</p></main>
 <nav class="tabs" id="tabs">
-  <a href="#parcours" data-v="parcours"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Leçons</a>
+  <a href="#parcours" data-v="parcours"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>Bibliothèque</a>
   <a href="#reviser" data-v="reviser"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg><span>Réviser<span class="n hide" id="due"></span></span></a>
   <a href="#progres" data-v="progres"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progrès</a>
 </nav>
@@ -728,20 +736,20 @@ const STO = [4, 0, 1, 2, 3];
 let ready = null;
 const go = (patch) => {
   const n = Object.assign({}, V, patch), q = patch.quiet || !window.turnScreen;
-  if (!q && inTome(V) && !V.lesson && n.sub == null && n.sec === V.sec && !n.lesson && n.view === 'parcours') return closeTome(V.sub, () => move(Object.assign({ quiet: true }, patch)));
+  if (!q && V.sec && !V.lesson && !n.sec && !n.lesson && V.view === 'parcours' && n.view === 'parcours') return closeBook(bkOf(V), () => move(Object.assign({ quiet: true }, patch)));
   let d = 0, z = null; if (!q && (V.lesson || n.lesson)) { if (V.lesson !== n.lesson) d = n.lesson ? 1 : -1; else if (patch.step !== undefined) { d = STO.indexOf(n.step) - STO.indexOf(V.step); if (LIVRE[n.lesson] && n.step !== 3 && V.step !== 3) z = '.pgz'; } }
+  if (!q && !V.lesson && !n.lesson && V.sec === 'coran' && n.sec === 'coran' && n.view === V.view && (V.sura || null) !== (n.sura || null)) d = n.sura ? 1 : -1;
   if (d) turnScreen(d, () => { move(patch, true); return ready; }, z); else move(patch);
 };
 const move = (patch, turned) => {
   const was = V, d0 = lvl0(V); if (was.lesson !== patch.lesson || patch.step !== undefined) { try { curAudio && curAudio.pause(); } catch (e) {} } V = Object.assign({}, V, patch); render(); window.scrollTo(0, 0); if (!patch.quiet && !turned) slide(lvl0(V) - d0); delete V.quiet;
   if (V.lesson || V.view !== 'parcours' || !V.sec) return;
   /* On rouvre la liste là où on en était : la leçon quittée, sinon la leçon en cours */
-  const at = (was.lesson && document.querySelector(`.path [data-open="${was.lesson}"],.mch [data-open="${was.lesson}"]`)) || (was.sura && !V.sura && document.querySelector(`[data-sura="${was.sura}"]`)) || (!V.sura && document.querySelector('.path .node.cur,.mch[open] .mls.cur'));
+  const at = (was.lesson && document.querySelector(`.mch[open] [data-open="${was.lesson}"],section.mch [data-open="${was.lesson}"]`)) || (was.sura && !V.sura && document.querySelector(`[data-sura="${was.sura}"]`)) || (!V.sura && document.querySelector('.mch[open] .mls.cur,section.mch .mls.cur'));
   if (at && at.getBoundingClientRect().bottom > innerHeight - 90) at.scrollIntoView({ block: 'center' });
 };
 /* Passage d'écran : on avance vers la gauche, on revient vers la droite */
-const inTome = v => v.sec === 'medine' && v.sub != null;
-const lvl0 = v => v.lesson ? 3 : v.view !== 'parcours' ? 1 : v.sec ? (v.sura || inTome(v) ? 2 : 1) : 0;
+const lvl0 = v => v.lesson ? 3 : v.view !== 'parcours' ? 1 : v.sec ? (v.sura ? 2 : 1) : 0;
 const calm = () => (window.APPX && APPX.still) ? APPX.still() : matchMedia('(prefers-reduced-motion: reduce)').matches;
 function slide(k) { if (!k || calm()) return; app.classList.remove('in-r', 'in-l'); void app.offsetWidth; const c = k > 0 ? 'in-r' : 'in-l'; app.classList.add(c); clearTimeout(slide.h); slide.h = setTimeout(() => app.classList.remove(c), 480); }
 /* Étincelles dorées autour de la bonne réponse */
@@ -757,7 +765,7 @@ function scoreRing(p) {
   return `<div class="sring" role="img" aria-label="${p} %"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${L}" style="--l:${L};--o:${L * (1 - p / 100)}"/></svg><b>${p} %</b></div><div class="sst">${[1, 2, 3].map(i => `<i class="${i <= n ? 'on' : ''}">★</i>`).join('')}</div>`;
 }
 /* Geste retour de l'iPhone : chaque niveau ouvert ajoute une entrée, le retour remonte d'un niveau */
-const depth = () => (window.ovDepth ? ovDepth() : 0) + (V.view !== 'parcours' && !V.lesson ? 1 : 0) + (V.lesson ? 1 + (V.from ? (V.from === 'home' ? 0 : 1) : V.sura || LIVRE[V.lesson] ? 2 : 1) : 0) + (!V.lesson && V.view === 'parcours' && V.sec ? (V.sura || inTome(V) ? 2 : 1) : 0);
+const depth = () => (window.ovDepth ? ovDepth() : 0) + (V.view !== 'parcours' && !V.lesson ? 1 : 0) + (V.lesson ? 1 + (V.from ? (V.from === 'home' ? 0 : 1) : V.sura ? 2 : 1) : 0) + (!V.lesson && V.view === 'parcours' && V.sec ? (V.sura ? 2 : 1) : 0);
 let guards = 0, quiet = false;
 const useHist = !/claude/.test(location.hostname) && window.top === window;
 function levels() {
@@ -828,7 +836,7 @@ function planClose(p) {
   return { days, old, r };
 }
 /* `from` = d'où l'on vient : la flèche retour y ramène toujours */
-const backLabel = l => ({ home: 'Accueil', plan: 'Semaine ' + getPlan().n, progres: 'Progrès', coran: 'Lire le Coran' })[V.from] || (LIVRE[l.id] ? 'Tome ' + LIVRE[l.id][0] : /^su-/.test(l.id) && V.sura ? (QD.names[V.sura] || ['Sourate'])[0] : secOf(l.course).name);
+const backLabel = l => ({ home: 'Bibliothèque', plan: 'Semaine ' + getPlan().n, progres: 'Progrès', coran: 'Lire le Coran' })[V.from] || (LIVRE[l.id] ? 'Tome ' + LIVRE[l.id][0] : /^su-/.test(l.id) && V.sura ? (QD.names[V.sura] || ['Sourate'])[0] : secOf(l.course).name);
 /* Un quiz quitté en route reprend où il en était */
 function openStep(id) {
   if (WQ && (WQ.id !== id || WQ.saved)) WQ = null;
@@ -836,7 +844,7 @@ function openStep(id) {
   Q = null; if (LIVRE[id]) { const s = S.lessons[id]; return s && !s.done && s.sp != null ? s.sp : LV.ok ? 4 : 0; } return 0;
 }
 function leaveLesson() {
-  const l = lessonById(V.lesson), f = V.from; stopRec();
+  const l = lessonById(V.lesson), f = V.from; stopRec(); lastL = V.lesson;
   if (f === 'progres') { go({ view: 'progres', lesson: null, from: null }); const r = document.querySelector(`#les [data-open="${l.id}"]`); if (r) { r.closest('details').open = true; r.scrollIntoView({ block: 'center' }); } return; }
   if (location.hash !== '#parcours') history.replaceState(history.state, '', '#parcours');
   if (f === 'home' || f === 'plan') { go({ view: 'parcours', lesson: null, from: null, sec: null, sura: null }); if (f === 'plan') openPlan(); return; }
@@ -899,23 +907,33 @@ const secLessons = sc => secCourses(sc).flatMap(c => c.lessons);
 function renderHome() {
   const nid = planNext(), n = nid ? planInfo(nid) : null, started = Object.keys(S.lessons).length, st = streak(), d = dueCards().length;
   const h = new Date().getHours(), hi = h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour';
-  const q = quranPct(), big = SECS[0];
+  const q = quranPct();
   app.innerHTML = `
-  <header class="top homeHead"><div class="in"><div class="hello">${hi} Rony</div><h1>Lire l’arabe</h1></div></header>
+  <header class="top homeHead"><div class="in"><div class="hello">${hi} Rony</div><h1>Ma bibliothèque</h1></div></header>
   ${dailyCard(n, d)}
+  ${shelves()}
   ${planCard()}
-  <h2 class="ttl">Tes parcours</h2>
-  <button class="stile wide sec-coran" data-sec="coran"><span class="em">${big.em}</span><span class="stx"><span class="nm">${esc(big.name)}</span><span class="ds">${esc(big.ds)}</span></span></button>
-  <div class="secgrid s3">
-  ${SECS.slice(1).map(sc => { const ls = secLessons(sc), dn = ls.filter(l => S.lessons[l.id]?.done).length, pc = ls.length ? Math.round(dn / ls.length * 100) : 0;
-    return `<button class="stile sec-${sc.id}" data-sec="${sc.id}" aria-label="${esc(sc.name)}, ${dn} leçons sur ${ls.length}"><span class="em">${sc.em}</span><span class="nm">${esc(sc.short)}</span><span class="pg"><i style="width:${pc}%"></i></span></button>`; }).join('')}
-  <a class="stile sec-rev" href="#reviser"><span class="em">🔁</span><span class="nm">Réviser</span><span class="ct">${d ? d + ' à revoir' : 'À jour'}</span></a>
-  </div>
   <a class="qline" href="#progres"><span>📖 Mots du Coran reconnus</span><b>${q.pct} %</b><span class="bar"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></span></a>`;
+}
+/* Les livres de la bibliothèque : [partie, tome, titre, sous-titre, arabe de la couverture, couleur] */
+const BKS = {
+  coran: ['coran', null, 'Le Coran', '114 sourates', 'القرآن', '#1c5c50'], themes: ['themes', null, 'Thèmes', 'et prophètes', 'المواضيع', '#1d3a6b'],
+  m1: ['medine', 0, 'Tome 1', 'Les bases', '١', '#2f7d4a'], m2: ['medine', 1, 'Tome 2', 'Les verbes', '٢', '#1f4d7a'], m3: ['medine', 2, 'Tome 3', 'La phrase', '٣', '#8a5a0c'], m4: ['medine', 3, 'Tome 4', 'Les nuances', '٤', '#7d2231'],
+  vocab: ['vocab', null, 'Mots', 'du Coran', 'الكلمات', '#a86a12'], gram: ['gram', null, 'Grammaire', 'du Coran', 'النحو', '#6a3aa8'], ecrit: ['ecrit', null, 'Écriture', 'au doigt', 'الكتابة', '#9c2f2b'], bases: ['bases', null, 'Bases', 'à revoir', 'الأساس', '#3f7d2a']
+};
+const RAYONS = [['Lire le Coran', ['coran', 'themes'], '1.75fr 1fr'], ['Méthode de Médine', ['m1', 'm2', 'm3', 'm4']], ['Apprendre', ['vocab', 'gram', 'ecrit', 'bases']]];
+const bkOf = v => v.sec === 'medine' ? 'm' + (v.sub + 1) : v.sec;
+const bkLes = k => k === 'coran' ? [] : k === 'themes' ? window.THEMES || [] : BKS[k][0] === 'medine' ? secCourses(SECS[1])[BKS[k][1]].lessons : secLessons(SECS.find(q => q.id === k));
+const cover = k => `<span class="cv cv-${k}" style="--c:${BKS[k][5]}"><span lang="ar">${BKS[k][4]}</span></span>`;
+/* Étagères : un livre commencé a son marque-page et son trait d'avancée */
+function shelves() {
+  return RAYONS.map(([t, ks, g]) => { const st = g ? `grid-template-columns:${g}` : ''; return `<section class="rayon"><h2>${t}</h2><div class="rang" style="${st}">${ks.map(k => {
+    const ls = bkLes(k), dn = ls.filter(mdDone).length, on = k === 'coran' ? Object.keys(S.rd || {}).length : ls.some(l => S.lessons[l.id]) && dn < ls.length, b = BKS[k];
+    return `<button class="liv" data-bk="${k}" aria-label="Ouvrir ${b[2]}, ${b[3]}${ls.length ? `, ${dn} sur ${ls.length}` : ''}">${on ? '<i class="sig"></i>' : ''}${cover(k)}</button>`; }).join('')}</div><div class="plk"></div><div class="noms" style="${st}">${ks.map(k => { const ls = bkLes(k), dn = ls.filter(mdDone).length; return `<span data-bkn="${k}">${BKS[k][2]}<small>${BKS[k][3]}</small>${dn ? `<i class="av"><i style="width:${dn / ls.length * 100}%"></i></i>` : ''}</span>`; }).join('')}</div></section>`; }).join('');
 }
 function dailyCard(n, d) {
   const x = xpToday(), pc = Math.min(1, x / GOAL), C2 = 2 * Math.PI * 40, st = streak();
-  return `<section class="daily sec-${n ? n.sec : 'coran'}" data-a="session">
+  return `<section class="daily jr sec-${n ? n.sec : 'coran'}" data-a="session">
     <div class="ring"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="rgb(255 255 255/.25)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2 * (1 - pc)}"/></svg><b>${x}<small>${x >= GOAL ? 'atteint' : 'sur ' + GOAL + ' pts'}</small></b></div>
     <div><h2>Ta séance du jour</h2><ol>${d ? `<li data-a="revgo">Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''}</li>` : '<li class="ok">Révisions à jour</li>'}${window.NO ? NO.daily() : ''}${vDone() ? '<li class="ok">Verset du jour</li>' : vPick() ? '<li data-a="vday">Comprendre un verset</li>' : ''}${n ? `<li data-go="${planNext()}">${esc(n.t)} <span style="opacity:.8">· ${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol>
     <button class="btn" data-a="session">▶ ${x ? 'Continuer' : 'Commencer'}</button>
@@ -1022,10 +1040,10 @@ document.addEventListener('keydown', e => { if (e.target.id === 'qfind' && e.key
 const CT = [['Fréquentes', [1, 18, 36, 55, 56, 67, 112, 113, 114]], ['Courtes', SURS.slice(77)], ['Longues', SURS.slice(1, 77)]];
 function renderCoran() {
   const my = S.my || {}, mine = SURS.filter(s => my[s]), ct = V.ct || 0, cont = Object.keys(S.rd || {}).map(Number).filter(s => pagesOf(s).length > 1).sort((a, b) => S.rd[b][1] - S.rd[a][1])[0];
-  app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Accueil</button><h1>🌙 Lire le Coran</h1><p>Les 114 sourates, mot à mot</p></div></header>
+  app.innerHTML = `<div class="sec-coran"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Bibliothèque</button><h1>🌙 Lire le Coran</h1><p>Les 114 sourates, mot à mot</p></div></header>
   ${cont ? `<button class="cont" data-sura="${cont}"><span>▶</span><span><b>Reprendre ${esc(QD.names[cont][0])}</b><small>${pgName(pagesOf(cont)[pageAt(cont, lastAt(cont))])}</small></span></button>` : ''}
   <input id="qfind" class="qfind" type="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Chercher : Kahf, La Vache, 2:255…" aria-label="Chercher une sourate ou un verset" value="${esc(V.qf || '')}"><div id="qres" class="surl qres">${qFind(V.qf || '')}</div>
-  <div class="xtra"><button class="x2 wide" data-ox="ear"><b>🎧 Comprendre à l’oreille</b><span>Al-Turki récite un verset, tu trouves le sens</span></button><button class="x1" data-ox="defi"><b>🧩 Défi du verset</b><span>${S.defiDay === today() ? '✓ Fait aujourd’hui · un autre ?' : 'Un verset par jour à remettre en ordre'}</span></button><button class="x3" data-ox="subtil"><b>💎 Subtilités</b><span>Mots proches : la nuance en 1 minute</span></button><button class="x2" data-ox="themes"><b>🌌 Grands thèmes</b><span>Un sujet, ses versets, un petit test</span></button><button class="x4" data-ox="recits"><b>🚢 Récits des prophètes</b><span>Leur histoire dans les mots du Coran</span></button></div>
+  <div class="xtra"><button class="x2 wide" data-ox="ear"><b>🎧 Comprendre à l’oreille</b><span>Al-Turki récite un verset, tu trouves le sens</span></button><button class="x1" data-ox="defi"><b>🧩 Défi du verset</b><span>${S.defiDay === today() ? '✓ Fait aujourd’hui · un autre ?' : 'Un verset par jour à remettre en ordre'}</span></button><button class="x3" data-ox="subtil"><b>💎 Subtilités</b><span>Mots proches : la nuance en 1 minute</span></button></div>
   ${mine.length ? `<h2 class="ttl">⭐ Mes sourates</h2><div class="surl">${mine.map(s => suraRow(s)).join('')}</div>` : ''}
   <h2 class="ttl" style="margin-top:20px">Toutes les sourates</h2>
   <div class="fvtabs" id="cts">${CT.map(([n], i) => `<button data-ct="${i}" class="${i === ct ? 'on' : ''}">${n}</button>`).join('')}</div>
@@ -1049,7 +1067,7 @@ function hitVerse() {
   const f = () => { const b = document.querySelector(`.mushaf [data-qv="${V.hitA}"]`); return b && b.closest('.vs'); }, v = f(); if (!v) { V.hit = V.hitA; return; }
   v.classList.add('hit'); /* deux passes : la mise en page finit de se poser juste après l'affichage */ [60, 260].forEach(w => setTimeout(() => { const v = f(); if (!v) return; const r = v.getBoundingClientRect(), H = innerHeight; scrollBy(0, r.top - (r.height > H * .6 ? 90 : (H - r.height) / 2)); }, w)); setTimeout(() => document.querySelectorAll('.vs.hit').forEach(x => x.classList.remove('hit')), 2600);
 }
-function goPage(p) { if (TK.s && !TK.el.paused) { tkMove(pagesOf(V.sura)[p][0] - TK.a); window.scrollTo(0, 0); return; } stopSura(); V.pg = p; V.pgl = false; closeQ(); render(); window.scrollTo(0, 0); }
+function goPage(p) { if (TK.s && !TK.el.paused) { tkMove(pagesOf(V.sura)[p][0] - TK.a); window.scrollTo(0, 0); return; } stopSura(); const d = p - (V.pg || 0), f = () => { V.pg = p; V.pgl = false; closeQ(); render(); window.scrollTo(0, 0); }; d && window.turnScreen ? turnScreen(d, f) : f(); }
 function renderSura() {
   const s = V.sura, nm = QD.names[s] || ['', ''], top = p => `<header class="top secHead"><div class="in"><button class="back" data-a="coranlist">${I.back} Lire le Coran</button><h1>${esc(nm[0])}</h1><p>${esc(nm[1])} · ${p}</p></div></header>`;
   if (!SX[s] && !(SX[s] === null && QS(s))) {
@@ -1179,22 +1197,18 @@ async function playWords(from = 1, to = 0) {
 }
 function renderSection() {
   if (V.sec === 'coran') return V.sura ? renderSura() : renderCoran();
-  if (V.sec === 'medine') return V.sub == null ? renderShelf() : renderTome(V.sub);
-  const sc = SECS.find(x => x.id === V.sec), cs = secCourses(sc);
-  let ci = Math.min(V.sub ?? -1, cs.length - 1);
-  if (ci < 0) { ci = Math.max(0, cs.findIndex(c => c.lessons.some(l => !S.lessons[l.id]?.done))); }
-  const c = cs[ci], ls = secLessons(sc), dn = ls.filter(l => S.lessons[l.id]?.done).length;
-  const cur = c.lessons.find(l => !S.lessons[l.id]?.done);
-  const wave = [0, 28, 48, 28, 0, -0];
-  app.innerHTML = `<div class="sec-${sc.id}"><header class="top secHead"><div class="in"><button class="back" data-a="accueil">${I.back} Accueil</button>
-    <h1>${sc.em} ${esc(sc.name)}</h1><p>${dn} leçon${dn > 1 ? 's' : ''} réussie${dn > 1 ? 's' : ''} sur ${ls.length}</p></div></header>
-  ${cs.length > 1 ? `<div class="subtabs">${cs.map((x, i) => `<button class="${i === ci ? 'on' : ''}" data-sub="${i}">${esc(sc.tab(i))}${x.lessons.length ? '' : ' 🔒'}</button>`).join('')}</div>` : ''}
-  ${sc.id === 'vocab' && VOCALL.filter(it => !S.cards[it.ar]).length >= 10 ? `<div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="test"><b>🎯 Tu en connais déjà ?</b><span>Teste-toi : les mots reconnus sont validés, tu n’apprends que les nouveaux.</span></button></div>` : ''}
-  <p class="note" style="margin-bottom:14px">${esc(c.sub)}</p>
-  ${c.lessons.length ? `<div class="path">${c.lessons.map((l, i) => { const s = S.lessons[l.id], k = s?.auto ? 'done auto' : s?.done ? 'done' : l === cur ? 'cur' : s ? 'part' : '';
-    return `<button class="node ${k}" data-open="${l.id}" style="--x:${wave[i % 5]}px"><span class="c ${/[\u0600-\u06FF]/.test(l.glyph) ? 'ar' : ''} ${l.glyph.replace(/[\u064B-\u0670]/g, '').length > 4 ? 'lg' : ''}">${esc(l.glyph)}</span><span class="lb"><b>${/^Leçon/.test(l.title) ? '' : (i + 1) + '. '}${esc(l.title)}</b><span>${s?.auto ? '🧠 Mots déjà connus · quiz conseillé' : s?.done ? '⭐ ' + s.best + ' %' : s ? 'En cours' : l.items.length + ' éléments'}</span>${k === 'cur' ? '<span class="go">▶ C’est parti</span>' : ''}</span></button>`; }).join('')}</div>`
-    : `<div class="soon">📦 Ce ${sc.id === 'medine' ? 'tome' : 'niveau'} arrive bientôt.</div>`}
-  </div>`;
+  if (V.sec === 'medine') { if (V.sub == null) V.sub = mdT(mdNow().l) - 1; return renderTome(V.sub); }
+  if (V.sec === 'themes') {
+    const T = window.THEMES || [], ch = [['Grands thèmes', T.filter(t => t.k === 't'), 'Lis les versets d’un sujet mot à mot, puis fais le petit test.'], ['Récits des prophètes', T.filter(t => t.k === 'p'), 'Lis l’histoire d’un prophète dans les versets, puis fais le petit test.']];
+    return sommaire('themes', 'Thèmes et prophètes', reussi(T.filter(mdDone).length, T.length, 1), ch, null, ch.find(c => c[1].some(t => t.id === lastL)) || ch.find(c => c[1].some(t => !mdDone(t))) || ch[0]);
+  }
+  const sc = SECS.find(q => q.id === V.sec), cs = secCourses(sc), ls = secLessons(sc), cur = ls.find(l => !mdDone(l)), cut = l => l.title.replace(/^.*? · /, '').replace(/^./, a => a.toUpperCase());
+  let ch, plus = '';
+  if (sc.id === 'vocab') { ch = cs.map((c, i) => ['Niveau ' + (i + 1), c.lessons, c.sub]); if (VOCALL.filter(it => !S.cards[it.ar]).length >= 10) plus = `<div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="test"><b>🎯 Tu en connais déjà ?</b><span>Teste-toi : les mots reconnus sont validés, tu n’apprends que les nouveaux.</span></button></div>`; }
+  else if (sc.id === 'ecrit') { const G = [['Lettres', /^(Lettres|Test) · /], ['Mots courts du Coran', /^Mots courts/], ['Phrases à trou', /^Phrases à trou · /], ['Voyelles', /^Voyelles · /]]; ch = G.map(([t, re]) => [t, ls.filter(l => re.test(l.title)), '', cut]); }
+  else if (sc.id === 'bases') { const at = re => ls.findIndex(l => re.test(l.title)), a = at(/^La fat/), b = at(/^Sourate/); ch = [['Les lettres', ls.slice(0, a)], ['Les voyelles et l’article', ls.slice(a, b)], ['Premières sourates', ls.slice(b)]]; }
+  else ch = [['', ls]];
+  sommaire(sc.id, `${sc.em} ${esc(sc.name)}`, reussi(ls.filter(mdDone).length, ls.length), ch, cur, ch.find(c => c[1].some(l => l.id === lastL)) || ch.find(c => c[1].includes(cur)) || ch[0], plus);
 }
 function confetti() {
   if (calm()) return; const box = document.createElement('div'); box.className = 'confetti';
@@ -1358,29 +1372,30 @@ function mdNow() {
 }
 const mdHead = (back, act, h, p) => `<header class="top secHead"><div class="in"><button class="back" data-a="${act}">${I.back} ${back}</button><h1>${h}</h1>${p ? `<p>${p}</p>` : ''}</div></header>`;
 const mdT = l => LIVRE[l.id][0];
-function renderShelf() {
-  const { l, neuf, fini } = mdNow(), cs = secCourses(SECS[1]);
-  app.innerHTML = `<div class="sec-medine">${mdHead('Accueil', 'accueil', '📖 Méthode de Médine')}
-  <button class="mgo" data-open="${l.id}"><small>${neuf ? 'Pour commencer' : fini ? 'La suite' : 'Tu en étais là'} · Tome ${mdT(l)}, leçon ${l.no}</small><b>${xHTML(l.nm)}</b><span class="gb">▶ ${neuf ? 'Commencer' : fini ? 'Continuer' : 'Reprendre'}</span></button>
-  <div class="mshelf">${cs.map((c, i) => { const n = c.lessons.filter(mdDone).length, N = c.lessons.length;
-    return `<button class="mbk" data-tome="${i}"><span class="mcv cv${i + 1}"><span>${'١٢٣٤'[i]}</span></span><span><b>Tome ${i + 1} · ${MD[i].n}</b><em>${MD[i].d}</em><span class="bar"><i style="width:${n / N * 100}%"></i></span><small>${n ? `${n} leçon${n > 1 ? 's' : ''} réussie${n > 1 ? 's' : ''} sur ${N}` : N + ' leçons'}</small></span></button>`; }).join('')}</div></div>`;
+/* Sommaire d'un livre : des chapitres à ouvrir, puis leurs leçons. ch = [titre, leçons, note, titre court (l, i)] */
+function sommaire(sec, titre, sous, ch, cur, op, plus = '') {
+  const one = ch.length === 1;
+  app.innerHTML = `<div class="sec-${sec}">${mdHead('Bibliothèque', 'accueil', titre, sous)}${plus}
+  ${ch.map((x, j) => { const [t, ls, note, nom] = x, dn = ls.filter(mdDone).length, all = dn === ls.length;
+    const body = `<div>${note ? `<p class="note mnt">${esc(note)}</p>` : ''}${ls.map((l, i) => { const s = S.lessons[l.id], ok = mdDone(l), md = !!LIVRE[l.id], no = md ? l.no : i + 1 + (one || nom ? 0 : 0), g = l.glyph || '';
+      return `<button class="mls${l === cur ? ' cur' : ''}" ${l.v ? 'data-thb' : 'data-open'}="${l.id}"><span class="mnb${ok ? ' ok' : /-/.test(no) ? ' rg' : ''}">${ok ? '✓' : no}</span><span>${xHTML(md ? l.nm : l.v ? l.t : nom ? nom(l) : l.title)}${s?.auto ? '<small>Mots déjà connus, quiz conseillé</small>' : ok ? `<small>${l.v ? 'Test' : l.kind === 'write' ? 'Réussi' : 'Quiz'} : ${s.best} %</small>` : s && s.sp != null && md ? `<small>Étape ${stPos(s.sp) + 1} sur 4</small>` : s ? '<small>En cours</small>' : l === cur ? '<small>À commencer</small>' : l.v ? `<small>${l.v.length} versets</small>` : ''}</span>${l.v ? `<span class="the">${l.em}</span>` : `<span class="${/[\u0600-\u06FF]/.test(g) ? 'ar' : 'the'}" lang="ar">${esc(g)}</span>`}</button>`; }).join('')}</div>`;
+    return one ? `<section class="mch">${body}</section>` : `<details class="mch" name="mch"${x === op ? ' open' : ''}><summary><span class="mnb${all ? ' ok' : ''}">${all ? '✓' : j + 1}</span><b>${esc(t)}</b><small>${dn && !all ? dn + ' sur ' + ls.length : ls.length + (sec === 'themes' ? '' : ls.length > 1 ? ' leçons' : ' leçon')}</small></summary>${body}</details>`; }).join('')}</div>`;
 }
+const reussi = (n, N, f) => f ? `${n} réussi${n > 1 ? 's' : ''} sur ${N}` : `${n} leçon${n > 1 ? 's' : ''} réussie${n > 1 ? 's' : ''} sur ${N}`;
+let lastL = null; /* leçon qu'on vient de quitter : son chapitre reste ouvert */
 function renderTome(i) {
-  const c = secCourses(SECS[1])[i], m = MD[i], now = mdNow().l, n = c.lessons.filter(mdDone).length; let k = 0;
-  const cur = c.lessons.includes(now) ? now : c.lessons.find(l => !mdDone(l));
-  const ch = m.ch.map(([t, q]) => [t, c.lessons.slice(k, k += q)]), last = S.md && ch.find(x => x[1].some(l => l.id === S.md[0])), op = ch.find(x => x[1].includes(cur)) || last || ch[0];
-  app.innerHTML = `<div class="sec-medine">${mdHead('Médine', 'shelf', `Tome ${i + 1} · ${m.n}`, `${n} leçon${n > 1 ? 's' : ''} réussie${n > 1 ? 's' : ''} sur ${c.lessons.length}`)}
-  ${ch.map((x, j) => { const [t, ls] = x, dn = ls.filter(mdDone).length, all = dn === ls.length;
-    return `<details class="mch" name="mch"${x === op ? ' open' : ''}><summary><span class="mnb${all ? ' ok' : ''}">${all ? '✓' : j + 1}</span><b>${esc(t)}</b><small>${dn && !all ? dn + ' sur ' + ls.length : ls.length + ' leçons'}</small></summary><div>${ls.map(l => { const s = S.lessons[l.id], ok = mdDone(l);
-      return `<button class="mls${l === cur ? ' cur' : ''}" data-open="${l.id}"><span class="mnb${ok ? ' ok' : /-/.test(l.no) ? ' rg' : ''}">${ok ? '✓' : l.no}</span><span>${xHTML(l.nm)}${s?.auto ? '<small>Mots déjà connus, quiz conseillé</small>' : ok ? `<small>Quiz : ${s.best} %</small>` : s && s.sp != null ? `<small>Étape ${stPos(s.sp) + 1} sur 4</small>` : l === cur ? '<small>À commencer</small>' : ''}</span><span class="ar" lang="ar">${esc(l.glyph)}</span></button>`; }).join('')}</div></details>`; }).join('')}</div>`;
+  const c = secCourses(SECS[1])[i], m = MD[i], now = mdNow().l; let k = 0;
+  const cur = c.lessons.includes(now) ? now : c.lessons.find(l => !mdDone(l)), ch = m.ch.map(([t, q]) => [t, c.lessons.slice(k, k += q)]);
+  const last = S.md && ch.find(x => x[1].some(l => l.id === S.md[0]));
+  sommaire('medine', `Tome ${i + 1} · ${m.n}`, reussi(c.lessons.filter(mdDone).length, c.lessons.length), ch, cur, ch.find(x => x[1].includes(cur)) || last || ch[0]);
 }
 /* Le livre touché s'agrandit et sa couverture s'ouvre sur le tome */
 /* Le livre sort de l'étagère, vient au centre, sa couverture s'ouvre, puis la page grandit ; `back` : le même film à l'envers */
 function film(cv, bg, pg, back, done) {
   const vw = innerWidth, vh = innerHeight, r = cv.getBoundingClientRect(), PH = vw * r.height / r.width, H = Math.max(vh, PH), k0 = r.width / vw, k1 = Math.min(.66, 420 / vw, vh * .62 / PH), o = document.createElement('div'); o.className = 'mko bk';
-  o.innerHTML = `<div class="bgd"></div><div class="dim"></div><div class="lv" style="width:${vw}px;height:${H}px"><div class="pg"></div><div class="cvb" style="height:${PH}px"><div class="${cv.className}" style="font-size:${46 / k0}px;box-shadow:inset ${7 / k0}px 0 0 #00000038,inset 0 0 0 ${1 / k0}px #f0c86966">${cv.innerHTML}</div><div class="in"></div></div></div>`;
+  o.innerHTML = `<div class="bgd"></div><div class="dim"></div><div class="lv" style="width:${vw}px;height:${H}px"><div class="pg"></div><div class="cvb" style="height:${PH}px"><div class="${cv.className}" style="--c:${cv.style.getPropertyValue('--c')};--f:${parseFloat(getComputedStyle(cv).fontSize) / k0}px">${cv.innerHTML}</div><div class="in"></div></div></div>`;
   const [b0, dim, lv] = o.children, [p, c] = lv.children; if (bg) b0.append(bg); p.append(pg); document.body.append(o); cv.style.visibility = 'hidden';
-  if (bg) { const x = [...bg.querySelectorAll('[data-tome] .mcv')].find(e => e.innerHTML === cv.innerHTML); if (x) x.style.visibility = 'hidden'; }
+  if (bg) { const x = [...bg.querySelectorAll('.liv .cv')].find(e => e.className === cv.className); if (x) x.style.visibility = 'hidden'; }
   const D = back ? 1500 : 2000, at = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`, mx = (vw - vw * k1) / 2 + vw * k1 * .06, my = (vh - PH * k1) / 2, cut = `inset(0 0 ${H - PH}px 0 round ${vw * .03}px)`;
   const opt = { duration: D, fill: 'both', direction: back ? 'reverse' : 'normal' }, E = 'cubic-bezier(.45,.05,.25,1)';
   /* 0 à .32 : vers le centre ; .4 à .74 : la couverture s'ouvre ; .72 à 1 : la page remplit l'écran */
@@ -1390,14 +1405,16 @@ function film(cv, bg, pg, back, done) {
     dim.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }], opt)];
   let over = 0; const end = () => { if (over) return; over = 1; film.end = null; cv.style.visibility = ''; o.remove(); done && done(); }; film.end = end; o.onclick = end; A[0].onfinish = end; setTimeout(end, D + 250);
 }
-function openTome(b) {
-  const i = +b.dataset.tome, cv = b.querySelector('.mcv'); if (film.end) return film.end(); if (calm() || !cv.animate || !APPX.snap) return go({ sub: i, quiet: true });
-  const bg = APPX.snap(), r = cv.getBoundingClientRect(), ghost = cv.cloneNode(true); ghost.style.cssText = `position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.append(ghost);
-  go({ sub: i, quiet: true }); levels(); sfx('tap'); film(ghost, bg, APPX.snap(), false); ghost.remove();
+let homeY = 0;
+function openBook(k) {
+  const to = { sec: BKS[k][0], sub: BKS[k][1], sura: null, quiet: true }, cv = document.querySelector(`.liv[data-bk="${k}"] .cv`); if (film.end) return film.end(); lastL = null; homeY = scrollY;
+  if (calm() || !cv || !cv.animate || !APPX.snap) return go(to);
+  const bg = APPX.snap(), r = cv.getBoundingClientRect(), ghost = cv.cloneNode(true); ghost.style.cssText += `;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;font-size:${getComputedStyle(cv).fontSize}`; document.body.append(ghost);
+  go(to); levels(); sfx('tap'); film(ghost, bg, APPX.snap(), false); ghost.remove();
 }
-function closeTome(i, change) {
-  if (film.end) film.end(); if (calm() || !APPX.snap) return change(); const pg = APPX.snap(); change(); document.querySelectorAll('.mbk').forEach(x => { x.style.animation = 'none'; }); const cv = document.querySelector(`[data-tome="${i}"] .mcv`); if (!cv) return;
-  const r = cv.getBoundingClientRect(); if (r.bottom > innerHeight - 70) cv.scrollIntoView({ block: 'center' }); sfx('tap'); film(cv, null, pg, true);
+function closeBook(k, change) {
+  if (film.end) film.end(); const still = calm() || !APPX.snap, pg = still ? null : APPX.snap(); change(); app.querySelectorAll('.daily,.rayon').forEach(e => { e.style.animation = 'none'; }); scrollTo(0, homeY);
+  const cv = document.querySelector(`.liv[data-bk="${k}"] .cv`); if (still || !cv) return; const r = cv.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight - 70) cv.scrollIntoView({ block: 'center' }); sfx('tap'); film(cv, null, pg, true);
 }
 let mdNew = -1;
 function mdSteps(l) {
@@ -1893,10 +1910,8 @@ document.addEventListener('click', e => {
   const dl = e.target.closest('[data-dl]'); if (dl) { dlgPlay(+dl.dataset.dl, dl); return; }
   const fsay = e.target.closest('.fi [data-say],.bk [data-say]'); if (fsay) { document.querySelectorAll('.ft td.on').forEach(x => x.classList.remove('on')); fsay.classList.add('on'); speak(fsay.dataset.say).then(() => fsay.classList.remove('on')); return; }
   const say = e.target.closest('.intro .ar-i,.itx .ar-i,.gcex > span'); if (say) { speak(say.textContent.replace(/\u200D/g, '').trim()); return; }
-  const sb = e.target.closest('[data-sec]'); if (sb) { go({ sec: sb.dataset.sec, sub: null }); return; }
-  const su = e.target.closest('[data-sub]'); if (su) { go({ sub: +su.dataset.sub }); return; }
-  const tm = e.target.closest('[data-tome]'); if (tm) { openTome(tm); return; }
-  if (e.target.closest('[data-a=shelf]')) { go({ sub: null }); return; }
+  const bk = e.target.closest('[data-bk],[data-bkn]'); if (bk) { openBook(bk.dataset.bk || bk.dataset.bkn); return; }
+  const tb2 = e.target.closest('[data-thb]'); if (tb2) { lastL = tb2.dataset.thb; openTheme(lastL, 'book'); return; }
   const nx = e.target.closest('[data-mnx]'); if (nx) { mdNext(+nx.dataset.mnx); return; }
   if (e.target.closest('[data-a=accueil]')) { playSura.tok = null; go({ sec: null, sub: null, sura: null }); return; }
   const tb = e.target.closest('a[href^="#"]'); if (tb) { e.preventDefault(); stopRec(); playSura.tok = null; setHash(tb.getAttribute('href').slice(1)); }
@@ -1923,7 +1938,7 @@ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || loc
     document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
     return navigator.serviceWorker.ready; }).then(r => r.active && r.active.postMessage('audio')).catch(() => {});
 } } catch (e) {}
-window.APPX = { itemMap, seqAll, xh: xHTML, arWords, markDay, fmtDays: n => inDays(n), inLesson: () => !!V.lesson, home: () => !V.lesson && !V.sec && V.view === 'parcours', wSens, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { itemMap, seqAll, xh: xHTML, arWords, markDay, fmtDays: n => inDays(n), inLesson: () => !!V.lesson, home: () => !V.lesson && !V.sec && V.view === 'parcours', wSens, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && V.sec === 'themes') { const y = scrollY; render(); scrollTo(0, y); } else if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>

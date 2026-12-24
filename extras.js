@@ -204,7 +204,7 @@
       if (!Z.saved) { Z.saved = 1; X.S.lessons[t.id] = Object.assign(o, { done: o.done || good, best: Math.max(o.best || 0, pc), at: today() }); if (good) planMark(t.id); addXP(good ? 10 : 4); save(); if (good) confetti(); }
       const l = TL.filter(x => x.k === t.k), nx = l[l.indexOf(t) + 1];
       ov('themes thq', head(t.em + ' ' + esc(t.t), 'Résultat') + `<div class="ovb" style="text-align:center">${scoreRing(pc)}<p class="qq">${Z.ok} sur ${n}</p><p>${good ? 'Tu as compris l’essentiel de ces versets.' : 'Relis les versets, puis réessaie.'}</p>
-        <div class="row" style="flex-direction:column;gap:10px;margin-top:16px">${good && TH.from !== 'list' ? `<button class="btn" data-x="pnext">▶ ${planNext() === 'bilan' ? 'Faire le bilan' : 'Suite de la semaine'}</button>` : ''}${nx && good && TH.from === 'list' ? `<button class="btn" data-x="tho" data-j="${TL.indexOf(nx)}">Suivant : ${esc(nx.t)}</button>` : ''}<button class="btn ghost" data-x="tho" data-j="${TL.indexOf(t)}">Relire les versets</button><button class="btn ghost" data-x="thq">Refaire le test</button><button class="btn ghost" data-x="thb">${TH.from === 'home' ? 'Accueil' : TH.from === 'plan' ? 'Semaine ' + getPlan().n : t.k === 't' ? 'Tous les thèmes' : 'Tous les récits'}</button></div></div>`); return;
+        <div class="row" style="flex-direction:column;gap:10px;margin-top:16px">${good && TH.from !== 'list' && TH.from !== 'book' ? `<button class="btn" data-x="pnext">▶ ${planNext() === 'bilan' ? 'Faire le bilan' : 'Suite de la semaine'}</button>` : ''}${nx && good && (TH.from === 'list' || TH.from === 'book') ? `<button class="btn" data-x="tho" data-j="${TL.indexOf(nx)}">Suivant : ${esc(nx.t)}</button>` : ''}<button class="btn ghost" data-x="tho" data-j="${TL.indexOf(t)}">Relire les versets</button><button class="btn ghost" data-x="thq">Refaire le test</button><button class="btn ghost" data-x="thb">${TH.from === 'home' ? 'Bibliothèque' : TH.from === 'book' ? 'Sommaire' : TH.from === 'plan' ? 'Semaine ' + getPlan().n : t.k === 't' ? 'Tous les thèmes' : 'Tous les récits'}</button></div></div>`); return;
     }
     const q = Z.qs[Z.i];
     ov('themes thq', head('✏️ ' + esc(Z.title), `Question ${Z.i + 1} sur ${n}`) + `<div class="ovb"><p class="qq">${esc(q.q)}</p>${q.ar ? `<span class="qar" lang="ar" ${q.long ? 'style="font-size:calc(28px * var(--arz,1))"' : ''}>${esc(q.ar)}</span>` : ''}
@@ -290,14 +290,14 @@
   }
   const lessonByIdX = X.lessonById;
   /* Niveaux ouverts en surcouche, pour le geste retour */
-  window.ovDepth = () => { const o = document.getElementById('ovl'); if (!o) return 0; if (!o.classList.contains('themes')) return 1; const q = o.classList.contains('thq') ? 1 : 0; return TH.t ? (TH.from === 'home' ? 1 : 2) + q : 1 + q; };
+  window.ovDepth = () => { const o = document.getElementById('ovl'); if (!o) return 0; if (!o.classList.contains('themes')) return 1; const q = o.classList.contains('thq') ? 1 : 0; return TH.t ? (TH.from === 'home' || TH.from === 'book' ? 1 : 2) + q : 1 + q; };
   window.ovBack = () => {
     const o = document.getElementById('ovl'), q = o && o.classList.contains('thq');
     if (!o || !o.classList.contains('themes')) return closeOv();
     if (q) return TH.t ? thOpen(TH.t) : planView();
     if (TH.t) return upTheme(); closeOv();
   };
-  const upTheme = () => { const t = TH.t, f = TH.from; if (f === 'home') { TH.t = null; closeOv(); } else if (f === 'plan') { planView(); goPos('plan'); } else { thList(t.k); goPos(t.k); } };
+  const upTheme = () => { const t = TH.t, f = TH.from; if (f === 'home' || f === 'book') { TH.t = null; closeOv(); } else if (f === 'plan') { planView(); goPos('plan'); } else { thList(t.k); goPos(t.k); } };
   window.openPlan = planView; window.openBilan = bilan; window.openTheme = (id, from = 'plan') => { const t = TL.find(x => x.id === id); if (t) { TH.k = t.k; TH.from = from; thOpen(t); } };
 
   window.openVerset = vsOpen; window.openTest = ttStart;
