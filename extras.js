@@ -21,7 +21,7 @@
       <div class="ordAns ${D.ok === false ? 'bad' : done ? 'good' : ''}" lang="ar">${D.ans.map((b, j) => `<button data-x="dout" data-j="${j}">${esc(b.t)}</button>`).join('') || '<span class="note" style="direction:ltr">Touche les mots ci-dessous</span>'}</div>
       ${done ? '' : `<div class="ordBank" lang="ar">${D.bank.map((b, j) => `<button data-x="din" data-j="${j}" class="${D.ans.includes(b) ? 'used' : ''}">${esc(b.t)}</button>`).join('')}</div>`}
       ${D.ok === false ? `<p class="fb ko">Pas tout à fait. Retouche un mot mal placé pour l’enlever.</p><div class="row" style="justify-content:center"><button class="btn ghost" data-x="dshow">Voir la solution</button></div>` : ''}
-      ${done ? `<p class="fb ok">${D.shown ? 'Voici le bon ordre. Demain, un nouveau verset !' : D.tries ? '✓ Trouvé !' : '🎉 Parfait du premier coup !'}</p><div class="dwords">${ws.map(w => { const L = QD.lem[w[2]], f = L && L[1] ? L[1] : (lookup(w[0]) || {}).fr; return `<button data-x="ssay" data-w="${esc(w[0])}"><b lang="ar">${esc(w[0])}</b><small>${esc(f ? f.split(/[,;]/)[0] : '·')}</small></button>`; }).join('')}</div>
+      ${done ? `<p class="fb ok">${D.shown ? 'Voici le bon ordre. Demain, un nouveau verset !' : D.tries ? '✓ Trouvé !' : '🎉 Parfait du premier coup !'}</p><div class="dwords">${ws.map(w => { const f = mean(w); return `<button data-x="ssay" data-w="${esc(w[0])}"><b lang="ar">${esc(w[0])}</b><small>${esc(f || '·')}</small></button>`; }).join('')}</div>
         <div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-x="dnext">Un autre verset</button></div>` : ''}
     </div>`);
   }
@@ -73,7 +73,7 @@
     closeQ(); if (ER.i >= ER.q.length) return earEnd(); const [s, a] = ER.q[ER.i], [ws, tr] = vt(s + ':' + a), nm = QD.names[s][0], bis = ER.i >= ER.n;
     const taf = ((X.SX[s] || {}).taf || (window.TAFSIR || {})[s] || [])[a - 1];
     ov('ear', head('🎧 Comprendre à l’oreille', bis ? 'On réécoute' : `Verset ${ER.i + 1} sur ${ER.n}`) + (ER.show ? `<div class="ovb"><section class="thv"><h4><span>${esc(nm)}, verset ${a}</span><button class="btn ghost" data-x="earp">${I.spk} Réécouter</button></h4>
-      <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const g = mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${lemSt(w[2], w[0])}" data-qw="${s}:${a}:${i + 1}"><span class="w">${wqm(w[0])}</span>${g ? `<span class="g">${esc(g.split(/[,;]/)[0])}</span>` : ''}</button>`; }).join('')}</span></div>
+      <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const g = mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${lemSt(w[2], w[0])}" data-qw="${s}:${a}:${i + 1}"><span class="w">${wqm(w[0])}</span>${g ? `<span class="g">${esc(g)}</span>` : ''}</button>`; }).join('')}</span></div>
       <div class="fvs"><div class="tr">${esc(tr)}</div>${taf ? `<details><summary>💡 Expliquer</summary><p>${esc(taf)}</p></details>` : ''}</div></section>
       <p class="qq" style="text-align:center">Avais-tu compris ?</p><div class="earf"><button class="btn ghost" data-x="earno">Pas encore</button><button class="btn" data-x="earyes">Oui</button></div></div>`
       : `<div class="ovb earb"><p class="qq">Que dit ce verset ?</p><button class="earp" data-x="earp" aria-label="Réécouter">🎧</button><p class="note" id="earl" style="min-height:22px;margin:0"></p><p class="note" style="margin:0">Écoute, cherche le sens dans ta tête, puis vérifie.<br>${esc(nm)}</p><button class="btn" data-x="earshow">Voir le sens</button></div>`));
@@ -174,7 +174,7 @@
       <div class="fcard thc">${t.c.map(([r, x]) => `<p>« ${esc(x)} » <small>${r}</small></p>`).join('')}</div>
       <p class="tapnote">Touche un mot pour son sens, sa racine et sa voix.</p>
       ${t.v.map(r => { const [ws, tr] = vt(r); return `<section class="thv"><h4><span>Sourate ${ref(r)}</span><button class="btn ghost" data-x="thp" data-r="${r}">${I.spk} Écouter</button></h4>
-        <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const k = lemSt(w[2], w[0]), g = k === 'k-known' ? '' : mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${k}" data-qw="${r}:${i + 1}"><span class="w">${wqm(w[0])}</span>${g ? `<span class="g">${esc(g.split(/[,;]/)[0])}</span>` : ''}</button>`; }).join('')}</span></div>
+        <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const k = lemSt(w[2], w[0]), g = k === 'k-known' ? '' : mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${k}" data-qw="${r}:${i + 1}"><span class="w">${wqm(w[0])}</span>${g ? `<span class="g">${esc(g)}</span>` : ''}</button>`; }).join('')}</span></div>
         <div class="fvs"><div class="tr">${esc(tr)}</div><details><summary>💡 Explication simple</summary><p>${esc((window.TAFV || {})[r] || '')}</p></details></div></section>`; }).join('')}
       <button class="btn" data-x="thq" style="width:100%">✏️ Faire le petit test</button>
       <p class="note" style="margin-top:14px">Traduction : Muhammad Hamidullah. Explications : <i>Al-Mukhtasar fi Tafsir al-Quran</i>, traduction française, QuranEnc.com. Mots : Quranic Arabic Corpus. Récitation mot à mot : Quran.com. En haut : citations de ces versets. Les questions du test sont écrites pour l’appli ; chaque réponse montre le verset.</p></div>`);
@@ -191,7 +191,7 @@
   }
   function thQuiz(t) {
     stopRead(); closeQ(); const qs = t.q.map(([q, ok, ko, r]) => ({ q, ok, op: shuffle([ok, ...ko]), r }));
-    const seen = new Set(), W = []; t.v.forEach(r => vt(r)[0].forEach(w => { const L = QD.lem[w[2]], m = mean(w); if (L && m && !seen.has(m)) { seen.add(m); W.push({ w: w[0], ar: L[0], m, n: L[3], r }); } }));
+    const seen = new Set(), W = []; t.v.forEach(r => vt(r)[0].forEach(w => { const L = QD.lem[w[2]], m = mean(w); if (L && m && !seen.has(m)) { seen.add(m); W.push({ w: w[0], ar: w[0].replace(/[\u06D6-\u06DC\u06DE]/g, '').trim(), m, n: L[3], r }); } }));
     shuffle(W.filter(x => x.n < 300)).slice(0, 4).forEach(x => qs.push({ q: 'Que veut dire ce mot ?', ar: x.ar, ok: x.m, op: shuffle([x.m, ...shuffle(W.filter(y => y.m !== x.m)).slice(0, 2).map(y => y.m)]), r: x.r }));
     if (t.v.length > 2) { const c = shuffle(t.v.filter(r => vt(r)[0].length <= 14)); if (c.length > 2) qs.push({ q: 'Que dit ce verset ?', ar: vt(c[0])[0].map(w => w[0]).join(' '), long: 1, ok: vt(c[0])[1], op: shuffle(c.slice(0, 3).map(r => vt(r)[1])), r: c[0] }); }
     TH.q = { qs, i: 0, ok: 0, a: null, title: t.t }; thQ();
@@ -220,7 +220,7 @@
     const r = VS.p.r, [s, a] = r.split(':').map(Number), [ws, tr] = vt(r), nw = new Set(VS.p.nw), done = VS.g !== null;
     ov('themes verset', head('🌙 Ton verset du jour', 'Sourate ' + ref(r)) + `<div class="ovb">
       <p class="note">${VS.show ? 'Compare avec ce que tu avais compris. Touche un mot pour sa racine.' : `Lis-le lentement et dis son sens avec tes mots.${nw.size ? ' Seul' + (nw.size > 1 ? 's les mots nouveaux sont traduits' : ' le mot nouveau est traduit') + '.' : ' Tu connais tous ses mots.'}`}</p>
-      <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const L = QD.lem[w[2]], isN = L && nw.has(L[0]), m = mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${lemSt(w[2], w[0])}" data-qw="${r}:${i + 1}"><span class="w">${wqm(w[0])}</span>${(VS.show || isN) && m ? `<span class="g">${esc(m.split(/[,;]/)[0])}</span>` : ''}</button>`; }).join('')}</span></div>
+      <div class="mushaf" lang="ar"><span class="vs">${ws.map((w, i) => { const L = QD.lem[w[2]], isN = L && nw.has(L[0]), m = mean(w) || (lookup(w[0]) || {}).fr || ''; return `<button class="qw ${lemSt(w[2], w[0])}" data-qw="${r}:${i + 1}"><span class="w">${wqm(w[0])}</span>${(VS.show || isN) && m ? `<span class="g">${esc(m)}</span>` : ''}</button>`; }).join('')}</span></div>
       ${VS.show ? `<div class="fvs"><div class="tr" style="font-size:18px">${esc(tr)}</div>${TF(s, a) ? `<details><summary>💡 Explication simple</summary><p>${esc(TF(s, a))}</p></details>` : ''}</div>` : ''}
       ${done ? `<div class="done-box"><b style="font-size:22px">${VS.g === 2 ? 'Verset compris' : 'Bien essayé'}</b>${nw.size ? `${nw.size > 1 ? 'Les mots nouveaux rejoignent' : 'Le mot nouveau rejoint'} tes révisions.` : VS.g < 2 ? 'Ce verset reviendra bientôt.' : 'Tu le reliras dans quelques semaines.'}</div>
         <div class="row" style="flex-direction:column;gap:10px"><button class="btn" data-x="vsgo">▶ La suite de ta séance</button><button class="btn ghost" data-x="vsnew">Un autre verset</button></div>`
