@@ -372,7 +372,7 @@
 .bk .fdl td{padding:5px 10px}.bk .fdl .fa{font-size:calc(27px*var(--arz,1));line-height:1.6}.bk .fdl .q,.bk .fdl i{font-size:14px;line-height:1.3}.bk .fdl b{font-size:16.5px;line-height:1.3;margin-top:0}
 .bk .bp.im.z .bn{visibility:hidden}.bk .bp.im img{transform-origin:0 0}
 .bsm{list-style:none;margin:0;padding:0}.bsm button{display:flex;width:100%;gap:12px;align-items:center;justify-content:space-between;text-align:start;min-height:var(--rh);padding:2px;border-bottom:1px solid var(--fl);font-size:17px;line-height:1.15;color:var(--ink)}.bsm i{font-style:normal;font-weight:700;color:var(--fo)}
-#app.turning *{animation:none!important}.bk.scr{position:fixed;z-index:80;overflow:hidden}.bk .bp.sc{background:var(--star),var(--bg);transform:translate(0)}.bk .bp.sc>div{position:absolute;inset:0}.bk .bp.sc main{position:absolute;margin:0}
+#app.turning *{animation:none!important}.bk.scr{position:fixed;z-index:80;overflow:hidden}.bk.scr.lv,.bk.scr.lv .bs{overflow:visible}.bk .bzc{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bk .bp.sc{background:var(--star),var(--bg);transform:translate(0)}.bk .bp.sc>div{position:absolute;inset:0}.bk .bp.sc main{position:absolute;margin:0}
 .bk .bg{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;pointer-events:none}.bk .bt{position:absolute;left:0;overflow:hidden;transform-origin:0 50%;will-change:transform}.bk .bt>div{position:absolute;left:0;top:0;transform-origin:0 0}.bk .bt .bp{inset:auto;left:0;top:0}
 .bk .bt u,.bk .bt s{position:absolute;inset:0;opacity:0;will-change:opacity}.bk .bt u{background:light-dark(#fdf6e6,#26385f)}.bk .bt s{background:linear-gradient(90deg,#1c0f00,transparent)}.bk .bt s+s{background:linear-gradient(270deg,#1c0f00,transparent)}
 .bk .bz{position:absolute;transform-origin:0 50%;will-change:transform,opacity}`;
@@ -386,7 +386,7 @@
       const g = document.createElement('div'); g.className = 'bg'; g.style.transform = `rotate(${th}rad)`;
       const bands = [], pt = [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]].map(([x, y]) => [x * Math.cos(th) + y * Math.sin(th), -x * Math.sin(th) + y * Math.cos(th)]);
       const put = (u, w, el) => `translate(${-u}px,${Vv}px) rotate(${-th}rad) translate(${-W / 2}px,${-H / 2}px)`;
-      const z0 = document.createElement('div'); z0.className = 'bz'; z0.style.cssText = `left:0;top:${-Vv}px;width:${R * 2.4}px;height:${2 * Vv}px;background:linear-gradient(90deg,rgba(25,12,0,.42),rgba(25,12,0,.12) 45%,transparent)`; g.append(z0);
+      const z0 = document.createElement('div'); z0.className = 'bz'; z0.style.cssText = `left:0;top:${-Vv}px;width:${R * 2.4}px;height:${2 * Vv}px;background:linear-gradient(90deg,rgba(25,12,0,.42),rgba(25,12,0,.12) 45%,transparent)`; const zc = document.createElement('div'), zg = document.createElement('div'); zc.className = 'bzc'; zg.className = 'bg'; zg.style.transform = g.style.transform; zg.append(z0); zc.append(zg); st.append(zc);
       /* chaque bande ne dessine que ce qu'elle montre */
       let L = null; if (big) { const off = !src.isConnected; if (off) { src.style.visibility = 'hidden'; st.append(src); } const o = src.getBoundingClientRect(); L = [...src.querySelectorAll('*')].map(e => { if (e.ownerSVGElement) return null; const q = e.getBoundingClientRect(); return [q.left - o.left - W / 2, q.right - o.left - W / 2]; }); if (off) { src.remove(); src.style.visibility = ''; } }
       const pad = H / 2 * s + 6;
@@ -396,7 +396,7 @@
         const cl = `polygon(${pt.map(([x, y]) => `${(x - u).toFixed(1)}px ${(y + Vv).toFixed(1)}px`).join(',')})`, bk = document.createElement('u'), s1 = document.createElement('s'), s2 = document.createElement('s'); bk.style.clipPath = s1.style.clipPath = s2.style.clipPath = cl; b.append(bk, s1, s2); g.append(b); bands.push({ u, b, bk, s1, s2, f: null });
       }
       const e = document.createElement('div'); e.className = 'bz'; e.style.cssText = 'left:0;top:0;width:0;height:0'; e.innerHTML = `<div style="position:absolute;transform-origin:0 0;transform:rotate(${-th}rad) translate(${W / 2}px,${-H / 2}px);width:26px;height:${H}px;background:linear-gradient(90deg,rgba(25,12,0,.30),transparent)"></div>`; g.append(e);
-      st.append(g);
+      st.append(g); g.zc = zc;
       const t = { dir, g, bands, U, R, sw, a: null, lo: -U - R - 6, hi: U + 2 };
       t.set = a => {
         a = Math.max(t.lo, Math.min(t.hi, a)); t.a = a; const L = PI * R;
@@ -442,7 +442,7 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
   window.turnScreen = async (dir, change, zone) => {
     if (cur) cur(); if (still()) return change(); const z = zone && document.querySelector(zone), r = z ? z.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
     const cut = s => { if (!z) return s; const p = document.createElement('div'); p.className = 'bp sc'; p.style.width = r.width + 'px'; p.style.height = r.height + 'px'; s.style.left = -r.left + 'px'; s.style.top = -r.top + 'px'; s.style.inset = `${-r.top}px auto auto ${-r.left}px`; p.append(s); return p; };
-    const old = cut(snap()), o = document.createElement('div'); o.className = 'bk scr'; o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; o.innerHTML = '<div class="bs"></div>'; const st = o.firstChild; st.append(old); document.body.append(o); const app = document.getElementById('app'); app.classList.add('turning');
+    const old = cut(snap()), o = document.createElement('div'); o.className = 'bk scr' + (z && zone === '.bw' ? ' lv' : ''); o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; o.innerHTML = '<div class="bs"></div>'; const st = o.firstChild; st.append(old); document.body.append(o); const app = document.getElementById('app'); app.classList.add('turning');
     let end = null, dead = 0; const stop = cur = () => { dead = 1; cur = null; if (end) end(); o.remove(); app.classList.remove('turning'); }; o.onclick = () => cur === stop && stop();
     try { await Promise.race([Promise.resolve(change()), new Promise(ok => setTimeout(ok, 600))]); } catch (e) { console.error(e); }
     if (dead) return; const t = curl(st, r.width, r.height, dir > 0 ? old : cut(snap()), dir, .09, 1); if (dir > 0) old.remove(); t.set(dir > 0 ? t.hi : t.lo); X.sfx && X.sfx('tap');
@@ -451,7 +451,7 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
 
   /* Livre posé dans `host`, commandes dans la barre `bar`. o.imgs (pages du livre) ou o.parts ([titre, html]) ; o.at = page ou 'end' ; o.next = [étape, texte] ; o.past(dir) : au-delà de la première ou de la dernière page */
   window.mountBook = async (host, bar, o) => {
-    host.classList.add('bk', 'in'); host.innerHTML = '<div class="bw"><div class="bs"></div></div>'; const d = host;
+    host.classList.add('bk', 'in'); host.innerHTML = '<div class="bw"><i class="cvr"></i><i class="trn"></i><i class="lft"></i><div class="bs"></div></div>'; const d = host;
     const st = d.querySelector('.bs'), bw = d.querySelector('.bw');
     if (bar) { bar.className = 'bf'; bar.innerHTML = `<button class="bb" data-b="-1" aria-label="Page précédente">‹</button><button class="bl" data-a="som" aria-live="polite"></button><button class="bb" data-b="1" aria-label="Page suivante">›</button><button class="btn" data-mnx="${o.next[0]}">${o.next[1]}</button>`; }
     const [bp, lab, bn, bx] = bar.children;
@@ -493,10 +493,10 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
       if (big.length > 3) { const L = big.map(([t]) => [t.replace(/\[|\]/g, ''), pof(t) + 2]), w = document.createElement('div'); w.innerHTML = `<h2>Sommaire</h2><ul class="bsm" style="--rh:${Math.max(30, Math.min(50, (H - 96) / L.length | 0))}px">${L.map(([t, n]) => `<li><button data-bpg="${n - 1}"><span>${t}</span><i>${n}</i></button></li>`).join('')}</ul>`; out.splice(1, 0, [...w.children]); som = 1; }
       st.innerHTML = ''; P = out.map((x, k) => page(x, k + 1));
     }
-    const show = () => { st.querySelectorAll('.bp,.bg').forEach(x => x.remove()); unz(); st.append(P[i]); const l = i === P.length - 1; lab.innerHTML = l && i ? `${i + 1} / ${P.length}` : `Page ${i + 1} sur ${P.length}`; lab.hidden = l; bp.disabled = !i && !o.back; bn.hidden = l; bx.hidden = !l; if (o.on) o.on(i); };
+    const show = () => { st.querySelectorAll('.bp,.bg,.bzc').forEach(x => x.remove()); unz(); st.append(P[i]); const l = i === P.length - 1; lab.innerHTML = l && i ? `${i + 1} / ${P.length}` : `Page ${i + 1} sur ${P.length}`; lab.hidden = l; bp.disabled = !i && !o.back; bn.hidden = l; bx.hidden = !l; bw.style.setProperty('--rst', (2 + Math.round(7 * (P.length - 1 - i) / Math.max(1, P.length - 1))) + 'px'); if (o.on) o.on(i); };
 
     /* page qui tourne : `k` ; page de dessous posée à plat */
-    const start = (dir, tilt) => { unz(); const src = P[dir > 0 ? i : i - 1], under = P[dir > 0 ? i + 1 : i]; st.querySelectorAll('.bg').forEach(x => x.remove()); if (!under.isConnected) st.append(under); const t = curl(st, W, H, src, dir, tilt); if (dir > 0) src.remove(); return t; };
+    const start = (dir, tilt) => { unz(); const src = P[dir > 0 ? i : i - 1], under = P[dir > 0 ? i + 1 : i]; st.querySelectorAll('.bg,.bzc').forEach(x => x.remove()); if (!under.isConnected) st.append(under); const t = curl(st, W, H, src, dir, tilt); if (dir > 0) src.remove(); return t; };
     function finish(t, go, ms) { t.end = run(t, (go ? t.dir > 0 : t.dir < 0) ? t.lo : t.hi, ms || Math.max(240, Math.min(620, Math.abs(((go ? t.dir > 0 : t.dir < 0) ? t.lo : t.hi) - t.a) / (W || 1) * 640)), !!ms, () => { T = null; if (go) { i += t.dir; seen(); } show(); }); }
     const seen = () => { try { localStorage['lire-arabe.bk'] = 1; } catch (e) {} };
     const can = dir => dir > 0 ? i < P.length - 1 : i > 0;
