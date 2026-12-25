@@ -437,6 +437,8 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
     p.append(box); p.inert = true; return p;
   }
   X.snap = snap;
+  /* Une page posée à plat dans `st`, prête à se tourner (calepin de l'ouverture) */
+  X.feuille = (st, src, W, H) => { st.replaceChildren(); let stop = null; const t = curl(st, W, H, src, 1, .09, 1); t.set(t.hi); /* à plat : une seule page, sans les raccords des bandes */ const plat = src.cloneNode(true); st.append(plat); return { t, tourne: (ms, fait) => { requestAnimationFrame(() => plat.remove()); stop = run(t, t.lo, ms, 1, () => { fait && fait(); }); }, fin: () => stop && stop() }; };
   /* Tourne la page de l'écran (ou seulement de la zone du livre, `zone`) : même mouvement que dans le livre */
   let cur = null;
   window.turnScreen = async (dir, change, zone) => {
