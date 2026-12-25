@@ -1,6 +1,6 @@
 // Hors ligne : garde l'appli et les sons déjà écoutés.
 // V : l'appli (refaite à chaque version) ; A : sons ; Q : Coran (à changer si les fichiers coran/N.js changent) ; F : polices
-const V='lire-arabe-v59', A='lire-arabe-audio-1', Q='lire-arabe-coran-3', F='lire-arabe-polices-1';
+const V='lire-arabe-v60', A='lire-arabe-audio-1', Q='lire-arabe-coran-3', F='lire-arabe-polices-1';
 const CORE=['./','index.html','data.js','data2.js','data3.js','data4.js','data5.js','data6.js','data7.js','data8.js','data9.js','hw.js','scenes.js','pics.js','gloss.js','quran.js','fiches.js','themes.js','coran/lem.js','coran/sens.js','coran/turki.js','icons.js','methode.js','subtil.js','voix.js','gramcolor.js','extras.js','notions.js','theme.css','schemes.js','audio-list.js','manifest.webmanifest','icon.svg','mosquee.svg','icon-192.png','icon-512.png'];
 const POLICES=['fonts/NotoNaskhArabic.woff2','fonts/ArefRuqaa.woff2','fonts/ScheherazadeNew.woff2','fonts/Amiri.woff2','fonts/Lateef.woff2','fonts/rubik-arabic.woff2','fonts/rubik-latin-ext.woff2','fonts/rubik-latin.woff2','fonts/scheherazade400-arabic.woff2','fonts/scheherazade400-latin-ext.woff2','fonts/scheherazade400-latin.woff2','fonts/scheherazade700-arabic.woff2','fonts/scheherazade700-latin-ext.woff2','fonts/scheherazade700-latin.woff2'];
 const manque=async(n,L)=>{const c=await caches.open(n);await Promise.all(L.map(async u=>{if(!await c.match(u))await c.add(u);}));};

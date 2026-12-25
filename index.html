@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lire l'arabe">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>/* Polices servies par l'appli : les demander à Google retardait l'affichage à l'ouverture */
 @font-face{font-family:"Rubik";font-weight:400 700;font-display:swap;src:url(fonts/rubik-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
@@ -49,6 +49,7 @@ main{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))
 header.top{background:var(--lapd);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-left)) 22px;margin:0 calc(-1*max(16px,env(safe-area-inset-left))) 20px}
 header.top .in{max-width:760px;margin:0 auto}
 header.top p{color:#c9d8ef;margin:0}
+.homeHead .in:has(.clo){display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:center}.homeHead .clo{grid-column:1;grid-row:1/span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#f6dfa4;background:rgb(255 255 255/.14);padding:0}.clo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}@media(max-width:350px){.homeHead h1{font-size:22px!important}}
 .back{color:#fff;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:6px;opacity:.9}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;color:var(--mut);text-decoration:none;font-size:14px;min-height:56px}
@@ -438,7 +439,7 @@ html{overflow-x:hidden}@media(max-width:350px){.mst{margin-inline:-10px}.mst but
 <!--CARNET : couverture à élastique, écrite par outils-carnet/construire.py-->
 <style>
 #cal{position:fixed;inset:0;z-index:200;display:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;--tb:light-dark(#c9ae82,#0a1122)}
-.cal-on #cal{display:block}.cal-on,.cal-on body{overflow:hidden}.cal-on #app *,#cal .som *{animation-play-state:paused!important}
+.cal-on #cal{display:block}.cal-on{overflow:hidden}.cal-on #app *,#cal .som *{animation-play-state:paused!important}
 #cal .tab{position:absolute;inset:0;background:radial-gradient(ellipse 80vw 60% at 50% 45%,light-dark(#e2cba0,#16213c),var(--tb))}
 #cal .car{position:absolute;left:0;top:0;perspective:1900px;transform-origin:0 0;will-change:transform}
 #cal .feu{position:absolute;inset:0;overflow:hidden;background:var(--bg)}#cal .som{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}#cal .som .bp::before{display:none}
@@ -482,8 +483,21 @@ html{overflow-x:hidden}@media(max-width:350px){.mst{margin-inline:-10px}.mst but
 <script>
 /* Le carnet : on tire l'élastique et on le lâche : il claque et vibre ; on le tire franchement vers la gauche pour ouvrir. Une fois par ouverture de l'appli */
 (() => {
-  const D = document, R = D.documentElement, E = D.getElementById('cal'); let ui = {}, vu = null; try { ui = JSON.parse(localStorage.getItem('lire-arabe.ui') || '{}'); vu = sessionStorage.getItem('carnet'); } catch (e) {}
-  if (!/[?&]carnet/.test(location.search) && (ui.cov === 0 || vu || navigator.webdriver)) return E.remove(); /* navigator.webdriver : essais automatiques */
+  const D = document, R = D.documentElement, E0 = D.getElementById('cal'), MODELE = E0.cloneNode(true); let ui = {}, vu = null; try { ui = JSON.parse(localStorage.getItem('lire-arabe.ui') || '{}'); vu = sessionStorage.getItem('carnet'); } catch (e) {}
+  /* Refermer le calepin depuis la bibliothèque : le film, puis un calepin neuf, fermé, prêt à être rouvert */
+  window.fermeCarnet = () => { if (D.getElementById('cal') || !window.APPX || !APPX.feuille) return; const n = MODELE.cloneNode(true); D.body.append(n); try { sessionStorage.removeItem('carnet'); } catch (e) {} carnet(n, 'ferme'); };
+  /* Quitter l'appli referme le calepin tout de suite (le téléphone ne laisse pas le temps d'un film). Au retour il est fermé, sur la même page ;
+     absent moins d'une minute, il se rouvre tout seul. Rien pendant une écoute ou un enregistrement, qui continuent écran éteint */
+  let quitte = 0, pose0 = null, part = 0; addEventListener('pagehide', () => { part = 1; }); addEventListener('pageshow', () => { part = 0; }); /* part : la page se recharge (mise à jour), ce n'est pas un départ */
+  D.addEventListener('visibilitychange', () => {
+    if (D.visibilityState === 'visible') { const c = pose0; pose0 = null; if (c && Date.now() - quitte < 6e4) setTimeout(c.ouvre, 450); return; }
+    let u = {}; try { u = JSON.parse(localStorage.getItem('lire-arabe.ui') || '{}'); } catch (e) {}
+    if (part || u.cov === 0 || D.getElementById('cal') || !window.APPX || !APPX.feuille || APPX.occupe()) return;
+    quitte = Date.now(); try { sessionStorage.removeItem('carnet'); } catch (e) {} const n = MODELE.cloneNode(true); D.body.append(n); pose0 = carnet(n, 'pose');
+  });
+  if (!/[?&]carnet/.test(location.search) && (ui.cov === 0 || vu || navigator.webdriver)) return E0.remove(); /* navigator.webdriver : essais automatiques */
+  carnet(E0, 'debut');
+  function carnet(E, mode) {
   R.classList.add('cal-on');
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches, $ = s => E.querySelector(s), car = $('.car'), som = $('.som'), pli = $('.pli'), cou = $('.cou'), P = [...E.querySelectorAll('.bri path')], flou = $('.flo path');
   let W, H, X, raf = 0, G = null, fini = 0, touche = 0;
@@ -500,10 +514,10 @@ html{overflow-x:hidden}@media(max-width:350px){.mst{margin-inline:-10px}.mst but
   const FLEUR = '<svg viewBox="0 0 200 200" aria-hidden="true"><rect x="38" y="38" width="124" height="124"/><rect x="38" y="38" width="124" height="124" transform="rotate(45 100 100)"/><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="91" stroke-dasharray="1.5 5"/><circle cx="100" cy="100" r="34"/><rect x="76" y="76" width="48" height="48"/><rect x="76" y="76" width="48" height="48" transform="rotate(45 100 100)"/></svg>';
   function prepare() {
     clearTimeout(tp); if (!window.APPX || !APPX.feuille || fini) return; prete = 1;
-    som.replaceChildren(APPX.snap()); const p = D.createElement('div'); p.className = 'bp gd'; p.style.cssText = `width:${W}px;height:${H}px`; p.innerHTML = `<div>${FLEUR}<strong>Carnet de Rony</strong></div>`; garde = APPX.feuille(pli.firstChild, p, W, H);
-    if (!obs) { obs = new MutationObserver(() => { clearTimeout(tp); if (!fini) tp = setTimeout(prepare, 250); }); obs.observe(D.getElementById('app'), { childList: true, subtree: true }); }
+    som.replaceChildren(); const vrai = D.getElementById('app'); som.append(APPX.snap()); const p = D.createElement('div'); p.className = 'bp gd'; p.style.cssText = `width:${W}px;height:${H}px`; p.innerHTML = `<div>${FLEUR}<strong>Carnet de Rony</strong></div>`; garde = APPX.feuille(pli.firstChild, p, W, H);
+    if (!obs) { obs = new MutationObserver(() => { clearTimeout(tp); if (!fini) tp = setTimeout(prepare, 250); }); obs.observe(vrai, { childList: true, subtree: true }); }
   }
-  pose(); addEventListener('resize', pose); addEventListener('load', () => { tp = setTimeout(prepare, 120); setTimeout(() => { try { !fini && APPX.sonPret(); } catch (e) {} }, 500); });
+  pose(); addEventListener('resize', pose); if (mode === 'debut') addEventListener('load', () => { tp = setTimeout(prepare, 120); setTimeout(() => { try { !fini && APPX.sonPret(); } catch (e) {} }, 500); }); else prepare();
   /* Lâché, il vibre comme une vraie corde pincée à cet endroit : somme de ses modes, l'aigu s'éteint avant le grave.
      La force F (0 à 1, distance tirée) règle l'ampleur, la vitesse, la durée et le choc sur la couverture */
   const force = a => Math.min(1, Math.abs(a) / (W * .4));
@@ -524,7 +538,7 @@ html{overflow-x:hidden}@media(max-width:350px){.mst{margin-inline:-10px}.mst but
   const lache = () => { const g = G; G = null; if (!g || !g.p) return; leve(0); const a = Math.abs(g.a) < 5 ? 16 : g.a; vibre(a, g.y); son('elast', force(a)); };
   const prend = () => { cancelAnimationFrame(raf); flou.setAttribute('d', ''); };
   const en = e => { const r = car.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  E.addEventListener('pointerdown', e => { if (fini > 1) return fin(); if (fini || !e.isPrimary || e.target.closest('.ind')) return; touche = 1; const [x, y] = en(e); G = { x0: x, x, y, a: 0, d: 0, p: Math.abs(x - X) < 44 }; if (G.p) { prend(); G.d = x - X; } try { E.setPointerCapture(e.pointerId); } catch (z) {} });
+  E.addEventListener('pointerdown', e => { if (fini === 5) return; if (fini === 4) return pose2(); if (fini > 1) return fin(); if (fini || !e.isPrimary || e.target.closest('.ind')) return; touche = 1; const [x, y] = en(e); G = { x0: x, x, y, a: 0, d: 0, p: Math.abs(x - X) < 44 }; if (G.p) { prend(); G.d = x - X; } try { E.setPointerCapture(e.pointerId); } catch (z) {} });
   E.addEventListener('pointermove', e => { if (!G || !e.isPrimary) return; const [x, y] = en(e); if (!G.p && (G.x - X) * (x - X) <= 0) { G.p = 1; G.d = 0; prend(); } G.x = x; G.y = y; if (G.p) { G.a = Math.max(-W * .8, Math.min(W - X + 26, x - X - G.d)); tendu(G.a, y); leve(G.a); } if (G.x0 - x > W * .42) ouvre(); });
   E.addEventListener('pointerup', lache); E.addEventListener('pointercancel', lache); E.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.ind')) ouvre(); });
   E.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
@@ -548,7 +562,26 @@ html{overflow-x:hidden}@media(max-width:350px){.mst{margin-inline:-10px}.mst but
     /* l'élastique claque vers la droite et passe derrière le carnet */
     prend(); const el = $('.ela'), t0 = performance.now(), f = n => { const k = Math.max(0, Math.min(1, (n - t0) / 170)), a = a0 + (W - X + 40 - a0) * k * k; corde(a / (1 + k), yy); el.style.opacity = k < .7 ? 1 : (1 - k) * 3.3; if (k < 1) raf = requestAnimationFrame(f); else el.remove(); }; f(t0); setTimeout(() => son('elast', 1), 0);
   }
+  /* La fermeture : le même film à l'envers, puis l'élastique revient claquer sur la couverture */
+  let pose2 = () => {};
+  function ferme() {
+    fini = 4; clearTimeout(aide); clearTimeout(tp); E.classList.add('ouv'); const el = $('.ela'); el.style.opacity = 0;
+    pose2 = () => { if (fini !== 4) return; fini = 5; clearInterval(appel); clearTimeout(tp); if (obs) obs.disconnect(); if (garde) garde.fin(); removeEventListener('resize', pose); scrollTo(0, 0); const n = MODELE.cloneNode(true); n.style.zIndex = 199; D.body.append(n); const v = carnet(n, 'pose'); requestAnimationFrame(() => requestAnimationFrame(() => { E.remove(); n.style.zIndex = ''; v.vibre(-W * .22, H * .5); son('elast', .7); })); };
+    if (calme || !cou.animate || !garde) { E.animate && E.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250 }); return setTimeout(pose2, 260); }
+    const DU = 2450, A = { duration: DU, fill: 'both' }, k1 = .86, x1 = vw * .17, y1 = (vh - H * k1) / 2; garde.ouverte(); pli.style.zIndex = 4;
+    car.animate([{ transform: au(0, 0, 1 / ech), easing: 'cubic-bezier(.5,0,.35,1)' }, { transform: au(x1 - 3, y1 - H * .004, k1 + .008), offset: .36, easing: 'linear' }, { transform: au(x1, y1, k1), offset: .52, easing: 'cubic-bezier(.45,0,.3,1)' }, { transform: au(x0, y0, 1), offset: .95 }, { transform: au(x0, y0, 1) }], A).onfinish = pose2;
+    cou.animate([{ transform: 'rotateY(-180deg)' }, { transform: 'rotateY(-180deg)', offset: .5, easing: 'cubic-bezier(.5,0,.5,1)' }, { transform: 'rotateY(0deg)', offset: .92, easing: 'ease-out' }, { transform: 'rotateY(0deg)' }], A);
+    E.querySelectorAll('.gou,.ang').forEach(x => x.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }], A));
+    setTimeout(() => { if (fini === 4) { son('page'); garde.retour(900, () => { pli.style.zIndex = 1; }); } }, DU * .15);
+    setTimeout(() => fini === 4 && son('close'), DU * .885);
+    /* l'élastique arrive par la droite */
+    setTimeout(() => { if (fini !== 4) return; const t0 = performance.now(), f = n => { if (fini !== 4) return; const k = Math.max(0, Math.min(1, (n - t0) / 130)); corde((W - X + 34) * (1 - k) / 1.6 - W * .1 * k * k, H / 2); el.style.opacity = Math.min(1, k * 2.5); if (k < 1) requestAnimationFrame(f); }; f(t0); }, DU - 135);
+    setTimeout(pose2, DU + 500);
+  }
   $('.ind').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvre(); } };
+  if (mode === 'ferme') ferme();
+  return { vibre, ouvre };
+  }
 })();
 </script>
 <!--/CARNET-->
@@ -972,6 +1005,9 @@ function levels() {
   if (!useHist || quiet) return; const d = depth();
   try { while (guards < d) { history.pushState({ niv: ++guards }, '', location.hash || '#parcours'); } if (guards > d) { quiet = true; const n = guards - d; guards = d; history.go(-n); } } catch (e) {}
 }
+/* À la bibliothèque, glisser franchement de gauche à droite referme le calepin (l'inverse du geste qui l'ouvre) */
+{ let g = null; const A = document.getElementById('app'); A.addEventListener('touchstart', e => { g = e.touches.length === 1 && UI.cov !== 0 && !V.lesson && !V.sec && V.view === 'parcours' && !document.getElementById('ovl') ? [e.touches[0].clientX, e.touches[0].clientY, Date.now()] : null; }, { passive: true });
+  A.addEventListener('touchend', e => { if (!g) return; const t = e.changedTouches[0], x = t.clientX - g[0], y = t.clientY - g[1]; if (x > Math.min(150, innerWidth * .38) && Math.abs(y) < x * .45 && Date.now() - g[2] < 900 && window.fermeCarnet) fermeCarnet(); g = null; }, { passive: true }); }
 /* sinon le navigateur remonte la page en haut pendant que le livre rejoint son étagère */
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 addEventListener('popstate', () => {
@@ -1111,7 +1147,7 @@ function renderHome() {
   const h = new Date().getHours(), hi = h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour';
   const q = quranPct();
   app.innerHTML = `
-  <header class="top homeHead"><div class="in"><div class="hello">${hi} Rony</div><h1>Ma bibliothèque</h1></div></header>
+  <header class="top homeHead"><div class="in">${UI.cov === 0 ? '' : `<button class="clo" data-clo aria-label="Refermer le calepin" title="Refermer le calepin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M7.5 3v18M15.8 2v20"/></svg></button>`}<div class="hello">${hi} Rony</div><h1>Ma bibliothèque</h1></div></header>
   ${dailyCard(n, d)}
   ${shelves()}
   ${planCard()}
@@ -2142,6 +2178,7 @@ document.addEventListener('click', e => {
   const dl = e.target.closest('[data-dl]'); if (dl) { dlgPlay(+dl.dataset.dl, dl); return; }
   const fsay = e.target.closest('.fi [data-say],.bk [data-say]'); if (fsay) { document.querySelectorAll('.ft td.on').forEach(x => x.classList.remove('on')); fsay.classList.add('on'); (fsay.dataset.qr ? (([s, a, b, z]) => playFiles(Array.from({ length: z - b + 1 }, (_, k) => audf(s, a, b + k))))(fsay.dataset.qr.split(':').map(Number)).catch(() => speak(fsay.dataset.say)) : speak(fsay.dataset.say)).then(() => fsay.classList.remove('on')); return; }
   const say = e.target.closest('.intro .ar-i,.itx .ar-i,.gcex > span'); if (say) { speak(say.textContent.replace(/\u200D/g, '').trim()); return; }
+  if (e.target.closest('[data-clo]')) { window.fermeCarnet && fermeCarnet(); return; }
   const bk = e.target.closest('[data-bk],[data-bkn]'); if (bk) { openBook(bk.dataset.bk || bk.dataset.bkn); return; }
   const tb2 = e.target.closest('[data-thb]'); if (tb2) { lastL = tb2.dataset.thb; openTheme(lastL, 'book'); return; }
   const nx = e.target.closest('[data-mnx]'); if (nx) { mdNext(+nx.dataset.mnx); return; }
@@ -2170,7 +2207,7 @@ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || loc
     document.addEventListener('visibilitychange', look); addEventListener('pageshow', look);
     return navigator.serviceWorker.ready; }).then(r => setTimeout(() => r.active && r.active.postMessage('audio'), 12000)).catch(() => {});
 } } catch (e) {}
-window.APPX = { sonPret: () => { if (UI.snd) try { actSon(); elaPret(); } catch (e) {} }, itemMap, seqAll, xh: xHTML, arWords, markDay, fmtDays: n => inDays(n), inLesson: () => !!V.lesson, home: () => !V.lesson && !V.sec && V.view === 'parcours', wSens, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && V.sec === 'themes') { const y = scrollY; render(); scrollTo(0, y); } else if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { ecoute: () => !!(rec || playSura.tok || (TK.s && TK.el && !TK.el.paused) || (curAudio && !curAudio.paused)), sonPret: () => { if (UI.snd) try { actSon(); elaPret(); } catch (e) {} }, itemMap, seqAll, xh: xHTML, arWords, markDay, fmtDays: n => inDays(n), inLesson: () => !!V.lesson, home: () => !V.lesson && !V.sec && V.view === 'parcours', wSens, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && V.sec === 'themes') { const y = scrollY; render(); scrollTo(0, y); } else if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>

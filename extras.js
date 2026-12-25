@@ -104,6 +104,7 @@
 
   /* ---- Écoute mains libres ---- */
   const HF = { on: false, i: 0, list: [] };
+  window.mainsLibres = () => HF.on;
   const FR = {}; C.forEach(c => c.lessons.forEach(l => { if (/^(letters|forms|syll|write)$/.test(l.kind || '')) return; l.items.forEach(it => { if (it.ar && it.fr && !FR[it.ar]) FR[it.ar] = it.fr; }); }));
   QD.lem.forEach(L => { if (L[1] && !FR[L[0]]) FR[L[0]] = L[1]; });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -436,9 +437,9 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
     walk(app, c); box.append(c); const t = document.getElementById('tabs'); if (t && t.offsetWidth) { const k = t.cloneNode(true); k.style.display = 'flex'; box.append(k); }
     p.append(box); p.inert = true; return p;
   }
-  X.snap = snap;
+  X.snap = snap; X.occupe = () => !!((window.mainsLibres && mainsLibres()) || X.ecoute());
   /* Une page posée à plat dans `st`, prête à se tourner (calepin de l'ouverture) */
-  X.feuille = (st, src, W, H) => { st.replaceChildren(); let stop = null; const t = curl(st, W, H, src, 1, .09, 1); t.set(t.hi); /* à plat : une seule page, sans les raccords des bandes */ const plat = src.cloneNode(true); st.append(plat); return { t, tourne: (ms, fait) => { requestAnimationFrame(() => plat.remove()); stop = run(t, t.lo, ms, 1, () => { fait && fait(); }); }, fin: () => stop && stop() }; };
+  X.feuille = (st, src, W, H) => { st.replaceChildren(); let stop = null; const t = curl(st, W, H, src, 1, .09, 1); t.set(t.hi); /* à plat : une seule page, sans les raccords des bandes */ const plat = src.cloneNode(true); st.append(plat); return { t, tourne: (ms, fait) => { requestAnimationFrame(() => plat.remove()); stop = run(t, t.lo, ms, 1, () => { fait && fait(); }); }, fin: () => stop && stop(), ouverte: () => { plat.style.visibility = 'hidden'; t.set(t.lo); }, retour: (ms, fait) => { stop = run(t, t.hi, ms, 1, () => { plat.style.visibility = ''; fait && fait(); }); } }; };
   /* Tourne la page de l'écran (ou seulement de la zone du livre, `zone`) : même mouvement que dans le livre */
   let cur = null;
   window.turnScreen = async (dir, change, zone) => {
