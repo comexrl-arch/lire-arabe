@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Lire l'arabe">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png?calepin">
 <style>/* Polices servies par l'appli : les demander à Google retardait l'affichage à l'ouverture */
 @font-face{font-family:"Rubik";font-weight:400 700;font-display:swap;src:url(fonts/rubik-arabic.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
 @font-face{font-family:"Rubik";font-weight:400 700;font-display:swap;src:url(fonts/rubik-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -700,7 +700,7 @@ async function sync(force) {
     SY.last = Date.now(); SY.err = '';
   } catch (e) { SY.err = e === 401 || e === 403 ? 'Code refusé : il est faux ou a expiré.' : 'Pas de connexion pour l’instant, nouvel essai plus tard.'; }
   syncing = false; saveSY();
-  if (!V.lesson && (V.view === 'progres' || (V.view === 'parcours' && JSON.stringify(S) !== before))) render();
+  if (!V.lesson && !document.getElementById('empt') && (V.view === 'progres' || (V.view === 'parcours' && JSON.stringify(S) !== before))) render();
 }
 addEventListener('online', () => sync());
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); else if (SY.token) { clearTimeout(save.h); sync(); } });
@@ -2118,6 +2118,9 @@ function renderProgress() {
   <div class="uiset"><span>Sons (pages, réussite) :</span><button data-snd="1" class="${UI.snd ? 'on' : ''}">Oui</button><button data-snd="0" class="${UI.snd ? '' : 'on'}">Non</button></div>
   <p class="note">Objectif du jour : ${GOAL} points (une bonne réponse = 2 points, une carte révisée = 1, une leçon réussie = 10).</p>
   ${syncBox()}
+  <section class="sync" style="background:var(--card);border-radius:16px;padding:16px;margin-bottom:24px"><h2>📦 Changer d’icône ou d’appareil</h2>
+    <p class="note">Emporte toute ta progression, tes réglages et ta synchro. Dans la nouvelle icône, reviens ici et reprends-la. Rien n’est effacé, ni ici ni là-bas.</p>
+    <div class="row"><button class="btn" data-a="emporte">1. Copier ma progression</button><button class="btn ghost" data-a="reprend">2. Reprendre ma progression</button></div><div id="empo" role="status">${Date.now() - EM[1] < 12e4 ? EM[0] : ''}</div></section>
   <h2>L’alphabet</h2><p class="note">Touche une lettre pour l’entendre. Bleu clair : apprise. Bleu foncé : bien mémorisée.</p>
   <div class="abc">${window.LETTERS_ALL.map(a => `<button class="ar ${lvl(a)}" data-lt="${a}">${a}</button>`).join('')}</div>
   <h2 style="margin-top:24px">Leçons</h2>
@@ -2129,12 +2132,35 @@ function renderProgress() {
     const sn = e.target.closest('[data-snd]'); if (sn) { UI.snd = +sn.dataset.snd; saveUI(); if (UI.snd) essaiSon(); render(); return; }
     const lt = e.target.closest('[data-lt]'); if (lt) { const it = C[0].lessons.concat(allLessons).flatMap(l => l.kind === 'letters' ? l.items : []).find(x => x.ar === lt.dataset.lt); speak((it && it.say) || lt.dataset.lt); return; }
     if (e.target.closest('[data-a=lesgo]')) { $('#les').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (e.target.closest('[data-a=emporte]')) emporte();
+    if (e.target.closest('[data-a=reprend]')) reprend();
+    if (e.target.closest('[data-a=reprend2]')) poseProg($('#empt').value);
     if (e.target.closest('[data-a=syncnow]')) { toast('Synchro en cours…'); sync(true); }
     if (e.target.closest('[data-a=syncoff]')) { SY = {}; saveSY(); render(); }
     if (e.target.closest('[data-a=reset]')) $('#rz').innerHTML = `<p>Effacer toute ta progression sur cet appareil ?</p><div class="row"><button class="btn red" data-a="yes">Oui, effacer</button><button class="btn ghost" data-a="no">Annuler</button></div>`;
     if (e.target.closest('[data-a=yes]')) { S = { v: 1, lessons: {}, cards: {}, days: [], rz: RZ, wipe: Date.now() }; save(); render(); }
     if (e.target.closest('[data-a=no]')) $('#rz').innerHTML = '';
   };
+}
+
+/* Passer d'une icône à l'autre : l'iPhone range les données de chaque icône à part. Tout voyage par le presse-papiers, et la reprise fusionne sans rien effacer */
+let EM = ['', 0]; const dit = h => { EM = [h, Date.now()]; $('#empo').innerHTML = h; }, EMP = 'LIRE-ARABE:', bilan = o => { const n = Object.values(o.lessons || {}).filter(x => x.done).length, c = Object.keys(o.cards || {}).length; return `${n} leçon${n > 1 ? 's' : ''} réussie${n > 1 ? 's' : ''} et ${c} carte${c > 1 ? 's' : ''}`; };
+async function emporte() {
+  const b = new TextEncoder().encode(JSON.stringify({ S, UI, tk: SY.token || '' })); let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); const t = EMP + btoa(s);
+  try { await navigator.clipboard.writeText(t); dit(`<p>✅ Copié : ${bilan(S)}. Ouvre maintenant la nouvelle icône, onglet Progrès, et touche « Reprendre ma progression ».</p><p class="note">Ne copie rien d’autre entre-temps${SY.token ? ', et ne colle ce texte nulle part ailleurs : il contient ton code de synchro' : ''}.</p>`); }
+  catch (e) { dit('<p>La copie automatique est bloquée. Touche le texte, « Tout sélectionner », puis « Copier ».</p><textarea id="empt" readonly rows="3" style="width:100%"></textarea>'); $('#empt').value = t; }
+}
+async function reprend() {
+  let t = ''; try { t = await navigator.clipboard.readText(); } catch (e) {}
+  if (t.trim().startsWith(EMP)) return poseProg(t);
+  dit(`<p>${t ? 'Le texte copié n’est pas ta progression. Recommence l’étape 1 dans l’ancienne icône, ou colle-la ici.' : 'Colle ici le texte copié dans l’ancienne icône.'}</p><textarea id="empt" rows="3" style="width:100%;font-size:16px"></textarea><div class="row"><button class="btn" data-a="reprend2">Reprendre</button></div>`);
+}
+function poseProg(t) {
+  let d = null; try { d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.trim().slice(EMP.length).replace(/\s/g, '')), c => c.charCodeAt(0)))); } catch (e) {}
+  if (!t.trim().startsWith(EMP) || !d || !d.S || !d.S.lessons || !d.S.cards) { dit('<p>⚠️ Ce texte est incomplet. Rien n’a été changé. Recommence l’étape 1 dans l’ancienne icône.</p>'); return; }
+  if ((d.S.rz || 0) < RZ) rzClean(d.S); const o = mergeS(S, d.S); for (const k in d.S) if (!(k in o)) o[k] = d.S[k]; S = o; if (d.UI) { Object.assign(UI, d.UI); saveUI(); }
+  if (d.tk && !SY.token) { SY = { token: d.tk }; saveSY(); } save(); try { navigator.clipboard.writeText('Progression reprise').catch(() => {}); } catch (e) {}
+  render(); dit(`<p>✅ Progression reprise : ${bilan(S)}.</p>`); $('#empo').scrollIntoView({ block: 'center' }); if (SY.token) sync(true);
 }
 
 function syncBox() {
