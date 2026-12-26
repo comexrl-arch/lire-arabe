@@ -376,14 +376,16 @@
 #app.turning *{animation:none!important}.bk.scr{position:fixed;z-index:80;overflow:hidden}.bk.scr.lv,.bk.scr.lv .bs{overflow:visible}.bk .bzc{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bk .bp.sc{background:var(--star),var(--bg);transform:translate(0)}.bk .bp.sc>div{position:absolute;inset:0}.bk .bp.sc main{position:absolute;margin:0}
 .bk .bg{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;pointer-events:none}.bk .bt{position:absolute;left:0;overflow:hidden;transform-origin:0 50%;will-change:transform}.bk .bt>div{position:absolute;left:0;top:0;transform-origin:0 0}.bk .bt .bp{inset:auto;left:0;top:0}
 .bk .bt u,.bk .bt s{position:absolute;inset:0;opacity:0;will-change:opacity}.bk .bt u{background:light-dark(#fdf6e6,#26385f)}.bk .bt s{background:linear-gradient(90deg,#1c0f00,transparent)}.bk .bt s+s{background:linear-gradient(270deg,#1c0f00,transparent)}
-.bk .bz{position:absolute;transform-origin:0 50%;will-change:transform,opacity}`;
+.bk .bz{position:absolute;transform-origin:0 50%;will-change:transform,opacity}
+/* La copie d'une page est répétée dans chaque bande : aucun de ses éléments ne doit avoir son propre calque, sinon l'iPhone manque de mémoire et recharge l'appli (450 Mo avant la v61) */
+.bk .bt>div *,.bk .bt>div *::before,.bk .bt>div *::after,.bk .sc *,.bk .sc *::before,.bk .sc *::after{will-change:auto!important;backface-visibility:visible!important;perspective:none!important;backdrop-filter:none!important;transition:none!important;animation:none!important}.bk .bt .pgz,.bk .sc .pgz{overflow:hidden!important}`;
   document.head.appendChild(css);
   let mute = 0; window.stillOnce = () => { mute = Date.now(); }; /* geste retour de l'iPhone : le téléphone anime déjà l'écran */
   const still = () => Date.now() - mute < 80 || matchMedia('(prefers-reduced-motion:reduce)').matches; X.still = still;
 
   /* Le pli : page `src` (W × H) découpée en bandes et posée dans `st` ; t.set(a) place le pli */
   function curl(st, W, H, src, dir, tilt, big) {
-      const th = tilt, c = Math.cos(th), s = Math.abs(Math.sin(th)), U = W / 2 * c + H / 2 * s, Vv = W / 2 * s + H / 2 * c, R = Math.min(78, Math.max(42, W * .13)), n = Math.min(big ? 20 : 34, Math.ceil(2 * U / 13)), sw = 2 * U / n;
+      const th = tilt, c = Math.cos(th), s = Math.abs(Math.sin(th)), U = W / 2 * c + H / 2 * s, Vv = W / 2 * s + H / 2 * c, R = Math.min(78, Math.max(42, W * .13)), n = Math.min(big ? 20 : 26, Math.ceil(2 * U / 19)), sw = 2 * U / n;
       const g = document.createElement('div'); g.className = 'bg'; g.style.transform = `rotate(${th}rad)`;
       const bands = [], pt = [[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]].map(([x, y]) => [x * Math.cos(th) + y * Math.sin(th), -x * Math.sin(th) + y * Math.cos(th)]);
       const put = (u, w, el) => `translate(${-u}px,${Vv}px) rotate(${-th}rad) translate(${-W / 2}px,${-H / 2}px)`;
@@ -421,7 +423,7 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
   /* Fait avancer le pli jusqu'au bout ; tous les tours automatiques durent TURN */
   const TURN = 780, ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
   function run(t, to, dur, soft, done) {
-    const from = t.a; let t0 = 0, raf = 0, over = 0, wait = soft ? 2 : 0; /* l'horloge part quand les bandes sont dessinées */ const end = () => { if (over) return; over = 1; cancelAnimationFrame(raf); done(); };
+    const from = t.a; let t0 = 0, raf = 0, over = 0, wait = soft ? 2 : 0; /* l'horloge part quand les bandes sont dessinées */ const end = () => { if (over) return; over = 1; cancelAnimationFrame(raf); done(); for (const b of t.bands) b.b.replaceChildren(); t.bands.length = 0; t.g.remove(); /* les copies de la page sont rendues tout de suite */ };
     const f = n => { if (wait-- > 0) { raf = requestAnimationFrame(f); return; } if (!t0) t0 = n - 8; const k = Math.max(0, Math.min(1, (n - t0) / dur)); t.set(from + (to - from) * (soft ? ease(k) : 1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(f); else end(); }; raf = requestAnimationFrame(f); return end;
   }
 
@@ -449,11 +451,13 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
     let end = null, dead = 0; const stop = cur = () => { dead = 1; cur = null; if (end) end(); o.remove(); app.classList.remove('turning'); }; o.onclick = () => cur === stop && stop();
     try { await Promise.race([Promise.resolve(change()), new Promise(ok => setTimeout(ok, 600))]); } catch (e) { console.error(e); }
     if (dead) return; const t = curl(st, r.width, r.height, dir > 0 ? old : cut(snap()), dir, .09, 1); if (dir > 0) old.remove(); t.set(dir > 0 ? t.hi : t.lo); X.sfx && X.sfx('page');
-    end = run(t, dir > 0 ? t.lo : t.hi, TURN, 1, () => { if (cur === stop) cur = null; o.remove(); app.classList.remove('turning'); });
+    end = run(t, dir > 0 ? t.lo : t.hi, TURN, 1, () => { if (cur === stop) cur = null; o.remove(); app.classList.remove('turning'); if (window.finLivre) finLivre(); });
   };
 
   /* Livre posé dans `host`, commandes dans la barre `bar`. o.imgs (pages du livre) ou o.parts ([titre, html]) ; o.at = page ou 'end' ; o.next = [étape, texte] ; o.past(dir) : au-delà de la première ou de la dernière page */
+  let ranger = null; /* le livre précédent est entièrement libéré : sinon chaque leçon ouverte restait en mémoire */
   window.mountBook = async (host, bar, o) => {
+    if (ranger) ranger();
     host.classList.add('bk', 'in'); host.innerHTML = '<div class="bw"><i class="cvr"></i><i class="trn"></i><i class="lft"></i><div class="bs"></div></div>'; const d = host;
     const st = d.querySelector('.bs'), bw = d.querySelector('.bw');
     if (bar) { bar.className = 'bf'; bar.innerHTML = `<button class="bb" data-b="-1" aria-label="Page précédente">‹</button><button class="bl" data-a="som" aria-live="polite"></button><button class="bb" data-b="1" aria-label="Page suivante">›</button><button class="btn" data-mnx="${o.next[0]}">${o.next[1]}</button>`; }
@@ -535,14 +539,16 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
     /* Aller droit à une page : un seul tour de page, dans le bon sens */
     function jump(n) { if (T && T.end) T.end(); if (n === i || !P[n]) return; X.sfx && X.sfx('page'); if (still()) { i = n; return show(); } const dir = n > i ? 1 : -1, src = P[dir > 0 ? i : n], under = P[dir > 0 ? n : i]; if (!under.isConnected) st.append(under); T = curl(st, W, H, src, dir, .09); if (dir > 0) src.remove(); T.set(dir > 0 ? T.hi : T.lo); T.end = run(T, dir > 0 ? T.lo : T.hi, TURN, 1, () => { T = null; i = n; show(); }); }
     const key = e => { if (!bw.isConnected) return removeEventListener('keydown', key); if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); }; addEventListener('keydown', key);
+    const moi = ranger = () => { removeEventListener('keydown', key); removeEventListener('resize', size); if (T && T.end) T.end(); T = null; P = []; if (window.__book && window.__book.bw === bw) window.__book = null; ranger = null; };
+    window.finLivre = () => { if (ranger && !bw.isConnected) ranger(); };
     let rz = 0; const size = () => { if (!bw.isConnected) return removeEventListener('resize', size); clearTimeout(rz); rz = setTimeout(() => { if (!bw.isConnected || st.clientWidth === W && st.clientHeight === H) return; if (T && T.end) T.end(); T = null; D = null; const f = i / Math.max(1, P.length - 1); paginate(); i = Math.round(f * (P.length - 1)); show(); }, 200); }; addEventListener('resize', size);
     try { await document.fonts.ready; } catch (e) {}
-    if (!bw.isConnected) return; paginate(); i = o.at === 'end' ? P.length - 1 : Math.min(o.at || 0, P.length - 1); show();
+    if (!bw.isConnected) return ranger === moi ? moi() : undefined; paginate(); i = o.at === 'end' ? P.length - 1 : Math.min(o.at || 0, P.length - 1); show();
     if (o.imgs) { try { await P[i].querySelector('img').decode(); } catch (e) {} }
     /* la toute première fois : le coin se soulève pour montrer le geste */
     let vu = 1; try { vu = localStorage['lire-arabe.bk']; } catch (e) {}
     if (!vu && !still()) setTimeout(() => { if (!bw.isConnected || T || D || i || P.length < 2 || document.querySelector('.scr')) return; T = start(1, .15); T.set(T.hi); const t = T, t0 = performance.now(); let raf = 0; t.end = () => { cancelAnimationFrame(raf); T = null; show(); }; const f = n => { if (T !== t) return; const k = Math.min(1, (n - t0) / 1300); t.set(t.hi - Math.sin(k * PI) * W * .22); if (k < 1) raf = requestAnimationFrame(f); else t.end(); }; raf = requestAnimationFrame(f); }, 1500);
-    window.__book = { get T() { return T; }, get Z() { return Z; }, turn, jump, get i() { return i; }, get P() { return P; } };
+    window.__book = { bw, get T() { return T; }, get Z() { return Z; }, turn, jump, get i() { return i; }, get P() { return P; } };
   };
 })();
 /*S*/ /* Sons du livre (CC0 : OpenGameArt et Kenney), écrits par outils-sons-livre/construire.sh */
