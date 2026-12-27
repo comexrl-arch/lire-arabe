@@ -536,7 +536,7 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
       }
       /* titre rejeté en haut de la page suivante : sa page est celle où il se trouve vraiment */
       flush(); const pof = t => out.findIndex(x => x.some(e => e.tagName === 'H2' && e.textContent === t.replace(/\[|\]/g, '')));
-      if (big.length > 3) { const L = big.map(([t]) => [t.replace(/\[|\]/g, ''), pof(t) + 2]), w = document.createElement('div'); w.innerHTML = `<h2>Sommaire</h2><ul class="bsm" style="--rh:${Math.max(30, Math.min(50, (H - 96) / L.length | 0))}px">${L.map(([t, n]) => `<li><button data-bpg="${n - 1}"><span>${t}</span><i>${n}</i></button></li>`).join('')}</ul>`; out.splice(1, 0, [...w.children]); som = 1; }
+      if (big.length > 3) { const L = big.map(([t]) => [t.replace(/\[|\]/g, ''), (k => k ? k + 2 : 1)(pof(t))]), w = document.createElement('div'); w.innerHTML = `<h2>Sommaire</h2><ul class="bsm" style="--rh:${Math.max(30, Math.min(50, (H - 96) / L.length | 0))}px">${L.map(([t, n]) => `<li><button data-bpg="${n - 1}"><span>${t}</span><i>${n}</i></button></li>`).join('')}</ul>`; out.splice(1, 0, [...w.children]); som = 1; }
       st.innerHTML = ''; P = out.map((x, k) => page(x, k + 1));
     }
     /* Livre ouvert sur deux pages (iPad couché), recto verso : `i` est la page de droite, i - 1 celle de gauche ; une page de garde avant la première, une page blanche après la dernière si elle tombe à gauche */
