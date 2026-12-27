@@ -59,14 +59,14 @@ header.top.homeHead{background-color:#0b1f3f}
 .stile{border-radius:6px;border:1.5px solid var(--gold);padding:38px 13px 12px;box-shadow:none;min-height:150px;
   background-color:light-dark(var(--card),color-mix(in srgb,var(--sh) 22%,#0b1326));
   background-image:linear-gradient(160deg,light-dark(transparent,color-mix(in srgb,var(--sh) 75%,transparent)),transparent 80%)}
-.stile::before{position:absolute;top:0;left:0;right:0;height:30px;background:var(--sh);color:#f7e7b6;font-family:"Th Ruqaa",serif;font-size:19px;line-height:24px;text-align:center;
+.stile::before{position:absolute;top:0;left:0;right:0;height:30px;background:var(--sh);color:#f7e7b6;font-family:"Th Ruqaa",serif;font-size:calc(19px*var(--z));line-height:24px;text-align:center;
   clip-path:polygon(0 0,100% 0,100% 74%,58% 74%,50% 100%,42% 74%,0 74%)}
 .stile.sec-coran::before{content:"القرآن"}.stile.sec-medine::before{content:"المدينة"}.stile.sec-vocab::before{content:"الكلمات"}
 .stile.sec-gram::before{content:"النحو"}.stile.sec-ecrit::before{content:"الكتابة"}.stile.sec-bases::before{content:"الأساس"}.stile.sec-rev::before{content:"المراجعة"}
-.stile .nm{font-family:var(--serif);font-weight:700;font-size:17px;color:light-dark(var(--sc),#fff)}
+.stile .nm{font-family:var(--serif);font-weight:700;font-size:calc(17px*var(--z));color:light-dark(var(--sc),#fff)}
 .stile .ds{color:light-dark(var(--mut),rgb(243 234 214/.8))}
 .stile .ct{color:light-dark(var(--sc),#e6c77d)}
-.stile .bg{font-family:"Th Amiri",serif;top:auto;bottom:-8px;right:8px;left:auto;inset-inline-end:auto;font-size:62px;opacity:1;color:light-dark(color-mix(in srgb,var(--sc) 24%,transparent),rgb(255 236 190/.26))}
+.stile .bg{font-family:"Th Amiri",serif;top:auto;bottom:-8px;right:8px;left:auto;inset-inline-end:auto;font-size:calc(62px*var(--z));opacity:1;color:light-dark(color-mix(in srgb,var(--sc) 24%,transparent),rgb(255 236 190/.26))}
 .stile .pg{height:5px;background:light-dark(#eadcbc,rgb(255 255 255/.15));width:72%}
 .stile .pg i{background:var(--gold)}
 .stile .badge{background:var(--gold);color:light-dark(#fff,#231a06)}
@@ -91,7 +91,7 @@ header.top.homeHead{background-color:#0b1f3f}
 .qw.sel{outline:2px solid var(--gold)}
 .k-known{--kc:light-dark(#2f7d4a,#7fd3a3)}.k-learn{--kc:light-dark(#c2700c,#f0b050)}.k-new{--kc:light-dark(#8a7350,#9aa5b8)}
 .qw.k-new .w{color:var(--ink)}
-.vnum{border-radius:6px;transform:rotate(45deg);border:1.5px solid var(--gold);color:var(--gold);width:28px;height:28px;font-family:"Th Amiri",serif;font-size:14px}
+.vnum{border-radius:6px;transform:rotate(45deg);border:1.5px solid var(--gold);color:var(--gold);width:28px;height:28px;font-family:"Th Amiri",serif;font-size:calc(14px*var(--z))}
 .vtr{font-family:var(--serif);font-style:italic;color:light-dark(#5a4325,#c9c0aa)}
 .wpop{border:1.5px solid var(--gold);border-radius:8px;background:var(--card)}
 .qc-head .x{background:var(--bg)}
@@ -117,7 +117,7 @@ nav.tabs a.on{color:var(--gold);font-weight:700}
 header.top.homeHead{padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:min(92px,23vw)}
 .homeHead .in{position:relative}.homeHead h1{margin:0}
 .homeHead h1::before{position:absolute;top:0;right:0;font-size:1.35em}
-.homeHead .chips{margin-top:6px;gap:6px}.homeHead .chip{padding:4px 10px;font-size:14px}
+.homeHead .chips{margin-top:6px;gap:6px}.homeHead .chip{padding:4px 10px;font-size:calc(14px*var(--z))}
 
 /* Tuiles spéciales : palette du manuscrit (vert, bleu nuit, or, grenat) */
 .xtra button{border:1.5px solid var(--gold);border-radius:8px;color:#fbf5e6}
@@ -133,14 +133,14 @@ header.top.homeHead{padding-top:calc(10px + env(safe-area-inset-top));padding-bo
 
 /* Accueil épuré : une grande porte (le Coran), puis six petites */
 header.top.homeHead{padding-bottom:min(84px,21vw);margin-bottom:28px}.homeHead .in{min-height:64px}
-.stile .em{display:block;font-size:30px;line-height:1;color:light-dark(var(--sc),#f3ead6)}.stile .em .ic{width:34px;height:34px;display:block;margin:0 auto;vertical-align:0}
+.stile .em{display:block;font-size:calc(30px*var(--z));line-height:1;color:light-dark(var(--sc),#f3ead6)}.stile .em .ic{width:34px;height:34px;display:block;margin:0 auto;vertical-align:0}
 .secgrid.s3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-.s3 .stile{min-height:0;padding:36px 6px 12px;align-items:center;text-align:center;gap:6px;text-decoration:none}.s3 .stile .nm{font-size:15.500px}.s3 .stile .pg{width:70%;height:4px}.s3 .stile .ct{font-size:14px;line-height:1}
-.s3 .stile::before{height:26px;font-size:16px;line-height:20px}
-.stile.wide{padding:40px 16px 14px;gap:14px}.stile.wide .em .ic{width:44px;height:44px}.stx{display:grid;gap:2px;text-align:start}.stile.wide .nm{font-size:20px}.stile.wide .ds{font-size:15px}
+.s3 .stile{min-height:0;padding:36px 6px 12px;align-items:center;text-align:center;gap:6px;text-decoration:none}.s3 .stile .nm{font-size:calc(16px*var(--z))}.s3 .stile .pg{width:70%;height:4px}.s3 .stile .ct{font-size:calc(14px*var(--z));line-height:1}
+.s3 .stile::before{height:26px;font-size:calc(16px*var(--z));line-height:20px}
+.stile.wide{padding:40px 16px 14px;gap:14px}.stile.wide .em .ic{width:44px;height:44px}.stx{display:grid;gap:2px;text-align:start}.stile.wide .nm{font-size:calc(20px*var(--z))}.stile.wide .ds{font-size:calc(14px*var(--z))}
 .wkd i .ic,.wks .e .ic{width:21px;height:21px;vertical-align:0}.wkd i.ok,.wks .ok .e{font-weight:700}
-.daily .ring circle:last-child{animation:dring .9s ease-out}@keyframes dring{from{stroke-dashoffset:251}}@media(prefers-reduced-motion:reduce){.daily .ring circle:last-child{animation:none}}
+
 .thl .e .ic{width:32px;height:32px;display:block;margin:auto;color:light-dark(#1f5d50,#f3ead6)}
 .done-box .sring b{color:inherit;font-family:var(--serif)}
-.daily .ring b{align-content:center;font-size:24px;line-height:1.1}.daily .ring b small{font-size:12px}
+.daily .ring b{align-content:center;font-size:calc(24px*var(--z));line-height:1.1}.daily .ring b small{font-size:calc(12px*var(--z))}
 .stile.wide .em{width:44px;flex:none}
