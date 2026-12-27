@@ -522,6 +522,14 @@ nav.tabs{display:none!important}
 @media(max-width:560px){#app .mst button{font-size:12px;letter-spacing:-.2px}}
 @media(max-width:400px){.rbar{gap:5px}#app .rbar .btn{font-size:13px;padding-inline:6px;letter-spacing:-.2px}}
 @media(min-width:950px) and (min-aspect-ratio:11/10){#app.qz .ordAns,#app #pad{break-before:column}.ordAns{break-inside:avoid}}
+/* grammaire pas à pas */
+.fe.mm{padding:10px 6px 12px;text-align:center}.mw{display:flex;flex-direction:row-reverse;justify-content:center;gap:4px;direction:ltr}.mw>span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;padding:2px 2px 6px;border-radius:10px;cursor:pointer}.mw>span+span{border-right:1px solid var(--fl)}.mw b{font:400 calc(29px*var(--z)*var(--arz,1))/1.7 'HW Naskh','Scheherazade New',serif;direction:rtl;white-space:nowrap}.mw i{font-style:normal;font-size:calc(14px*var(--z));color:var(--mut)}.mw em{font-style:normal;font-weight:600;font-size:calc(16px*var(--z));line-height:1.25;margin-top:4px}.mw u{text-decoration:none;font-size:calc(13.5px*var(--z));line-height:1.25;color:var(--mut);margin-top:3px}.mm>strong{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--fl);font-weight:600;font-size:calc(16px*var(--z))}
+.mw .on,.fe.mm.on{background:color-mix(in srgb,var(--fo) 16%,transparent)}
+.ft td.fa .pr{display:block;direction:ltr;font-family:Rubik,system-ui,sans-serif;font-size:calc(14px*var(--z));line-height:1.2;opacity:.85;margin-top:-4px;padding-bottom:3px;white-space:normal}
+.fk{border-left:4px solid var(--fo);background:color-mix(in srgb,var(--fo) 13%,transparent);border-radius:4px 12px 12px 4px;padding:10px 12px;margin:12px 0;font-size:calc(17px*var(--z));line-height:1.4}.fk>b{display:block;font-size:calc(14px*var(--z));color:var(--fo)}
+.fqr{display:block;width:100%;text-align:start;border:1px solid var(--fl);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card);font-size:calc(16.5px*var(--z));line-height:1.4;color:var(--ink)}.fqr>span:first-child{display:block;font-weight:600}.fqr .frp{display:block;position:relative;margin-top:6px;padding-top:6px;border-top:1px dashed var(--fl)}.fqr:not(.vu) .frp>span{visibility:hidden}.fqr:not(.vu) .frp::after{content:"Voir la réponse";position:absolute;left:0;top:8px;color:var(--fo);font-weight:600}
+.fn{line-height:1.7!important}.fqr .ar-i,.fk .ar-i{font-weight:400}
+.bsm button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 </style>
 </head>
 <body>
@@ -1883,6 +1891,7 @@ const fAr = a => { const m = a.match(/^(.*\s)?(\S+ ؟)$/); // le « ؟ » reste 
 /* la marque de sens (LRM) seulement APRÈS la phrase arabe : à l'intérieur, elle en changerait l'ordre des mots */
 const fIn = t => esc(t).replace(/\[([^\]]+)\]/g, (_, a) => `<span class="ar-i" lang="ar" dir="rtl" data-say="${fPlain(a)}">${fAr(a)}</span>\u200E`);
 const fCell = (x, k) => {
+  if (x.includes('^')) { const [a, b] = x.split('^'); return `<td class="fa" lang="ar" data-say="${fPlain(a)}">${fAr(a)}<small class="pr" lang="fr" dir="ltr">${esc(b)}</small></td>`; }
   if (!FAR.test(x)) return `<td class="${k ? '' : 'fr'}">${esc(x).replace(/~(.*)/, '<small>$1</small>')}</td>`;
   if (/[a-zà-ÿ]/i.test(x.replace(/\{[a-z]:/g, ''))) return `<td class="fr">${esc(x.split('~')[0])}<small>${fIn((x.split('~')[1] || '').replace(/[\u0600-\u06FF]+/g, '[$&]'))}</small></td>`;
   const p = fPlain(x), say = p.length > 2; return `<td class="fa${p.length > 16 ? ' lg' : ''}" lang="ar"${say ? ` data-say="${p}"` : ''}>${fAr(x)}</td>`;
@@ -1890,7 +1899,8 @@ const fCell = (x, k) => {
 const fLeg = r => { const u = new Set(); r.flat().forEach(x => x.replace(/\{([a-z]):/g, (_, c) => u.add(c))); return u.size > 1 ? `<div class="fleg">${[...u].map(c => `<span><i style="color:var(--g-${c},${GCAT[c][1]})"></i>${GCAT[c][0]}</span>`).join('')}</div>` : ''; };
 const fTab = t => `<table class="ft${t.h.length === 2 ? ' f2' : ''}${t.c ? ' cj' : ''}${t.c === 1 && t.r.flat().some(x => FAR.test(x) && x.replace(/\{[a-z]:|[^\u0621-\u064A]/g, '').length > 7) ? ' lgc' : ''}${t.c === 2 ? ' cid' : ''}">${t.h.some(Boolean) ? `<thead><tr>${t.h.map(h => `<th${FAR.test(h) ? ' class="ar"' : ''}>${esc(h).replace(/~(.*)/, '<small>$1</small>')}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.r.map(r => `<tr>${r.map((x, i) => fCell(x, i)).join('')}</tr>`).join('')}</tbody></table>${fLeg(t.r)}`;
 const fFold = (t, h) => `<details class="fs"><summary><span>${fIn(t)}</span></summary><div>${h}</div></details>`;
-const fBlocks = (b, flat) => b.map(x => typeof x === 'string' ? `<p>${fIn(x)}</p>` : x.t3 ? `<h3>${fIn(x.t3)}</h3>` : x.q ? `<div class="fe fq" data-qr="${x.q}:${x.w.join(':')}" data-say="${fPlain(x.e[0])}"><span class="fa" lang="ar">${esc(x.e[0])}</span><small>${esc(x.e[1])}<i>${esc((QD.names[x.q.split(':')[0]] || [''])[0])} ${x.q}</i></small>${x.n ? `<div class="fn">${fIn(x.n)}</div>` : ''}</div>` : x.e ? `<div class="fe" data-say="${fPlain(x.e[0])}"><span class="fa" lang="ar">${fAr(x.e[0])}</span><small>${esc(x.e[1])}</small></div>` : x.d ? (flat ? `<h3>${esc(x.d.replace(/^Voir /, '').replace(/^./, c => c.toUpperCase()))}</h3>${fBlocks(x.b, 1)}` : fFold(x.d, fBlocks(x.b))) : fTab(x)).join('');
+const fMM = x => `<div class="fe mm" data-say="${fPlain(x.w.map(w => w[0]).join(' '))}"><div class="mw">${x.w.map(([a, t, f, o]) => `<span data-say="${fPlain(a)}"><b lang="ar">${fAr(a)}</b><i>${esc(t)}</i><em>${esc(f)}</em>${o ? `<u>${fIn(o)}</u>` : ''}</span>`).join('')}</div><strong>${esc(x.s)}</strong></div>`;
+const fBlocks = (b, flat) => b.map(x => typeof x === 'string' ? `<p>${fIn(x)}</p>` : x.s ? fMM(x) : x.k ? `<div class="fk"><b>À retenir</b>${fIn(x.k)}</div>` : x.a ? `<button class="fqr" data-fqr><span>${fIn(x.a[0])}</span><span class="frp" aria-live="polite"><span>${fIn(x.a[1])}</span></span></button>` : x.t3 ? `<h3>${fIn(x.t3)}</h3>` : x.q ? `<div class="fe fq" data-qr="${x.q}:${x.w.join(':')}" data-say="${fPlain(x.e[0])}"><span class="fa" lang="ar">${esc(x.e[0])}</span><small>${esc(x.e[1])}<i>${esc((QD.names[x.q.split(':')[0]] || [''])[0])} ${x.q}</i></small>${x.n ? `<div class="fn">${fIn(x.n)}</div>` : ''}</div>` : x.e ? `<div class="fe" data-say="${fPlain(x.e[0])}"><span class="fa" lang="ar">${fAr(x.e[0])}</span><small>${esc(x.e[1])}</small></div>` : x.d ? (flat ? `<h3>${esc(x.d.replace(/^Voir /, '').replace(/^./, c => c.toUpperCase()))}</h3>${fBlocks(x.b, 1)}` : fFold(x.d, fBlocks(x.b))) : fTab(x)).join('');
 const fWho = w => `<table class="ft"><tbody>${w.map(([e, n, d]) => `<tr><td class="em">${e}</td><td class="fr"><b>${esc(n)}</b><small style="font-size:calc(14px*var(--z))">${esc(d)}</small></td></tr>`).join('')}</tbody></table>`;
 const fMots = m => m.map(t => `<h3>${esc(t.t)}</h3><table class="ft fm"><thead><tr><th></th><th></th>${t.h.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${t.r.map(([e, f, a, b]) => `<tr><td class="em">${e}</td><td class="fr">${esc(f)}</td>${fCell(a, 1)}${fCell(b, 1)}</tr>`).join('')}</tbody></table>`).join('');
 const fExo = x => `<table class="ft"><tbody>${x.map(([n, t]) => `<tr><td class="fr" style="width:1%;white-space:nowrap;padding-right:10px"><b>${esc(n)}</b></td><td class="fr">${fIn(t)}</td></tr>`).join('')}</tbody></table>`;
@@ -1917,7 +1927,7 @@ function dlgPlay(i, tr) {
 const DLGNO = `<p>Ces phrases viennent du livre : elles restent dans un fichier à toi. Choisis « Medine-complet » une seule fois, et tu les auras ici, traduites et avec le son.</p><label class="btn">Choisir le fichier<input type="file" hidden data-dlgf></label><p class="note" role="status"></p>`;
 /* « Comprendre » se lit comme le livre, page par page */
 async function stepFiche(l, el, f) {
-  if (!LIVRE[l.id]) { el.onchange = null; return mdBook(l, el, { keep: 1, parts: [['', fRes(f)]].concat(fParts(Object.assign({ g: 1 }, f), 1)) }); }
+  if (!LIVRE[l.id]) { el.onchange = null; return mdBook(l, el, { keep: 1, pas: f.s.some(s => s.b.some(b => b.k)), parts: [['', fRes(f)]].concat(fParts(Object.assign({ g: 1 }, f), 1)) }); }
   const d = await dlgLoad(l.id); if (!el.isConnected) return;
   el.onchange = async e => { const i = e.target.closest('[data-dlgf]'); if (!i || !i.files[0]) return; const st = i.closest('.bi').querySelector('[role=status]'); st.textContent = 'Lecture du fichier…';
     try { const r = await livreImport(i.files[0], n => { st.textContent = `Phrases rangées : ${n} %`; }); if (r === 'dlg') { toast('Les dialogues sont dans l’appli.'); if (el.isConnected) stepFiche(l, el, f); } else st.textContent = 'Les pages du livre sont bien rangées. Pour les phrases, choisis « Medine-complet ».'; }
@@ -2322,6 +2332,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-step]'); if (s) { stopRec(); go({ step: +s.dataset.step }); return; }
   if (e.target.closest('[data-a=home]')) { leaveLesson(); return; }
   const dl = e.target.closest('[data-dl]'); if (dl) { dlgPlay(+dl.dataset.dl, dl); return; }
+  const fq = e.target.closest('[data-fqr]'); if (fq && !fq.classList.contains('vu')) { fq.classList.add('vu'); return; }
   const fsay = e.target.closest('.fi [data-say],.bk [data-say]'); if (fsay) { document.querySelectorAll('.ft td.on').forEach(x => x.classList.remove('on')); fsay.classList.add('on'); (fsay.dataset.qr ? (([s, a, b, z]) => playFiles(Array.from({ length: z - b + 1 }, (_, k) => audf(s, a, b + k))))(fsay.dataset.qr.split(':').map(Number)).catch(() => speak(fsay.dataset.say)) : speak(fsay.dataset.say)).then(() => fsay.classList.remove('on')); return; }
   const say = e.target.closest('.intro .ar-i,.itx .ar-i,.gcex > span'); if (say) { speak(say.textContent.replace(/\u200D/g, '').trim()); return; }
   if (e.target.closest('[data-clo]')) { window.fermeCarnet && fermeCarnet(); return; }

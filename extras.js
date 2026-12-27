@@ -580,8 +580,11 @@ window.Tourne = (() => { const PI = Math.PI, D = 2300;
       for (const [t, h] of o.parts) {
         const tmp = document.createElement('div'); tmp.innerHTML = (t ? `<h2>${t.replace(/\[|\]/g, '')}</h2>` : '') + h;
         if (used() > max() * .8 || tmp.querySelector('.cid')) flush();
+        /* leçon pas à pas : une partie qui ne tient pas à la suite commence sur une nouvelle page */
+        if (box.children.length && o.pas) { const c = [...tmp.children].map(e => e.cloneNode(true)); box.append(...c); const f = full(); c.forEach(e => e.remove()); if (f) flush(); }
         for (const b of [...tmp.children]) {
-          box.append(b); if (!full()) continue;
+          box.append(b); if (b.tagName === 'TABLE') { const z = box.clientWidth / b.offsetWidth; if (z < .995) b.style.zoom = Math.max(.68, z - .005).toFixed(3); } /* un tableau trop large rétrécit au lieu d'être coupé */
+          if (!full()) continue;
           if (b.matches('.fleg') && b.previousElementSibling?.matches('.cj')) { b.remove(); continue; } /* pas de légende seule sur une page */
           /* grammaire (o.keep) : un tableau reste entier s'il tient sur une page, avec le titre et la phrase qui l'annoncent */
           if (o.keep && b.tagName === 'TABLE' && box.children.length > 1) {
@@ -601,7 +604,7 @@ window.Tourne = (() => { const PI = Math.PI, D = 2300;
       }
       /* titre rejeté en haut de la page suivante : sa page est celle où il se trouve vraiment */
       flush(); const pof = t => out.findIndex(x => x.some(e => e.tagName === 'H2' && e.textContent === t.replace(/\[|\]/g, '')));
-      somg = ''; if (big.length > 3) { const L = big.map(([t]) => [t.replace(/\[|\]/g, ''), (k => k && !dbl ? k + 2 : k + 1)(pof(t))]), w = document.createElement('div'); w.innerHTML = `<h2>Sommaire</h2><ul class="bsm" style="--rh:${Math.max(30, Math.min(50, (H - 96) / L.length | 0))}px">${L.map(([t, n]) => `<li><button data-bpg="${n - 1}"><span>${t}</span><i>${n}</i></button></li>`).join('')}</ul>`; if (dbl) { somg = w.innerHTML; som = 0; } else { out.splice(1, 0, [...w.children]); som = 1; } }
+      somg = ''; if (big.length > 3) { const L = big.map(([t]) => [t.replace(/\[|\]/g, ''), (k => k && !dbl ? k + 2 : k + 1)(pof(t))]), w = document.createElement('div'); w.innerHTML = `<h2>Sommaire</h2><ul class="bsm" style="--rh:${Math.max(23, Math.min(50, (H - 70) / L.length | 0))}px">${L.map(([t, n]) => `<li><button data-bpg="${n - 1}"><span>${t}</span><i>${n}</i></button></li>`).join('')}</ul>`; if (dbl) { somg = w.innerHTML; som = 0; } else { out.splice(1, 0, [...w.children]); som = 1; } }
       st.innerHTML = ''; P = out.map((x, k) => page1(x, k + 1));
     }
     /* Carnet ouvert sur deux pages, recto verso : `i` est la page de droite, i - 1 celle de gauche ; une page de garde avant la première, une page blanche après la dernière si elle tombe à gauche */
