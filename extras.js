@@ -376,9 +376,10 @@
 #app.turning *{animation:none!important}.bk.scr{position:fixed;z-index:80;overflow:hidden}.bk.scr.lv,.bk.scr.lv .bs{overflow:visible}.bk .bzc{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bk .bp.sc{background:var(--star),var(--bg);transform:translate(0)}.bk .bp.sc>div{position:absolute;inset:0}.bk .bp.sc main{position:absolute;margin:0}
 .bk .bg{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;pointer-events:none}.bk .bt{position:absolute;left:0;overflow:hidden;transform-origin:0 50%;will-change:transform}.bk .bt>div{position:absolute;left:0;top:0;transform-origin:0 0}.bk .bt .bp{inset:auto;left:0;top:0}
 .bk .bt u,.bk .bt s{position:absolute;inset:0;opacity:0;will-change:opacity}.bk .bt u{background:light-dark(#fdf6e6,#26385f)}.bk .bt s{background:linear-gradient(90deg,#1c0f00,transparent)}.bk .bt s+s{background:linear-gradient(270deg,#1c0f00,transparent)}
+.bk .lft{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.bk .bg.feuil{left:0;top:0;transform-style:flat}.bk .fac{position:absolute;inset:0;overflow:hidden}.bk .fac.nv{display:none}.bk .hx{visibility:hidden!important}.bk .fac>div{position:absolute;left:0;top:0;transform-origin:0 0}.bk .fac .bp{inset:auto;left:0;top:0}
 .bk .bz{position:absolute;transform-origin:0 50%;will-change:transform,opacity}
 /* La copie d'une page est répétée dans chaque bande : aucun de ses éléments ne doit avoir son propre calque, sinon l'iPhone manque de mémoire et recharge l'appli (450 Mo avant la v61) */
-.bk .bt>div *,.bk .bt>div *::before,.bk .bt>div *::after,.bk .sc *,.bk .sc *::before,.bk .sc *::after{will-change:auto!important;backface-visibility:visible!important;perspective:none!important;backdrop-filter:none!important;transition:none!important;animation:none!important}.bk .bt .pgz,.bk .sc .pgz{overflow:hidden!important}`;
+.bk .bt>div:not(.fac) *,.bk .bt>div:not(.fac) *::before,.bk .bt>div:not(.fac) *::after,.bk .fac *,.bk .fac *::before,.bk .fac *::after,.bk .sc *,.bk .sc *::before,.bk .sc *::after{will-change:auto!important;backface-visibility:visible!important;perspective:none!important;backdrop-filter:none!important;transition:none!important;animation:none!important}.bk .bt .pgz,.bk .sc .pgz{overflow:hidden!important}`;
   document.head.appendChild(css);
   let mute = 0; window.stillOnce = () => { mute = Date.now(); }; /* geste retour de l'iPhone : le téléphone anime déjà l'écran */
   const still = () => Date.now() - mute < 80 || matchMedia('(prefers-reduced-motion:reduce)').matches; X.still = still;
@@ -420,10 +421,46 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
       t.fit = x => { let lo = t.lo, hi = t.hi; for (let j = 0; j < 22; j++) { const m = (lo + hi) / 2, s = U - m, e = s <= 0 ? U : s < PI * R ? m + R * Math.sin(s / R) : m - (s - PI * R); if (e < x) lo = m; else hi = m; } return (lo + hi) / 2; };
       return t;
     }
+  /* Livre ouvert sur deux pages : une vraie feuille, `recto` d'un côté et `verso` de l'autre, attachée à la reliure (x = 0) ; elle part à plat à droite et finit à plat à gauche.
+     Chaque bande est un parallélogramme calculé ici, perspective comprise, peinte dans l'ordre des bandes : à chaque image, seuls des transform et des opacity changent */
+  function feuille(st, W, H, recto, verso, dir, tilt) {
+    tilt *= .32; const R0 = Math.min(100, W * .16), n = Math.max(20, Math.min(26, Math.ceil(W / 26))), sw = W / n, h = H / 2, D = 2600, L = [recto, verso].map(p => {
+      const off = !p.isConnected; if (off) { p.style.visibility = 'hidden'; st.append(p); } const o = p.getBoundingClientRect(), E = [...p.querySelectorAll('*')], a = E.map(e => { if (e.ownerSVGElement) return null; const q = e.getBoundingClientRect(); return [q.left - o.left, q.right - o.left]; }), m = new Map(E.map((e, j) => [e, a[j]]));
+      /* un élément n'est vidé que si tout ce qu'il contient est hors de la bande */ for (let j = E.length - 1; j >= 0; j--) { const y = a[j], z = m.get(E[j].parentNode); if (y && z) { z[0] = Math.min(z[0], y[0]); z[1] = Math.max(z[1], y[1]); } } if (off) { p.remove(); p.style.visibility = ''; } return { E, a, v: E.map(() => false) }; });
+    const zc = document.createElement('div'), g = document.createElement('div'), z0 = document.createElement('div'), z1 = document.createElement('div'); zc.className = 'bzc'; zc.style.left = -W + 'px'; g.className = 'bg feuil'; z0.className = z1.className = 'bz';
+    z0.style.cssText = `left:${W}px;top:0;width:${R0 * 2.2}px;height:${H}px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(25,12,0,.40),rgba(25,12,0,.12) 45%,transparent)`; z1.style.cssText = `left:${W - 34}px;top:0;width:34px;height:${H}px;transform-origin:100% 50%;background:linear-gradient(270deg,rgba(25,12,0,.30),transparent)`; zc.append(z0, z1); st.append(zc);
+    const cop = [], bands = [], face = (p, { E, a, v }, tr, lo, hi) => { const f = document.createElement('div'), q = document.createElement('div'); a.forEach((x, m) => { if (x) { const n = x[1] < lo - 6 || x[0] > hi + 6; if (n !== v[m]) E[m].classList.toggle('hx', v[m] = n); } }); /* on vide avant de copier : jamais de référence vers les copies, leur mémoire est rendue dès la fin du tour */ const c = p.cloneNode(true); cop.push(c); q.append(c); f.className = 'fac'; q.style.transform = tr; f.append(q); return f; };
+    for (let j = 0; j < n; j++) {
+      const u = Math.round(j * sw), w = j < n - 1 ? Math.round((j + 1) * sw) - u + 4 : W - u, b = document.createElement('div'), s1 = document.createElement('s'), s2 = document.createElement('s'); b.className = 'bt'; b.style.cssText = `left:0;top:0;width:${w}px;height:${H}px;transform-origin:0 0`;
+      const A = face(recto, L[0], `translate(${-u}px,0)`, u, u + w), B = face(verso, L[1], `translate(${W - u}px,0) scaleX(-1)`, W - u - w, W - u); B.classList.add('nv'); b.append(A, B, s1, s2); g.append(b); bands.push({ u, w, b, A, B, s1, s2, bk: false, f: 0 });
+    }
+    for (const { E, a, v } of L) a.forEach((x, m) => { if (v[m]) E[m].classList.remove('hx'); }); st.append(g); g.zc = zc; const lisse = k => { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); };
+    const t = { dir, g, bands, cop, U: W, R: R0, sw, a: null, lo: 0, hi: W + Math.abs(tilt) * h + 2, e1: W, e0: -W };
+    /* pli à la hauteur y, puis point (u, y) de la feuille : [x, hauteur, angle] */
+    const pli = (a, y) => { const k = Math.max(0, a - tilt * y * lisse(a / (W * .6))); return [k, R0 * lisse(k / (W * .5))]; };
+    const pos = (u, a, R) => { const s = u - a; if (s <= 0) return [u, 0, 0]; if (R < .01) return [a - s, 0, PI]; const q = s / R; return q < PI ? [a + R * Math.sin(q), R * (1 - Math.cos(q)), q] : [a - (s - PI * R), 2 * R, PI]; };
+    const N = v => Math.abs(v) < 1e-9 ? 0 : +v.toFixed(9);
+    t.set = a => {
+      a = Math.max(t.lo, Math.min(t.hi, a)); t.a = a; const [ah, Rh] = pli(a, -h), [ab, Rb] = pli(a, h), [am, Rm] = pli(a, 0);
+      const pt = (u, k, R) => { const [x, z] = pos(u, k, R); return x * D / (D - z); };
+      for (const b of bands) { const w = b.w;
+        if (b.u + w <= Math.min(ah, ab)) { if (b.f !== 1) { b.f = 1; b.b.style.transform = `translate3d(${b.u}px,0,0)`; b.s1.style.opacity = b.s2.style.opacity = 0; if (b.bk) { b.bk = false; b.A.classList.remove('nv'); b.B.classList.add('nv'); } } continue; } b.f = 2;
+        const p0 = pos(b.u, ah, Rh), p1 = pos(b.u + w, ah, Rh), p2 = pos(b.u + w, ab, Rb), p3 = pos(b.u, ab, Rb), mi = j => [(p1[j] - p0[j] + p2[j] - p3[j]) / 2 / w, (p3[j] - p0[j] + p2[j] - p1[j]) / 2 / H, (p0[j] + p1[j] + p2[j] + p3[j]) / 4], [ux, vx, cx] = mi(0), [uz, vz, cz] = mi(1), ox = cx - ux * w / 2 - vx * h, oz = cz - uz * w / 2 - vz * h;
+        const q1 = -uz / D, q2 = -vz / D, q3 = 1 - oz / D, bk = ux * (1 - cz / D) + cx * uz / D < 0; b.b.style.transform = `matrix3d(${N(ux)},${N(h * q1)},0,${N(q1)},${N(vx)},${N(1 + h * q2)},0,${N(q2)},0,0,1,0,${N(ox)},${N(h * q3 - h)},0,${N(q3)})`;
+        if (bk !== b.bk) { b.bk = bk; b.A.classList.toggle('nv', bk); b.B.classList.toggle('nv', !bk); }
+        const dim = u => { const m = Math.sin(pos(u, am, Rm)[2]); return ((bk ? .24 : .29) * Math.pow(Math.max(0, m), 1.5) * Math.min(1, Rm / R0 + .25)).toFixed(3); }; b.s1.style.opacity = dim(b.u); b.s2.style.opacity = dim(b.u + w);
+      }
+      const inc = (v, y) => Math.atan((v - y) / H), k = Math.max(0, Math.min(1, (W - am) / (R0 * 1.2))) * Math.min(1, Rm / R0 * 1.6), fin = Math.min(Rm, Math.max(0, W - am));
+      z0.style.transform = `translate3d(${am + fin * .75}px,0,0) skewX(${inc(ab, ah)}rad)`; z0.style.opacity = k;
+      const xh = pt(W, ah, Rh), xb = pt(W, ab, Rb); z1.style.transform = `translate3d(${(xh + xb) / 2 + 1}px,0,0) skewX(${inc(xb, xh)}rad)`; z1.style.opacity = Math.max(0, Math.min(1, (W - am - PI * Rm) / 20)) * Math.min(1, Rm / R0 * 1.6);
+    };
+    t.fit = x => { let lo = t.lo, hi = t.hi; for (let j = 0; j < 22; j++) { const m = (lo + hi) / 2, [k, R] = pli(m, 0); if (pos(W, k, R)[0] < x) lo = m; else hi = m; } return (lo + hi) / 2; };
+    return t;
+  }
   /* Fait avancer le pli jusqu'au bout ; tous les tours automatiques durent TURN */
   const TURN = 780, ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
   function run(t, to, dur, soft, done) {
-    const from = t.a; let t0 = 0, raf = 0, over = 0, wait = soft ? 2 : 0; /* l'horloge part quand les bandes sont dessinées */ const end = () => { if (over) return; over = 1; cancelAnimationFrame(raf); done(); for (const b of t.bands) b.b.replaceChildren(); t.bands.length = 0; t.g.remove(); /* les copies de la page sont rendues tout de suite */ };
+    const from = t.a; let t0 = 0, raf = 0, over = 0, wait = soft ? 2 : 0; /* l'horloge part quand les bandes sont dessinées */ const end = () => { if (over) return; over = 1; cancelAnimationFrame(raf); done(); for (const b of t.bands) b.b.replaceChildren(); t.bands.length = 0; t.g.remove(); if (t.cop) { t.cop.forEach(c => c.replaceChildren()); t.cop.length = 0; } /* les copies de la page sont rendues tout de suite */ };
     const f = n => { if (wait-- > 0) { raf = requestAnimationFrame(f); return; } if (!t0) t0 = n - 8; const k = Math.max(0, Math.min(1, (n - t0) / dur)); t.set(from + (to - from) * (soft ? ease(k) : 1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(f); else end(); }; raf = requestAnimationFrame(f); return end;
   }
 
@@ -446,11 +483,13 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
   let cur = null;
   window.turnScreen = async (dir, change, zone) => {
     if (cur) cur(); if (still()) return change(); const z = zone && document.querySelector(zone), r = z ? z.getBoundingClientRect() : { left: 0, top: 0, width: innerWidth, height: innerHeight };
+    /* deux pages ouvertes : la feuille se tourne avec, au verso, la page de gauche */
+    const lg = zone === '.bw' && z.querySelector('.lft'), dbl = lg && lg.clientWidth > r.width * .8, ga = s => { const p = cut(s); s.style.left = r.width - r.left + 'px'; return p; };
     const cut = s => { if (!z) return s; const p = document.createElement('div'); p.className = 'bp sc'; p.style.width = r.width + 'px'; p.style.height = r.height + 'px'; s.style.left = -r.left + 'px'; s.style.top = -r.top + 'px'; s.style.inset = `${-r.top}px auto auto ${-r.left}px`; p.append(s); return p; };
-    const old = cut(snap()), o = document.createElement('div'); o.className = 'bk scr' + (z && zone === '.bw' ? ' lv' : ''); o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; o.innerHTML = '<div class="bs"></div>'; const st = o.firstChild; st.append(old); document.body.append(o); const app = document.getElementById('app'); app.classList.add('turning');
+    const old = cut(snap()), o = document.createElement('div'); o.className = 'bk scr' + (z && zone === '.bw' ? ' lv' : ''); o.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; o.innerHTML = '<div class="bs"></div>'; const st = o.firstChild; st.append(old); const og = dbl && ga(snap()); if (og) { og.style.transform = 'none'; og.style.left = -r.width + 'px'; st.append(og); } document.body.append(o); const app = document.getElementById('app'); app.classList.add('turning');
     let end = null, dead = 0; const stop = cur = () => { dead = 1; cur = null; if (end) end(); o.remove(); app.classList.remove('turning'); }; o.onclick = () => cur === stop && stop();
     try { await Promise.race([Promise.resolve(change()), new Promise(ok => setTimeout(ok, 600))]); } catch (e) { console.error(e); }
-    if (dead) return; const t = curl(st, r.width, r.height, dir > 0 ? old : cut(snap()), dir, .09, 1); if (dir > 0) old.remove(); t.set(dir > 0 ? t.hi : t.lo); X.sfx && X.sfx('page');
+    if (dead) return; let t; if (dbl && document.querySelector('.bw .lft')) { if (dir < 0) og.style.left = og.style.transform = ''; t = feuille(st, r.width, r.height, dir > 0 ? old : cut(snap()), dir > 0 ? ga(snap()) : og, dir, .09); if (dir > 0) old.remove(); else og.remove(); } else t = curl(st, r.width, r.height, dir > 0 ? old : cut(snap()), dir, .09, 1), dir > 0 && old.remove(); t.set(dir > 0 ? t.hi : t.lo); X.sfx && X.sfx('page');
     end = run(t, dir > 0 ? t.lo : t.hi, TURN, 1, () => { if (cur === stop) cur = null; o.remove(); app.classList.remove('turning'); if (window.finLivre) finLivre(); });
   };
 
@@ -462,12 +501,12 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
     const st = d.querySelector('.bs'), bw = d.querySelector('.bw');
     if (bar) { bar.className = 'bf'; bar.innerHTML = `<button class="bb" data-b="-1" aria-label="Page précédente">‹</button><button class="bl" data-a="som" aria-live="polite"></button><button class="bb" data-b="1" aria-label="Page suivante">›</button><button class="btn" data-mnx="${o.next[0]}">${o.next[1]}</button>`; }
     const [bp, lab, bn, bx] = bar.children;
-    let P = [], i = 0, W = 0, H = 0, T = null, som = -1, lk = null;
+    let P = [], i = 0, W = 0, H = 0, T = null, som = -1;
     const page = (inner, n, im) => { const p = document.createElement('div'); p.className = 'bp' + (im ? ' im' : ' fi'); p.innerHTML = `<div class="bi"></div><div class="bn">${n}</div>`; p.firstChild.append(...inner); p.style.width = W + 'px'; p.style.height = H + 'px'; return p; };
 
     /* Mise en pages : on remplit chaque page, un tableau trop long continue sur la suivante avec son titre de colonnes */
     function paginate() {
-      W = st.clientWidth; H = st.clientHeight; st.innerHTML = ''; lk = null;
+      W = st.clientWidth; H = st.clientHeight; st.innerHTML = '';
       if (o.imgs) { P = o.imgs.map((s, k) => { const m = new Image(); m.src = s; m.alt = 'Page ' + (k + 1); return page([m], k + 1, 1); }); return; }
       const out = [], big = o.parts.filter(p => p[0]); som = -1; let pg = page([], 0), box = pg.firstChild; pg.style.visibility = 'hidden'; st.append(pg);
       const max = () => box.clientHeight, used = () => { const l = box.lastElementChild; return l ? l.offsetTop + l.offsetHeight : 0; }, full = () => used() > max() + 1;
@@ -500,60 +539,67 @@ const ang = v => Math.max(0, Math.min(PI, (v - a) / R)), dim = v => { const q = 
       if (big.length > 3) { const L = big.map(([t]) => [t.replace(/\[|\]/g, ''), pof(t) + 2]), w = document.createElement('div'); w.innerHTML = `<h2>Sommaire</h2><ul class="bsm" style="--rh:${Math.max(30, Math.min(50, (H - 96) / L.length | 0))}px">${L.map(([t, n]) => `<li><button data-bpg="${n - 1}"><span>${t}</span><i>${n}</i></button></li>`).join('')}</ul>`; out.splice(1, 0, [...w.children]); som = 1; }
       st.innerHTML = ''; P = out.map((x, k) => page(x, k + 1));
     }
-    /* Livre ouvert sur deux pages (iPad couché) : à gauche, la page d'avant ; avant la première, une page de garde */
-    const lf = d.querySelector('.lft');
-    const gauche = n => { const on = W && lf.clientWidth > W * .8; if (!on) { if (lk !== null) { lk = null; lf.replaceChildren(); } return; } const k = n + '/' + W + '/' + H; if (k === lk) return; lk = k;
-      if (n >= 0) { const c = P[n].cloneNode(true); c.style.transform = ''; lf.replaceChildren(c); return; }
-      const g = document.createElement('div'); g.className = 'bp'; g.style.cssText = `width:${W}px;height:${H}px`; g.innerHTML = '<div class="fgd"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><rect x="19" y="19" width="62" height="62"/><rect x="19" y="19" width="62" height="62" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="17"/></svg><span></span></div>'; g.querySelector('span').textContent = (document.querySelector('#app h1') || {}).textContent || ''; lf.replaceChildren(g); };
-    const show = () => { gauche(i - 1); st.querySelectorAll('.bp,.bg,.bzc').forEach(x => x.remove()); unz(); st.append(P[i]); const l = i === P.length - 1; lab.innerHTML = l && i ? `${i + 1} / ${P.length}` : `Page ${i + 1} sur ${P.length}`; lab.hidden = l; bp.disabled = !i && !o.back; bn.hidden = l; bx.hidden = !l; bw.style.setProperty('--rst', (2 + Math.round(7 * (P.length - 1 - i) / Math.max(1, P.length - 1))) + 'px'); if (o.on) o.on(i); };
+    /* Livre ouvert sur deux pages (iPad couché), recto verso : `i` est la page de droite, i - 1 celle de gauche ; une page de garde avant la première, une page blanche après la dernière si elle tombe à gauche */
+    const lf = d.querySelector('.lft'); let dbl = false, garde = null, blanc = null;
+    const vide = h => { const p = document.createElement('div'); p.className = 'bp'; p.style.cssText = `width:${W}px;height:${H}px`; p.innerHTML = h; return p; };
+    const pg = k => { if (k >= P.length) return blanc || (blanc = vide('')); if (k >= 0) return P[k]; if (!garde) { garde = vide('<div class="fgd"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><rect x="19" y="19" width="62" height="62"/><rect x="19" y="19" width="62" height="62" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="17"/></svg><span></span></div>'); garde.querySelector('span').textContent = (document.querySelector('#app h1') || {}).textContent || ''; } return garde; };
+    const der = () => dbl ? 2 * Math.floor(P.length / 2) : P.length - 1, cale = k => dbl ? 2 * Math.ceil(k / 2) : k;
+    const mesure = () => { paginate(); dbl = lf.clientWidth > W * .8; garde = blanc = null; };
+    const gauche = n => { if (!dbl) return lf.replaceChildren(); const p = pg(n); if (p.parentNode !== lf) lf.replaceChildren(p); };
+    const show = () => { gauche(i - 1); st.querySelectorAll('.bp,.bg,.bzc').forEach(x => x.remove()); unz(); st.append(pg(i)); const n = P.length, l = i === der(); lab.innerHTML = l && i ? `${n} / ${n}` : dbl && i ? `Pages ${i} et ${i + 1} sur ${n}` : `Page ${i + 1} sur ${n}`; lab.hidden = l; bp.disabled = !i && !o.back; bn.hidden = l; bx.hidden = !l; bw.style.setProperty('--rst', (2 + Math.round(7 * (der() - i) / Math.max(1, der()))) + 'px'); if (o.on) o.on(Math.min(i, n - 1));
+      if (dbl && o.imgs) for (const k of [i - 3, i - 2, i + 1, i + 2]) if (P[k]) P[k].querySelector('img').decode().catch(() => {}); /* prêtes avant de tourner */ };
 
-    /* page qui tourne : `k` ; page de dessous posée à plat */
-    const start = (dir, tilt) => { unz(); if (dir < 0) gauche(i - 2); const src = P[dir > 0 ? i : i - 1], under = P[dir > 0 ? i + 1 : i]; st.querySelectorAll('.bg,.bzc').forEach(x => x.remove()); if (!under.isConnected) st.append(under); const t = curl(st, W, H, src, dir, tilt); if (dir > 0) src.remove(); return t; };
-    function finish(t, go, ms) { t.end = run(t, (go ? t.dir > 0 : t.dir < 0) ? t.lo : t.hi, ms || Math.max(240, Math.min(620, Math.abs(((go ? t.dir > 0 : t.dir < 0) ? t.lo : t.hi) - t.a) / (W || 1) * 640)), !!ms, () => { T = null; if (go) { i += t.dir; seen(); } show(); }); }
+    /* page qui tourne ; page de dessous posée à plat */
+    const vers = (n, tilt) => { unz(); const dir = n > i ? 1 : -1, src = pg(dir > 0 ? i : n), under = pg(dir > 0 ? n : i); st.querySelectorAll('.bg,.bzc').forEach(x => x.remove()); let t;
+      if (dbl) { const dos = pg(dir > 0 ? n - 1 : i - 1); t = feuille(st, W, H, src, dos, dir, tilt); if (dir < 0) gauche(n - 1); st.prepend(under); if (dir > 0) src.remove(); }
+      else { if (!under.isConnected) st.append(under); t = curl(st, W, H, src, dir, tilt); if (dir > 0) src.remove(); } t.n = n; return t; };
+    const start = (dir, tilt) => vers(i + dir * (dbl ? 2 : 1), tilt);
+    function finish(t, go, ms) { t.end = run(t, (go ? t.dir > 0 : t.dir < 0) ? t.lo : t.hi, ms || Math.max(240, Math.min(620, Math.abs(((go ? t.dir > 0 : t.dir < 0) ? t.lo : t.hi) - t.a) / (W || 1) * 640)), !!ms, () => { T = null; if (go) { i = t.n; seen(); } show(); }); }
     const seen = () => { try { localStorage['lire-arabe.bk'] = 1; } catch (e) {} };
-    const can = dir => dir > 0 ? i < P.length - 1 : i > 0;
-    function turn(dir) { if (T && T.end) T.end(); if (T) return; if (!can(dir)) return o.past(dir); X.sfx && X.sfx('page'); if (still()) { i += dir; return show(); } T = start(dir, .09); T.set(dir > 0 ? T.hi : T.lo); finish(T, true, TURN); }
+    const can = dir => dir > 0 ? i < der() : i > 0;
+    function turn(dir) { if (T && T.end) T.end(); if (T) return; if (!can(dir)) return o.past(dir); X.sfx && X.sfx('page'); if (still()) { i += dir * (dbl ? 2 : 1); return show(); } T = start(dir, .09); T.set(dir > 0 ? T.hi : T.lo); finish(T, true, dbl ? TURN + 120 : TURN); }
 
     /* Agrandir une page du livre : deux doigts, ou deux touches rapides au milieu */
-    let Z = null; const fs = new Map(); const unz = () => { if (!Z) return; Z.m.style.transform = ''; Z.p.classList.remove('z'); Z = null; };
-    const zset = (s, x, y) => { s = Math.max(1, Math.min(4, s)); if (s < 1.03) return unz(); const m = Z ? Z.m : P[i].querySelector('img'); if (!Z) { Z = { m, p: P[i], l: m.offsetLeft + m.offsetParent.offsetLeft, t: m.offsetTop + m.offsetParent.offsetTop, w: m.offsetWidth, h: m.offsetHeight }; Z.p.classList.add('z'); }
+    let Z = null, gz = 0; /* gz : largeur à ajouter quand le doigt est sur la page de gauche */ const fs = new Map(); const unz = () => { if (!Z) return; Z.m.style.transform = ''; Z.p.classList.remove('z'); Z = null; };
+    const zset = (s, x, y) => { s = Math.max(1, Math.min(4, s)); if (s < 1.03) return unz(); const pz = pg(i - (gz ? 1 : 0)), m = Z ? Z.m : pz.querySelector('img'); if (!m) return; if (!Z) { Z = { m, p: pz, l: m.offsetLeft + m.offsetParent.offsetLeft, t: m.offsetTop + m.offsetParent.offsetTop, w: m.offsetWidth, h: m.offsetHeight }; Z.p.classList.add('z'); }
       const lim = (v, o0, n, N) => n * s <= N ? (N - n * s) / 2 - o0 : Math.max(N - n * s - o0, Math.min(-o0, v)); Z.s = s; Z.x = lim(x, Z.l, Z.w, W); Z.y = lim(y, Z.t, Z.h, H); m.style.transform = `translate(${Z.x}px,${Z.y}px) scale(${s})`; };
     /* garde le point (px, py) de l'écran sous le doigt */
-    const zat = (s, px, py, b) => { const m = P[i].querySelector('img'), l = m.offsetLeft + m.offsetParent.offsetLeft, t = m.offsetTop + m.offsetParent.offsetTop, ux = (b.px - l - b.x) / b.s, uy = (b.py - t - b.y) / b.s; s = Math.max(1, Math.min(4, s)); zset(s, px - l - ux * s, py - t - uy * s); };
-    const loc = e => { const r = st.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }; let G = null, tap = 0;
+    const zat = (s, px, py, b) => { const m = pg(i - (gz ? 1 : 0)).querySelector('img'); if (!m) return; const l = m.offsetLeft + m.offsetParent.offsetLeft, t = m.offsetTop + m.offsetParent.offsetTop, ux = (b.px - l - b.x) / b.s, uy = (b.py - t - b.y) / b.s; s = Math.max(1, Math.min(4, s)); zset(s, px - l - ux * s, py - t - uy * s); };
+    const loc = e => { const r = st.getBoundingClientRect(); return [e.clientX - r.left + gz, e.clientY - r.top]; }; let G = null, tap = 0;
     let D = null;
     bw.onpointerdown = e => {
+      if (!Z && !fs.size) gz = dbl && e.clientX < st.getBoundingClientRect().left ? W : 0;
       if (o.imgs) { fs.set(e.pointerId, loc(e)); if (fs.size === 2 && !(D && D.m)) { if (T && T.end) T.end(); D = null; const [a, b] = [...fs.values()]; G = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, b: { s: Z ? Z.s : 1, x: Z ? Z.x : 0, y: Z ? Z.y : 0, px: (a[0] + b[0]) / 2, py: (a[1] + b[1]) / 2 } }; return; } }
       if (!e.isPrimary) return; if (Z) { const [x, y] = loc(e); D = { id: e.pointerId, pan: [x, y, Z.x, Z.y], m: 0 }; return; }
-      if (T && T.end) T.end(); const r = st.getBoundingClientRect(); D = { x: Math.max(0, Math.min(W, e.clientX - r.left)), y: e.clientY - r.top, cx: e.clientX, cy: e.clientY, id: e.pointerId, m: 0, v: 0, lx: e.clientX, lt: e.timeStamp }; };
+      if (T && T.end) T.end(); const r = st.getBoundingClientRect(); D = { x: Math.max(dbl ? -W : 0, Math.min(W, e.clientX - r.left)), y: e.clientY - r.top, cx: e.clientX, cy: e.clientY, id: e.pointerId, m: 0, v: 0, lx: e.clientX, lt: e.timeStamp }; };
     bw.onpointermove = e => {
       if (fs.has(e.pointerId)) fs.set(e.pointerId, loc(e)); if (G && fs.size === 2) { const [a, b] = [...fs.values()]; zat(G.b.s * Math.hypot(a[0] - b[0], a[1] - b[1]) / G.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, G.b); justDragged = Date.now(); return; }
       if (!D || e.pointerId !== D.id) return; if (D.pan) { const [x, y] = loc(e), p = D.pan; if (Z && Math.hypot(x - p[0], y - p[1]) > 4) { justDragged = Date.now(); zset(Z.s, p[2] + x - p[0], p[3] + y - p[1]); } return; } const dx = e.clientX - D.cx, dt = e.timeStamp - D.lt; if (dt > 0) { D.v = D.v * .4 + (e.clientX - D.lx) / dt * .6; D.lx = e.clientX; D.lt = e.timeStamp; }
       if (!D.m) {
         if (Math.abs(dx) < 7) return; const dir = dx < 0 ? 1 : -1; if (Math.abs(e.clientY - D.cy) > Math.abs(dx) * 1.6) return; D.m = 1; try { bw.setPointerCapture(D.id); } catch (x) {}
-        if (!can(dir)) { D.no = 1; D.past = dir; return; } if (still()) { D.no = 1; i += dir; return show(); }
-        D.o = dx; T = start(dir, Math.max(-1, Math.min(1, (D.y / H - .5) * 2)) * .15); D.k = Math.min(2.8, 2 * (W + T.R) / Math.max(60, dir > 0 ? D.x : W - D.x)); D.T = T;
+        if (!can(dir)) { D.no = 1; D.past = dir; return; } if (still()) { D.no = 1; i += dir * (dbl ? 2 : 1); return show(); }
+        D.o = dx; T = start(dir, Math.max(-1, Math.min(1, (D.y / H - .5) * 2)) * .15); D.k = dbl ? 2 * W / Math.max(W * .7, dir > 0 ? D.x + W : W - D.x) : Math.min(2.8, 2 * (W + T.R) / Math.max(60, dir > 0 ? D.x : W - D.x)); D.T = T;
       }
-      if (D.no || T !== D.T) return; const m = (dx - D.o) * D.k; D.t = T.dir > 0 ? T.U + Math.min(0, m) : 2 * T.lo - T.U + PI * T.R + Math.max(0, m); T.set(T.fit(D.t));
+      if (D.no || T !== D.T) return; const m = (dx - D.o) * D.k; D.t = T.dir > 0 ? T.U + Math.min(0, m) : (dbl ? -W : 2 * T.lo - T.U + PI * T.R) + Math.max(0, m); T.set(T.fit(D.t));
     };
     const up = e => { fs.delete(e.pointerId); if (fs.size < 2) G = null; if (D && D.pan) { D = null; return; } if (!D || e.pointerId !== D.id) return; const q = D; D = null; if (!q.m) return; q.m = 2; justDragged = Date.now(); if (q.past && e.type === 'pointerup' && Math.abs(e.clientX - q.cx) > 50) return o.past(q.past); if (q.no || T !== q.T || !T) return; const p = (T.hi - T.a) / (T.hi - T.lo), go = T.dir > 0 ? q.v < -.25 || (p > .42 && q.v < .25) : q.v > .25 || (p < .58 && q.v > -.25); if (go && X.sfx) X.sfx('page'); finish(T, e.type === 'pointercancel' ? false : go); };
     let justDragged = 0; bw.onpointerup = bw.onpointercancel = up;
-    bw.addEventListener('click', e => { if (Date.now() - justDragged < 350) { e.stopPropagation(); return; } if (e.target.closest('[data-say],[data-dl],label,input,button')) return; const x = e.clientX - st.getBoundingClientRect().left; if (Z || (o.imgs && x >= W * .28 && x <= W * .72)) { const n = Date.now(), [px, py] = loc(e); if (n - tap < 350) { tap = 0; if (Z) unz(); else zat(2.2, px, py, { s: 1, x: 0, y: 0, px, py }); } else tap = n; return; } if (x > W * .72) turn(1); else if (x < W * .28) turn(-1); });
-    if (bar) bar.onclick = e => { const b = e.target.closest('[data-b]'); if (b) return turn(+b.dataset.b); if (e.target.closest('[data-a=som]') && som > 0 && i !== som) jump(som); };
+    bw.addEventListener('click', e => { if (Date.now() - justDragged < 350) { e.stopPropagation(); return; } if (e.target.closest('[data-say],[data-dl],label,input,button')) return; const x = e.clientX - st.getBoundingClientRect().left; if (Z || (o.imgs && (dbl ? Math.abs(x) <= W * .72 : x >= W * .28 && x <= W * .72))) { const n = Date.now(), [px, py] = loc(e); if (n - tap < 350) { tap = 0; if (Z) unz(); else zat(2.2, px, py, { s: 1, x: 0, y: 0, px, py }); } else tap = n; return; } if (x > W * (dbl ? .6 : .72)) turn(1); else if (x < W * (dbl ? -.6 : .28)) turn(-1); });
+    if (bar) bar.onclick = e => { const b = e.target.closest('[data-b]'); if (b) return turn(+b.dataset.b); if (e.target.closest('[data-a=som]') && som > 0 && i !== cale(som)) jump(som); };
     bw.addEventListener('click', e => { const b = e.target.closest('[data-bpg]'); if (b) jump(+b.dataset.bpg); });
     /* Aller droit à une page : un seul tour de page, dans le bon sens */
-    function jump(n) { if (T && T.end) T.end(); if (n === i || !P[n]) return; X.sfx && X.sfx('page'); if (still()) { i = n; return show(); } const dir = n > i ? 1 : -1, src = P[dir > 0 ? i : n], under = P[dir > 0 ? n : i]; if (dir < 0) gauche(n - 1); if (!under.isConnected) st.append(under); T = curl(st, W, H, src, dir, .09); if (dir > 0) src.remove(); T.set(dir > 0 ? T.hi : T.lo); T.end = run(T, dir > 0 ? T.lo : T.hi, TURN, 1, () => { T = null; i = n; show(); }); }
+    function jump(n) { if (T && T.end) T.end(); if (!P[n]) return; n = cale(n); if (n === i) return; X.sfx && X.sfx('page'); if (still()) { i = n; return show(); } T = vers(n, .09); T.set(T.dir > 0 ? T.hi : T.lo); finish(T, true, dbl ? TURN + 120 : TURN); }
     const key = e => { if (!bw.isConnected) return removeEventListener('keydown', key); if (e.key === 'ArrowRight') turn(1); if (e.key === 'ArrowLeft') turn(-1); }; addEventListener('keydown', key);
     const moi = ranger = () => { removeEventListener('keydown', key); removeEventListener('resize', size); if (T && T.end) T.end(); T = null; P = []; if (window.__book && window.__book.bw === bw) window.__book = null; ranger = null; };
     window.finLivre = () => { if (ranger && !bw.isConnected) ranger(); };
-    let rz = 0; const size = () => { if (!bw.isConnected) return removeEventListener('resize', size); clearTimeout(rz); rz = setTimeout(() => { if (!bw.isConnected || st.clientWidth === W && st.clientHeight === H) return; if (T && T.end) T.end(); T = null; D = null; const f = i / Math.max(1, P.length - 1); paginate(); i = Math.round(f * (P.length - 1)); show(); }, 200); }; addEventListener('resize', size);
+    let rz = 0; const size = () => { if (!bw.isConnected) return removeEventListener('resize', size); clearTimeout(rz); rz = setTimeout(() => { if (!bw.isConnected || st.clientWidth === W && st.clientHeight === H) return; if (T && T.end) T.end(); T = null; D = null; const f = i / Math.max(1, P.length - 1); mesure(); i = cale(Math.round(f * (P.length - 1))); show(); }, 200); }; addEventListener('resize', size);
     try { await document.fonts.ready; } catch (e) {}
-    if (!bw.isConnected) return ranger === moi ? moi() : undefined; paginate(); i = o.at === 'end' ? P.length - 1 : Math.min(o.at || 0, P.length - 1); show();
-    if (o.imgs) { try { await P[i].querySelector('img').decode(); } catch (e) {} }
+    if (!bw.isConnected) return ranger === moi ? moi() : undefined; mesure(); i = o.at === 'end' ? der() : cale(Math.min(o.at || 0, P.length - 1)); show();
+    if (o.imgs) { try { await P[Math.min(i, P.length - 1)].querySelector('img').decode(); } catch (e) {} }
     /* la toute première fois : le coin se soulève pour montrer le geste */
     let vu = 1; try { vu = localStorage['lire-arabe.bk']; } catch (e) {}
     if (!vu && !still()) setTimeout(() => { if (!bw.isConnected || T || D || i || P.length < 2 || document.querySelector('.scr')) return; T = start(1, .15); T.set(T.hi); const t = T, t0 = performance.now(); let raf = 0; t.end = () => { cancelAnimationFrame(raf); T = null; show(); }; const f = n => { if (T !== t) return; const k = Math.min(1, (n - t0) / 1300); t.set(t.hi - Math.sin(k * PI) * W * .22); if (k < 1) raf = requestAnimationFrame(f); else t.end(); }; raf = requestAnimationFrame(f); }, 1500);
-    window.__book = { bw, get T() { return T; }, get Z() { return Z; }, turn, jump, get i() { return i; }, get P() { return P; } };
+    window.__book = { bw, get T() { return T; }, get Z() { return Z; }, turn, jump, get i() { return i; }, get P() { return P; }, get dbl() { return dbl; } };
   };
 })();
 /*S*/ /* Sons du livre (CC0 : OpenGameArt et Kenney), écrits par outils-sons-livre/construire.sh */
