@@ -536,6 +536,14 @@ nav.tabs{display:none!important}
 .ori{margin:0 0 16px}.ori p{display:flex;justify-content:space-between;margin:0;padding:9px 2px;border-bottom:1px solid var(--ln);font-size:calc(16px*var(--z))}.ovu{margin:8px 0}
 .aid{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln);break-inside:avoid}.aid>i{flex:none;width:calc(34px*var(--z));height:calc(34px*var(--z));border:2px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font:600 calc(16px*var(--z))/1 Rubik,system-ui,sans-serif;color:var(--ink)}.aid b{font:700 calc(18px*var(--z))/1.3 var(--serif);color:var(--ink)}.aid p{margin:4px 0 10px;font-size:calc(16px*var(--z));line-height:1.45}
 .aid0{margin:0;font-size:calc(16px*var(--z));line-height:1.45}#app .orh{margin-top:18px}
+
+/* quiz : forme active ou passive */
+#app.qz .opts.vxo{grid-template-columns:minmax(0,1fr)}.vxo .opt{line-height:1.35}#app.qz .vxo .opt .ar,#app.qz .q .prompt .ar.vxq{font-size:calc(32px*var(--z));line-height:1.7}.vxf{font:700 calc(22px*var(--z))/1.35 var(--serif);text-align:center}
+.vxc{display:grid;gap:8px;margin:6px 0}.vxb{font:inherit;color:var(--ink);background:none;border:1px solid var(--gold2);border-radius:12px;padding:6px 10px;text-align:center;display:grid}.vxb small{font-size:calc(14px*var(--z))}.vxb .ar{font-size:calc(27px*var(--z));line-height:1.7}.vxb em{font-style:normal;font-size:calc(16px*var(--z))}.vxv{font-weight:inherit;color:light-dark(#8a5a0c,#e6c77d);text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
+.vxb.ok{border:2px solid #2f7d4a}#app.qz .vxp .prompt{min-height:clamp(76px,11vh,150px)}.vxb{line-height:1.3}.vxb .ar{line-height:1.6}
+/* « Suivant » reste toujours visible, même quand l'explication est longue */
+#qfoot #nx:not(.hide){position:sticky;bottom:0;z-index:1}
+#qfoot:has(.vxc) #nx{box-shadow:0 14px 0 var(--card),0 -10px 12px var(--card)}
 </style>
 </head>
 <body>
@@ -2046,11 +2054,33 @@ function makeQuiz(l) {
   });
   const pp = uniq(l.items.filter(x => x.fr && x.ar.length <= 28 && !['letters', 'forms', 'syll'].includes(l.kind)), x => x.fr);
   if (pp.length >= 4) { qs.splice(Math.min(4, qs.length), 0, { type: 'pairs', it: pp[0], set: shuffle(pp).slice(0, 4) }); if (qs.length > QN) qs.pop(); }
+  return vxAdd(l, qs);
+}
+/* Active ou passive : la même action dite de deux façons. Quatre questions dans les leçons sur le passif, deux en conjugaison, une ailleurs */
+const PASSIF = [["p",["قَرَأَ الْأَوْلَادُ الْكِتَابَ","Les enfants ont lu le livre",0],["قُرِئَ الْكِتَابُ","Le livre a été lu",0],"La phrase passive s’arrête là. En arabe classique, on n’ajoute pas « par les enfants ». Pour dire qui a lu, on garde la forme active."],["p",["فَهِمَ الطَّالِبُ الدَّرْسَ","L’étudiant a compris la leçon",0],["فُهِمَ الدَّرْسُ","La leçon a été comprise",0],"« La leçon » devient le sujet : sa fin passe de « a » à « ou »."],["p",["خَلَقَ ٱلْإِنسَـٰنَ","Il a créé l’homme",0,"55:3:1:2"],["خُلِقَ ٱلْإِنسَـٰنُ مِنْ عَجَلٍۢ","L’homme a été créé prompt dans sa nature",0,"21:37:1:4"],""],["p",["فَإِذَا قَرَأْتَ ٱلْقُرْءَانَ","Lorsque tu lis le Coran",1,"16:98:1:3"],["وَإِذَا قُرِئَ ٱلْقُرْءَانُ","… quand on récite le Coran",1,"7:204:1:3"],"Le français traduit souvent ce passif par « on »."],["p",["وَأَنزَلَ ٱلتَّوْرَىٰةَ","Il fit descendre la Thora",0,"3:3:9:10"],["أُنزِلَ فِيهِ ٱلْقُرْءَانُ","… le Coran a été descendu",0,"2:185:4:6"],""],["p",["كَتَبَ رَبُّكُمْ عَلَىٰ نَفْسِهِ ٱلرَّحْمَةَ","Votre Seigneur S’est prescrit à Lui-même la miséricorde",0,"6:54:9:13"],["كُتِبَ عَلَيْكُمُ ٱلصِّيَامُ","On vous a prescrit le jeûne",0,"2:183:4:6"],"Le français traduit souvent ce passif par « on »."],["p",["ضَرَبَ ٱللَّهُ مَثَلًۭا","Allah propose en parabole",0,"14:24:4:6"],["ضُرِبَ مَثَلٌۭ","Une parabole vous est proposée",0,"22:73:3:4"],""],["p",["خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ","… a créé les cieux et la Terre",0,"29:61:4:6"],["كَيْفَ خُلِقَتْ","… comment ils ont été créés",1,"88:17:5:6"],""],["n",["لَمْ يَلِدْ","Il n’a jamais engendré",1,"112:3:1:2"],["وَلَمْ يُولَدْ","… n’a pas été engendré non plus",1,"112:3:3:4"],""],["n",["لَا تَظْلِمُونَ","Vous ne léserez personne",1,"2:279:14:15"],["وَلَا تُظْلَمُونَ","… vous ne serez point lésés",1,"2:279:16:17"],""],["n",["لَا يَخْلُقُونَ شَيْـًۭٔا","… ne créent rien",1,"16:20:6:8"],["وَهُمْ يُخْلَقُونَ","… ils sont eux-mêmes créés",1,"16:20:9:10"],""],["n",["وَهُوَ يُطْعِمُ","C’est Lui qui nourrit",1,"6:14:9:10"],["وَلَا يُطْعَمُ","… personne ne Le nourrit",1,"6:14:11:12"],"Mot à mot : « et Il n’est pas nourri »."]];
+const vxMk = (n, d) => { const a = +(Math.random() < .5), s = PASSIF[n][1 + a]; return { type: 'voix', n, a, d, it: { ar: s[0], fr: s[1], tr: '' }, vo: shuffle([0, 1]) }; };
+function vxAdd(l, qs) {
+  if (/^(letters|forms|syll|verse|write)$/.test(l.kind || '') || /^(bases|sourates|ecriture)/.test(l.course) || /^su-/.test(l.id) || qs.length < 6) return qs;
+  const nb = /^(g9|t3-3)$/.test(l.id) ? 4 : /^(g10|c\d)$/.test(l.id) ? 2 : 1, ns = shuffle(PASSIF.map((_, i) => i)).slice(0, nb), pas = Math.floor(qs.length / (nb + 1));
+  ns.forEach((n, i) => {
+    const q = vxMk(n, i % 2 ? 'fr' : 'ar'), at = pas * (i + 1);
+    qs.splice(at, 0, q);
+    /* le quiz garde son nombre de questions : on retire de préférence un mot déjà demandé ailleurs */
+    const seuls = qs.map((o, k) => k).filter(k => !/^(pairs|voix)$/.test(qs[k].type)), bis = seuls.filter(k => qs.some((o, m) => m !== k && o.type !== 'pairs' && o.it.ar === qs[k].it.ar)), v = bis.length ? bis : seuls;
+    qs.splice(v[v.length - 1], 1);
+  });
   return qs;
+}
+const vxSay = s => { if (!s[3]) return speak(s[0]); if (curAudio) { curAudio.pause(); curAudio = null; } const [x, a, b, z] = s[3].split(':').map(Number); return playFiles(Array.from({ length: z - b + 1 }, (_, k) => audf(x, a, b + k))).catch(e => { if (e?.name !== 'AbortError') return speak(s[0]); }); };
+const vxAr = (s, or) => s[0].split(' ').map((w, i) => or && i === s[2] ? `<b class="vxv">${esc(w)}</b>` : esc(w)).join(' ');
+function vxFb(q) {
+  const [t, A, P, note] = PASSIF[q.n], src = [A, P].filter(s => s[3]).map(s => { const [x, a] = s[3].split(':'); return (QD.names[x] || ['Sourate ' + x])[0] + ' ' + x + ':' + a; }), bl = (s, h, k) => `<button class="vxb${q.a === k - 1 ? ' ok' : ''}" data-vx="${k}"><small>${h}</small><span class="ar" lang="ar">${vxAr(s, 1)}</span><em>${esc(s[1])}</em></button>`;
+  return `<div class="vxc">${bl(A, '<b>Active</b> : le sujet fait l’action', 1)}${bl(P, '<b>Passive</b> : le sujet reçoit l’action', 2)}</div><p>${t === 'p' ? 'Au passé, le verbe passif se lit « ou » puis « i ».' : 'Au présent, le verbe passif se lit « ou » puis « a ».'}${note ? ' ' + esc(note) : ''}${src.length ? ` <span class="note">${esc([...new Set(src)].join(' et '))}, traduction Hamidullah.</span>` : ''}</p>`;
 }
 let Q = null;
 /* Le même mot, avec une autre question */
 function otherForm(l, q) {
+  if (q.type === 'voix') return Object.assign(vxMk(q.n, q.d === 'ar' ? 'fr' : 'ar'), { a: q.a, it: q.it, retry: true });
   if (q.type !== 'pairs') for (let k = 0; k < 8; k++) { const c = makeQuiz(l).find(x => x.type !== 'pairs' && x.type !== q.type && x.it.ar === q.it.ar && !x.nid); if (c) return Object.assign(c, { retry: true }); }
   const c = Object.assign({}, q, { retry: true }); if (c.opts) c.opts = shuffle(c.opts); if (c.gopts) c.gopts = shuffle(c.gopts); delete c.bank; if (c.set) { c.set = shuffle(c.set); delete c.r; } return c;
 }
@@ -2062,8 +2092,8 @@ function quizAnswered(l, el, q, right) {
   /* Une erreur de règle ouvre un parcours sur la notion ; une erreur de mot revient sous une autre forme */
   const nid = right || q.retry || !window.NO ? null : q.nid || (['order', 'mean', 'gap'].includes(q.type) ? NO.find(q.it.ar, l.id) : null);
   if (nid) { NO.miss(nid); save(); Q.no = Q.no || {}; Q.no[nid] = (Q.no[nid] || 0) + 1; } else if (!right && !q.retry) Q.qs.push(otherForm(l, q));
-  const fb = q.type === 'pairs' ? '' : `<div class="fb"><p class="tapnote">${right ? `<b class="bravo">${Q.combo > 2 ? Q.combo + ' de suite !' : 'Bravo !'}</b>` : 'La bonne réponse.'} Touche un mot pour voir son sens.</p><div class="sentence ar" lang="ar">${arWords(q.it.ar)}</div><div class="note">${esc(q.it.tr || '')}${q.it.fr ? ' · ' + esc(q.it.fr) : ''}</div></div>`;
-  $('#qfb').innerHTML = fb + (!right && !q.retry ? `<p class="note" style="margin-top:8px">${nid ? 'Notion notée : ' + xHTML(NO.title(nid)) + '. Tu pourras la revoir à la fin.' : '↻ Ce mot reviendra à la fin, avec une autre question.'}</p>` : '');
+  const fb = q.type === 'pairs' ? '' : q.type === 'voix' ? `<div class="fb"><p class="tapnote">${right ? `<b class="bravo">${Q.combo > 2 ? Q.combo + ' de suite !' : 'Bravo !'}</b>` : 'Compare les deux.'} Touche-les pour les entendre.</p>${vxFb(q)}</div>` : `<div class="fb"><p class="tapnote">${right ? `<b class="bravo">${Q.combo > 2 ? Q.combo + ' de suite !' : 'Bravo !'}</b>` : 'La bonne réponse.'} Touche un mot pour voir son sens.</p><div class="sentence ar" lang="ar">${arWords(q.it.ar)}</div><div class="note">${esc(q.it.tr || '')}${q.it.fr ? ' · ' + esc(q.it.fr) : ''}</div></div>`;
+  $('#qfb').innerHTML = fb + (!right && !q.retry ? `<p class="note" style="margin-top:8px">${nid ? 'Notion notée : ' + xHTML(NO.title(nid)) + '. Tu pourras la revoir à la fin.' : q.type === 'voix' ? '↻ Cette phrase reviendra à la fin.' : '↻ Ce mot reviendra à la fin, avec une autre question.'}</p>` : '');
   $('#nx').classList.remove('hide'); $('#qfoot').classList.add('on'); $('#nx').focus({ preventScroll: true });
 }
 function stepQuiz(l, el) {
@@ -2090,6 +2120,21 @@ function stepQuiz(l, el) {
         $('#oa').classList.add(right ? 'ok' : 'ko'); $('#ochk').classList.add('hide'); speak(q.it.say || q.it.ar);
         quizAnswered(l, el, q, right);
       }
+    };
+    return;
+  }
+  if (q.type === 'voix') {
+    const p = PASSIF[q.n], s = p[1 + q.a], dit = q.d === 'ar';
+    el.innerHTML = `<div class="q vxp">${head}<h2>${dit ? 'Quelle phrase veut dire ceci ?' : 'Que veut dire cette phrase ?'}</h2>
+      <div class="prompt">${dit ? `<b class="vxf">${esc(s[1])}</b>` : `<span class="ar vxq" lang="ar">${vxAr(s)}</span>`}</div>
+      <div class="opts vxo">${q.vo.map(o => `<button class="opt" data-vo="${o}">${dit ? `<span class="ar" lang="ar">${vxAr(p[1 + o])}</span>` : esc(p[1 + o][1])}</button>`).join('')}</div>${tail}</div>`;
+    el.onclick = e => {
+      if (e.target.closest('#nx')) { Q.i++; Q.ans = null; stepQuiz(l, el); return; }
+      const v = e.target.closest('[data-vx]'); if (v) { vxSay(p[+v.dataset.vx]); return; }
+      const o = e.target.closest('[data-vo]'); if (!o || Q.ans !== null) return;
+      Q.ans = +o.dataset.vo; const right = Q.ans === q.a;
+      el.querySelectorAll('[data-vo]').forEach(b => { if (+b.dataset.vo === q.a) b.classList.add('ok'); else if (+b.dataset.vo === Q.ans) b.classList.add('ko'); });
+      vxSay(s); quizAnswered(l, el, q, right);
     };
     return;
   }
