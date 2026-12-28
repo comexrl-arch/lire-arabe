@@ -544,6 +544,15 @@ nav.tabs{display:none!important}
 /* « Suivant » reste toujours visible, même quand l'explication est longue */
 #qfoot #nx:not(.hide){position:sticky;bottom:0;z-index:1}
 #qfoot:has(.vxc) #nx{box-shadow:0 14px 0 var(--card),0 -10px 12px var(--card)}
+
+/* un verset, sans le français */
+.sfb{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;min-height:calc(100dvh - 170px)}.sfb>p{margin:0}.sfb>:first-child{margin-top:auto}.sfb #earl{min-height:20px;margin:-6px 0}
+.sfs{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 22px;border-radius:30px;border:1px solid var(--gold2);background:var(--card);color:var(--ink);font:500 calc(17px*var(--z))/1.2 Rubik,system-ui,sans-serif}.sfs .b,.sfs.on .a{display:none}.sfs.on .b{display:inline}.sfs.on{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,#0000)}
+.sfa{width:calc(100% - 8px);font:400 calc(36px*var(--arz,1))/1.8 "Scheherazade New","HW Scheh",serif;direction:rtl;background:var(--card);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:8px;padding:8px 12px 14px}.sft{font-size:calc(19px*var(--z));line-height:1.45;font-weight:500}
+.sff{width:100%;min-height:84px;border-radius:10px;border:2px dashed var(--gold);background:none;color:var(--ink);padding:12px 14px;font:400 calc(17px*var(--z))/1.45 Rubik,system-ui,sans-serif;display:grid;place-items:center}.sff[aria-expanded=true]{border-style:solid;background:var(--card)}.sff small{display:block;margin-top:4px;font-size:calc(14px*var(--z));color:var(--mut)}
+.sfz{width:100%;margin-top:auto;padding-top:10px}.sfz .btn{width:100%}.sfz .note{margin:8px 0 0}
+/* iPad couché : l'arabe à gauche, le français à droite, rien sous la spirale */
+@media (min-width:950px) and (min-aspect-ratio:11/10){#ovl .sfb{columns:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--sfg,72px);align-content:start;justify-items:center;grid-auto-rows:auto}.sfb>*{grid-column:1}.sfb>:first-child{margin-top:12vh}.sfb>.sff,.sfb>.sft{grid-column:2;grid-row:1/span 3;align-self:end;margin:0}.sfb>.sfz{grid-column:2;grid-row:4/span 2;align-self:start;margin-top:0}}
 </style>
 </head>
 <body>
@@ -805,6 +814,7 @@ function mergeS(a, b) {
   if (a.md || b.md) o.md = !b.md || (a.md && a.md[1] >= b.md[1]) ? a.md : b.md; /* dernière leçon de Médine ouverte */
   o.wipe = Math.max(a.wipe || 0, b.wipe || 0);
   o.vs = {}; for (const k of keys(a.vs, b.vs)) { const x = a.vs?.[k], y = b.vs?.[k]; o.vs[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; }
+  o.sf = {}; for (const k of keys(a.sf, b.sf)) { const x = a.sf?.[k], y = b.sf?.[k]; o.sf[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; }
   o.ear = {}; for (const k of keys(a.ear, b.ear)) { const x = a.ear?.[k], y = b.ear?.[k]; o.ear[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; } if (!a.ear && !b.ear) delete o.ear;
   o.no = {}; for (const k of keys(a.no, b.no)) { const x = a.no?.[k], y = b.no?.[k]; o.no[k] = !x ? y : !y ? x : (x.t || 0) >= (y.t || 0) ? x : y; }
   o.rd = {}; for (const k of keys(a.rd, b.rd)) { const x = a.rd?.[k], y = b.rd?.[k]; o.rd[k] = !x ? y : !y ? x : x[1] >= y[1] ? x : y; }
@@ -823,7 +833,7 @@ async function sync(force) {
     if (remote && (S.wipe || 0) > (remote.wipe || 0)) remote = null;
     if (remote && (remote.rz || 0) < RZ) rzClean(remote);
     if (remote) { if ((remote.wipe || 0) > (S.wipe || 0)) S = { v: 1, lessons: {}, cards: {}, days: [], rz: RZ, wipe: remote.wipe }; S = mergeS(S, remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
-    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, myx: S.myx || {}, vs: S.vs || {}, rd: S.rd || {}, ear: S.ear || {}, no: S.no || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0, rz: RZ }) } } });
+    const body = JSON.stringify({ description: 'Lire l’arabe · progression', files: { [GF]: { content: JSON.stringify({ v: 1, lessons: S.lessons, cards: S.cards, days: S.days, xp: S.xp || {}, my: S.my || {}, myx: S.myx || {}, vs: S.vs || {}, sf: S.sf || {}, rd: S.rd || {}, ear: S.ear || {}, no: S.no || {}, plan: S.plan, recs: S.recs || 0, wipe: S.wipe || 0, rz: RZ }) } } });
     const w = await fetch(SY.gist ? GH + '/gists/' + SY.gist : GH + '/gists', { method: SY.gist ? 'PATCH' : 'POST', headers: H, body: SY.gist ? body : body.replace(/^\{/, '{"public":false,') });
     if (!w.ok) throw w.status; if (!SY.gist) SY.gist = (await w.json()).id;
     SY.last = Date.now(); SY.err = '';
@@ -1273,12 +1283,12 @@ const secLessons = sc => secCourses(sc).flatMap(c => c.lessons);
 const CLO = () => UI.cov === 0 ? '' : `<button class="clo" data-clo aria-label="Refermer le carnet" title="Refermer le carnet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M7.5 3v18M15.8 2v20"/></svg></button>`;
 function renderHome() {
   const nid = planNext(), n = nid ? planInfo(nid) : null, st = streak(), d = dueCards().length, x = xpToday(), q = quranPct(), h = new Date().getHours(), dt = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-  const no = window.NO ? NO.daily() : '', v = !vDone() && vPick();
+  const no = window.NO ? NO.daily() : '', v = !vDone() && vPick(), sf = !sfDone() && sfPick();
   /* ce que fera « Commencer » : la même suite que sessNext */
-  const [t1, t2] = d ? [`Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''}`, 'Les mots que tu risques d’oublier'] : /data-no/.test(no) ? [no.replace(/<[^>]*>/g, ''), 'Environ 3 minutes'] : v ? ['Comprendre un verset', 'Ton verset du jour'] : n ? [esc(n.t), esc(n.s)] : ['Tout est fait', 'Tes révisions sont à jour'];
+  const [t1, t2] = d ? [`Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''}`, 'Les mots que tu risques d’oublier'] : /data-no/.test(no) ? [no.replace(/<[^>]*>/g, ''), 'Environ 3 minutes'] : sf ? ['Un verset, sans le français', 'Une minute, rien de nouveau à apprendre'] : v ? ['Comprendre un verset', 'Ton verset du jour'] : n ? [esc(n.t), esc(n.s)] : ['Tout est fait', 'Tes révisions sont à jour'];
   app.innerHTML = `<header class="top homeHead"><div class="in"><h1>${h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour'} Rony</h1><p>${dt[0].toUpperCase() + dt.slice(1)}</p>${CLO()}</div></header>
   <div class="pgg"><section class="rep"><span>${x ? 'Tu en es là' : 'À faire maintenant'}</span><b>${t1}</b><p>${t2}</p><button class="btn" data-a="session">${x ? 'Continuer' : 'Commencer'}</button></section>
-  <h2>Ta séance du jour</h2><section class="daily sea"><ol>${d ? `<li data-a="revgo">Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''} <span>${orig(dueCards()).map(o => o[0]).slice(0, 3).join(', ')}</span></li>` : '<li class="ok">Révisions à jour</li>'}${no}${vDone() ? '<li class="ok">Verset du jour</li>' : vPick() ? '<li data-a="vday">Comprendre un verset</li>' : ''}${n ? `<li data-go="${nid}">${esc(n.t)} <span>${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol></section></div>
+  <h2>Ta séance du jour</h2><section class="daily sea"><ol>${d ? `<li data-a="revgo">Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''} <span>${orig(dueCards()).map(o => o[0]).slice(0, 3).join(', ')}</span></li>` : '<li class="ok">Révisions à jour</li>'}${no}${sfDone() ? '<li class="ok">Un verset, sans le français</li>' : sf ? '<li data-a="sfday">Un verset, sans le français <span>Une minute, sans mot à apprendre</span></li>' : ''}${vDone() ? '<li class="ok">Verset du jour</li>' : vPick() ? '<li data-a="vday">Comprendre un verset</li>' : ''}${n ? `<li data-go="${nid}">${esc(n.t)} <span>${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol></section></div>
   <div class="pgd"><h2>Ta semaine</h2><p class="note exp">Tes prochaines leçons, prises dans Cours et Coran.</p>${planCard()}<button class="avl cmt" data-ox="aide">Comment tout s’organise <span>›</span></button>
   <h2 style="margin-top:calc(14px*var(--z))">Où tu en es</h2><a class="avc" href="#progres"><span>Points du jour <b>${x} sur ${GOAL}</b></span><span class="bar"><i style="width:${Math.min(100, x / GOAL * 100)}%"></i></span><span>Mots du Coran reconnus <b>${q.pct} %</b></span><span class="bar"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></span>${st ? `<span style="margin-bottom:12px">Jours de suite <b>${st}</b></span>` : ''}</a><a class="avl" href="#progres">Progrès et réglages <span>›</span></a></div>`;
 }
@@ -2223,7 +2233,7 @@ function renderReview() {
     app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Les mots de toutes tes leçons, ensemble.</p></div></header>
     <p class="note exp">Quand tu réussis une leçon, de Médine ou d’un autre cours, ses mots arrivent ici. Chacun revient juste avant l’oubli.</p>
     <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
-    ${V.session && total ? `<div class="done-box"><b style="font-size:calc(26px*var(--z))">Révisions faites</b>${due.length ? `Il en reste ${due.length} pour plus tard.` : 'Tout est à jour.'}</div><div class="row"><button class="btn" data-a="sessnext">▶ ${window.NO && NO.todo() ? 'Tes notions à revoir' : !vDone() && vPick() ? 'Ton verset du jour' : 'La suite de ta séance'}</button></div>` : ''}
+    ${V.session && total ? `<div class="done-box"><b style="font-size:calc(26px*var(--z))">Révisions faites</b>${due.length ? `Il en reste ${due.length} pour plus tard.` : 'Tout est à jour.'}</div><div class="row"><button class="btn" data-a="sessnext">▶ ${window.NO && NO.todo() ? 'Tes notions à revoir' : !sfDone() && sfPick() ? 'Un verset, sans le français' : !vDone() && vPick() ? 'Ton verset du jour' : 'La suite de ta séance'}</button></div>` : ''}
     <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? due.length ? `<b>Bravo</b>Il reste ${due.length} carte${due.length > 1 ? 's' : ''} pour aujourd’hui.` : '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b style="font-size:calc(24px*var(--z))">Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
     ${total ? `<h2 class="orh">Tes ${total} cartes viennent de</h2><div class="ori">${orig(Object.keys(S.cards)).map(([n, c]) => `<p><span>${n}</span><b>${c}</b></p>`).join('')}</div>` : ''}
     ${total ? `<div class="row">${due.length ? '<button class="btn ghost" data-a="more">Continuer les révisions</button>' : '<button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button>'}</div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
@@ -2276,11 +2286,26 @@ const orig = ks => { const n = {}; ks.forEach(k => { const o = oriOf(k).split(',
 const vDone = () => Object.values(S.vs || {}).some(v => v.d === today());
 const vPick = () => Object.values(S.cards).filter(c => c.box >= 1).length < 15 ? null : MEM.pick(wKnown, w => wLearn(w) && !wKnown(w), S.vs || {}, today());
 /* La séance : réviser, comprendre un verset, avancer d'une étape */
+/* Un verset, sans le français : un verset court de ses sourates (sinon un verset dont il connaît tous les mots), un par jour. S.sf = { 's:a': { d jour, t } } */
+const sfDone = () => Object.values(S.sf || {}).some(v => v.d === today());
+function sfPick() {
+  const F = S.sf || {}, my = S.my || {}, lim = addDays(-14), vj = !vDone() && vPick(), av = new Set([vj && vj.r, ...Object.keys(S.vs || {}).filter(r => S.vs[r].d === today())]), L = {}, out = [];
+  for (const r in QD.v || {}) L[r] = QD.v[r];
+  for (const s in QD.q) if (my[s]) QD.q[s].forEach((v, i) => { L[s + ':' + (i + 1)] = v; });
+  for (const r in L) {
+    const ws = L[r][0], z = F[r]; if (ws.length < 3 || ws.length > 10 || av.has(r) || (z && z.d > lim)) continue;
+    const m = !!my[r.split(':')[0]], k = ws.filter(wKnown).length / ws.length; if (!m && k < 1) continue;
+    if (!m && Object.values(S.cards).filter(c => c.box >= 1).length < 15) continue;
+    out.push({ r, m, k: Math.round(k * 5), t: z ? z.t || 0 : 0, n: ws.length });
+  }
+  return out.sort((a, b) => b.m - a.m || b.k - a.k || a.t - b.t || a.n - b.n)[0] || null;
+}
 let revDone = '';
 function sessNext(after) {
-  if (after === 'rev') revDone = today(); if (after === 'vs') after = revDone === today() ? 'rev' : '';
+  if (after === 'rev') revDone = today(); if (after === 'vs' || after === 'sf') after = revDone === today() ? 'rev' : '';
   if (after !== 'rev' && dueCards().length) { R = null; V.session = true; setHash('reviser'); return; }
   if (window.NO && NO.todo()) { if (V.view !== 'parcours' || V.lesson) setHash('parcours'); NO.open('sess'); return; }
+  if (!sfDone() && sfPick()) { if (V.view !== 'parcours' || V.lesson) setHash('parcours'); openSansFr(); return; }
   if (!vDone() && vPick()) { if (V.view !== 'parcours' || V.lesson) setHash('parcours'); openVerset(); return; }
   const id = planNext(); if (V.view !== 'parcours') setHash('parcours'); if (id) planGo(id, 'home'); else if (after !== 'rev') setHash('reviser');
 }
@@ -2381,7 +2406,7 @@ document.addEventListener('click', e => {
   const fvb = e.target.closest('[data-fv]'); if (fvb) { stopSura(); FV = { s: V.sura, on: +fvb.dataset.fv, b: -1 }; render(); scrollTo(0, 0); window.APPX && APPX.pages.haut(); return; }
   const fbb = e.target.closest('[data-fb]'); if (fbb) { const i = +fbb.dataset.fb; FV.b = FV.b === i ? -1 : i; render(); const el = document.querySelectorAll('.fplan li')[i]; el && el.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
   const qv = e.target.closest('[data-qv]'); if (qv) { const a = +qv.dataset.qv; playSura(a, FV.on && FV.s === V.sura ? a : 0); return; }
-  const vl = e.target.closest('.daily li[data-a]'); if (vl) { if (vl.dataset.a === 'vday') openVerset(); else { R = null; V.session = true; setHash('reviser'); } return; }
+  const vl = e.target.closest('.daily li[data-a]'); if (vl) { if (vl.dataset.a === 'vday') openVerset(); else if (vl.dataset.a === 'sfday') openSansFr(); else { R = null; V.session = true; setHash('reviser'); } return; }
   const dg = e.target.closest('[data-go]'); if (dg) { planGo(dg.dataset.go, 'home'); return; }
   if (e.target.closest('[data-a=session]')) { sessNext(); return; }
   if (e.target.closest('[data-a=vday]')) { openVerset(); return; }
@@ -2430,7 +2455,7 @@ const voisin = d => {
   const b = document.querySelector('#app header .back'); if (b) return d < 0 ? [() => b.click(), etat()] : null;
   const i = ongl(V) + d; return i > 3 || i < 0 ? null : [() => onglet(i), etat()];
 };
-window.APPX = { rang: () => ongl(V), voisin, ecoute: () => !!(rec || playSura.tok || (TK.s && TK.el && !TK.el.paused) || (curAudio && !curAudio.paused)), sonPret: () => { if (UI.snd) try { actSon(); elaPret(); } catch (e) {} }, itemMap, seqAll, xh: xHTML, arWords, markDay, fmtDays: n => inDays(n), inLesson: () => !!V.lesson, home: () => !V.lesson && !V.sec && V.view === 'parcours', wSens, sessNext, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && V.sec === 'themes') { const y = scrollY; render(); scrollTo(0, y); } else if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
+window.APPX = { rang: () => ongl(V), voisin, ecoute: () => !!(rec || playSura.tok || (TK.s && TK.el && !TK.el.paused) || (curAudio && !curAudio.paused)), sonPret: () => { if (UI.snd) try { actSon(); elaPret(); } catch (e) {} }, itemMap, seqAll, xh: xHTML, arWords, markDay, fmtDays: n => inDays(n), inLesson: () => !!V.lesson, home: () => !V.lesson && !V.sec && V.view === 'parcours', wSens, sessNext, sfPick, sfDone, vDone, vPick, wKnown, wLearn, VOCALL, rerender: () => render(), sparkle, scoreRing, mergePlan, RY, getPlan, planOk, planNext, planInfo, planGo, planClose, planRhythm, planMark, addDays, refresh: () => { if (!V.lesson && V.sec === 'themes') { const y = scrollY; render(); scrollTo(0, y); } else if (!V.lesson && !V.sec && V.view === 'parcours') render(); }, wqm, lemSt, qvs, loadSura, SX, tk: { on: !onClaude, load: tkLoad, url: TKU, ready: tkReady, blob: TK.blob }, closeQ, QD, C, AUD, nextInSec, lessonById, esc, I, shuffle, nrm, lookup, sfx, today, addXP, save, confetti, playFiles, audf, speak, toast, get S() { return S; }, get ctts() { return ctts; }, get curAudio() { return curAudio; } };
 }
 </script>
 <script src="extras.js"></script>
