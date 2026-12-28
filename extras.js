@@ -38,7 +38,7 @@
 
   /* ---- Comprendre à l'oreille : un verset récité, texte caché, on cherche le sens puis on vérifie ---- */
   const EA = new Audio(), ER = { q: [], i: 0, show: 0, ok: 0, again: new Set(), tok: null, first: 0 }, EDAYS = [1, 3, 7, 16, 35, 80]; EA.preload = 'auto';
-  const earD = n => X.addDays(today(), n), kn = ws => ws.filter(w => lemSt(w[2], w[0]) === 'k-known').length / ws.length;
+  const earD = n => X.addDays(n), earDue = c => /^\d/.test(c.due) ? c.due : window.MEM.plus(today(new Date(c.t || 0)), c.b ? EDAYS[c.b - 1] : 1), kn = ws => ws.filter(w => lemSt(w[2], w[0]) === 'k-known').length / ws.length;
   const earBtn = st => { const b = document.querySelector('#ovl .earp'); if (b) { b.classList.toggle('on', !!st); b.setAttribute('aria-label', st ? 'Arrêter' : 'Réécouter'); } const l = document.getElementById('earl'); if (l) l.textContent = st === 2 ? 'Chargement…' : ''; };
   window.earStop = () => { const on = !!ER.tok; ER.tok = null; clearInterval(ER.h); EA.pause(); if (on && X.curAudio) X.curAudio.pause(); document.querySelectorAll('#ovl .qw.play').forEach(x => x.classList.remove('play')); earBtn(0); };
   async function earWords(s, a, tok) { const ws = qvs(s, a)[0]; earBtn(1); for (let i = 0; i < ws.length; i++) { if (ER.tok !== tok) return; try { await playFiles([audf(s, a, i + 1)]); } catch (e) { if (ER.tok === tok) await speak(ws[i][0]); } } if (ER.tok === tok) earStop(); }
@@ -56,7 +56,7 @@
   const earMine = () => Object.keys(X.S.my || {}).map(Number).filter(s => QD.names[s]);
   /* D'abord les versets à revoir, puis ceux de ses sourates (les mieux connus en premier), puis des versets dont il connaît tous les mots */
   function earPick(n = 8) {
-    const E = X.S.ear || {}, my = earMine(), t = today(), due = Object.keys(E).filter(r => E[r].due <= t).sort((a, b) => E[a].due < E[b].due ? -1 : 1).map(r => r.split(':').map(Number)).filter(([s, a]) => { try { return !!qvs(s, a); } catch (e) { return false; } }).slice(0, n);
+    const E = X.S.ear || {}, my = earMine(), t = today(), due = Object.keys(E).filter(r => earDue(E[r]) <= t).sort((a, b) => earDue(E[a]) < earDue(E[b]) ? -1 : 1).map(r => r.split(':').map(Number)).filter(([s, a]) => { try { return !!qvs(s, a); } catch (e) { return false; } }).slice(0, n);
     const mine = []; my.forEach(s => { for (let a = 1; a <= QD.nb[s]; a++) { if (E[s + ':' + a]) continue; let v; try { v = qvs(s, a); } catch (e) {} if (v && v[0].length > 1 && v[0].length <= 18) mine.push([s, a, Math.round(kn(v[0]) * 5) + Math.random() * .9]); } });
     const out = due.concat(mine.sort((a, b) => b[2] - a[2]).slice(0, n - due.length)); if (out.length < n) { const o = []; for (const r in QD.v || {}) { const s = +r.split(':')[0], w = QD.v[r][0]; if (my.includes(s) || E[r] || w.length < 3 || w.length > 9 || kn(w) < 1) continue; o.push(r.split(':').map(Number)); } out.push(...shuffle(o).slice(0, n - out.length)); }
     return shuffle(out.map(x => x.slice(0, 2)));
@@ -237,6 +237,23 @@
     addXP(5); save(); sfx(g ? 'goal' : 'ok'); vsRender(); if (g === 2) sparkle(document.querySelector('#ovl .mushaf')); const b = document.querySelector('#ovl [data-x=vsgo]'); if (b) b.scrollIntoView({ block: 'end', behavior: 'smooth' });
   }
 
+  /* ---- Un verset, sans le français : on écoute, on cherche l'idée, le français reste caché derrière un appui ---- */
+  const SF = { r: null, fin: 0 };
+  function sfOpen() {
+    const p = X.sfPick(); if (!p) return toast('Coche une sourate que tu connais dans Coran : tes versets viendront de là.');
+    TH.t = null; SF.r = p.r; SF.fin = 0; ER.show = 0; ER.q = [p.r.split(':').map(Number)]; ER.i = 0; sfRender();
+    if (window.TURKI || !X.tk.on) return earPlay();
+    X.tk.load().catch(() => {}).then(() => { if (SF.r === p.r && document.querySelector('#ovl.sfr')) earPlay(); });
+  }
+  function sfRender() {
+    const [ws, tr] = vt(SF.r), son = `<button class="earp sfs" data-x="earp" aria-label="Réécouter">${I.spk}<span class="a">Réécouter</span><span class="b">Arrêter</span></button><p class="note" id="earl"></p>`, ar = `<p class="sfa" lang="ar">${ws.map(w => wqm(w[0])).join(' ')}</p>`;
+    ov('sfr', head('Un verset, sans le français', 'Sourate ' + ref(SF.r)) + (SF.fin ? `<div class="ovb sfb"><p class="note">Était-ce bien ton idée ?</p>${ar}<p class="sft">${esc(tr)}</p><p class="note">Termine en l’écoutant une dernière fois.</p>${son}<div class="sfz"><button class="btn" data-x="sfgo">▶ La suite de ta séance</button><p class="note">Traduction : Muhammad Hamidullah.</p></div></div>`
+      : `<div class="ovb sfb">${son}${ar}<p class="qq">De quoi ça parle ?</p><p class="note">Une idée ou une image suffit.</p><button class="sff" data-x="sffr" aria-expanded="false">Toucher pour voir le français</button><div class="sfz"><button class="btn" data-x="sfok">J’ai l’idée</button></div></div>`));
+  }
+  function sfFr(b) { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); b.innerHTML = o ? `<span>${esc(vt(SF.r)[1])}<small>Toucher pour le cacher</small></span>` : 'Toucher pour voir le français'; }
+  function sfEnd() { earStop(); SF.fin = 1; const S = X.S; S.sf = S.sf || {}; if (!X.sfDone()) addXP(5); S.sf[SF.r] = { d: today(), t: Date.now() }; save(); sfx('ok'); sfRender(); }
+  window.openSansFr = sfOpen;
+
   /* ---- Mots déjà connus : un test rapide, les mots reconnus ne sont plus à apprendre ---- */
   const TT = { l: [], i: 0, ok: 0, a: null, op: [], bad: 0 };
   function ttStart() { TH.t = null; TT.l = VOCALL.filter(it => !X.S.cards[it.ar] && !(TT.no || {})[it.ar]).sort((a, b) => a.rank - b.rank).slice(0, 20); TT.i = TT.ok = TT.bad = 0; TT.a = null; TT.no = TT.no || {}; if (!TT.l.length) { toast('Tu as déjà vu tous ces mots.'); return closeOv(); } ttNew(); ttRender(); }
@@ -336,6 +353,9 @@
     if (a === 'vsshow') { VS.show = 1; return vsRender(); }
     if (a === 'vsg') return vsGrade(j);
     if (a === 'vsnew') { stopRead(); return vsOpen(); }
+    if (a === 'sffr') return sfFr(x);
+    if (a === 'sfok') return sfEnd();
+    if (a === 'sfgo') { closeOv(); return sessNext('sf'); }
     if (a === 'vsgo') { closeOv(); return sessNext('vs'); }
     if (a === 'tta') return ttAnswer(j);
     if (a === 'ttn') { TT.i++; ttNew(); return ttRender(); }
