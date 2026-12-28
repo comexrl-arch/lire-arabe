@@ -262,12 +262,21 @@
     const left = X.C.filter(c => /^(medine|voc|grammaire)/.test(c.id)).flatMap(c => c.lessons).filter(l => !X.S.lessons[l.id]?.done).length + TL.filter(t => !X.S.lessons[t.id]?.done).length;
     const wk = Math.ceil(left / Object.values(RY[P.r][1]).reduce((a, b) => a + b, 0));
     ov('themes', head('🗓️ Semaine ' + P.n, nx ? `${dn} sur ${all} étapes` : 'Programme terminé') + `<div class="ovb">
-      ${nx ? `<p class="note">Suis l’ordre, à ton rythme. Le bilan s’ouvre quand toutes les étapes sont faites, puis la semaine suivante se prépare selon tes résultats.</p>
+      ${nx ? `<p class="note">Ces leçons sont prises dans Cours et Coran. Si tu en réussis une là-bas, elle est cochée ici aussi. Le bilan s’ouvre quand toutes les étapes sont faites, puis la semaine suivante se prépare selon tes résultats.</p>
       <div class="wks">${P.ids.concat('bilan').map(id => { const i = planInfo(id), ok = id !== 'bilan' && planOk(id); return `<button data-x="pgo" data-id="${id}" class="sec-${i.sec} ${ok ? 'ok' : id === nx ? 'cur' : id === 'bilan' ? 'lock' : ''}"><span class="e">${ok ? '✓' : i.em}</span><span><b>${esc(i.t)}</b><small>${esc(i.s)}</small></span></button>`; }).join('')}</div>
       <button class="btn" data-x="pnext" style="width:100%;margin-bottom:22px">▶ ${nx === 'bilan' ? 'Faire le bilan' : 'Continuer'}</button>
       <h3>Ton rythme</h3><div class="ryt">${RY.map(([n], j) => `<button data-x="pry" data-j="${j}" class="${j === P.r ? 'on' : ''}">${n}</button>`).join('')}</div>
       <p class="note">${Object.values(RY[P.r][1]).reduce((a, b) => a + b, 0)} étapes par semaine. Il te reste environ ${wk} semaine${wk > 1 ? 's' : ''} pour tout parcourir. L’appli ajuste ce rythme après chaque bilan ; tu peux le changer ici.</p>` : '<p>Tu as réussi toutes les étapes. Garde tes mots vivants avec les révisions.</p>'}
       ${P.h?.length ? `<h3>Tes semaines</h3><div class="fcard">${P.h.slice(-8).reverse().map(h => `<p style="margin:4px 0">Semaine ${h.n} : bilan ${h.p} %, ${h.c} étapes en ${h.j} jour${h.j > 1 ? 's' : ''}</p>`).join('')}</div>` : ''}</div>`);
+  }
+  /* Comment tout s'organise : trois idées, chacune mène à son écran */
+  function aideView() {
+    const st = (n, t, p, a, b) => `<section class="aid"><i>${n}</i><div><b>${t}</b><p>${p}</p><button class="btn ghost" ${a}>${b}</button></div></section>`;
+    ov('themes', head('Comment tout s’organise', '') + `<div class="ovb"><p class="aid0">Chaque jour, touche « Commencer » sur la page Aujourd’hui : tout s’enchaîne dans le bon ordre. Voici ce qu’il y a derrière.</p>
+      ${st(1, 'Cours : toutes tes leçons', 'La méthode de Médine d’un côté. De l’autre, les mots du Coran, la grammaire et l’écriture. Tu les ouvres quand tu veux.', 'data-x="aig" data-j="2"', 'Voir mes cours')}
+      ${st(2, 'Semaine : les prochaines leçons', 'L’appli en choisit quelques-unes dans tes cours, avec un thème du Coran. Ce sont les mêmes leçons, rien n’est en double. Le bilan de fin de semaine vérifie ce que tu as vu.', 'data-x="aip"', 'Voir ma semaine')}
+      ${st(3, 'Réviser : tous tes mots ensemble', 'Chaque leçon réussie y dépose ses mots, ceux de Médine comme les autres. Il n’y a qu’un seul endroit pour réviser.', 'data-x="aig" data-j="3"', 'Réviser')}
+</div>`);
   }
   const short = f => f.split(/[;(]/)[0].trim() || f;
   function bilan() {
@@ -311,11 +320,13 @@
 
   document.addEventListener('click', e => {
     const wk = e.target.closest('[data-wk]'); if (wk) { e.preventDefault(); e.stopPropagation(); planGo(wk.dataset.wk); return; }
-    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ ear: openEar, test: ttStart, verset: vsOpen, defi: openDefi, subtil: openSubtil, hf: openHF, plan: planView, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
+    const o = e.target.closest('[data-ox]'); if (o) { e.preventDefault(); e.stopPropagation(); ({ ear: openEar, test: ttStart, verset: vsOpen, defi: openDefi, subtil: openSubtil, hf: openHF, plan: planView, aide: aideView, themes: () => thList('t'), recits: () => thList('p') })[o.dataset.ox](); return; }
     const x = e.target.closest('#ovl [data-x]'); if (!x) return;
     e.preventDefault(); e.stopPropagation(); const a = x.dataset.x, j = +x.dataset.j;
     if (a === 'close') return closeOv();
     if (a === 'back') return ovBack();
+    if (a === 'aig') return document.querySelector(`#ong [data-ong="${j}"]`).click();
+    if (a === 'aip') return planView();
     if (a === 'earmy') { const S = X.S; S.my = S.my || {}; if (S.my[j]) { delete S.my[j]; (S.myx = S.myx || {})[j] = Date.now(); } else S.my[j] = Date.now(); x.setAttribute('aria-pressed', !!S.my[j]); sfx('tap'); return save(); }
     if (a === 'eargo') { if (!earMine().length) return toast('Choisis au moins une sourate.'); return earStart(); }
     if (a === 'earset') return earChoose();

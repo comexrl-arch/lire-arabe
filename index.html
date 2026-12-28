@@ -530,6 +530,12 @@ nav.tabs{display:none!important}
 .fqr{display:block;width:100%;text-align:start;border:1px solid var(--fl);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card);font-size:calc(16.5px*var(--z));line-height:1.4;color:var(--ink)}.fqr>span:first-child{display:block;font-weight:600}.fqr .frp{display:block;position:relative;margin-top:6px;padding-top:6px;border-top:1px dashed var(--fl)}.fqr:not(.vu) .frp>span{visibility:hidden}.fqr:not(.vu) .frp::after{content:"Voir la réponse";position:absolute;left:0;top:8px;color:var(--fo);font-weight:600}
 .fn{line-height:1.7!important}.fqr .ar-i,.fk .ar-i{font-weight:400}
 .bsm button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* d'où viennent la semaine et les cartes */
+.exp{margin:0 0 calc(10px*var(--z));line-height:1.4}button.avl{width:100%;font:inherit;font-weight:600;color:var(--sc);background:none;border:0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);padding:0;text-align:start}
+.ori{margin:0 0 16px}.ori p{display:flex;justify-content:space-between;margin:0;padding:9px 2px;border-bottom:1px solid var(--ln);font-size:calc(16px*var(--z))}.ovu{margin:8px 0}
+.aid{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--ln);break-inside:avoid}.aid>i{flex:none;width:calc(34px*var(--z));height:calc(34px*var(--z));border:2px solid var(--gold2);border-radius:50%;display:grid;place-items:center;font:600 calc(16px*var(--z))/1 Rubik,system-ui,sans-serif;color:var(--ink)}.aid b{font:700 calc(18px*var(--z))/1.3 var(--serif);color:var(--ink)}.aid p{margin:4px 0 10px;font-size:calc(16px*var(--z));line-height:1.45}
+.aid0{margin:0;font-size:calc(16px*var(--z));line-height:1.45}#app .orh{margin-top:18px}
 </style>
 </head>
 <body>
@@ -1178,7 +1184,7 @@ function planInfo(id) {
   if (id === 'bilan') return { em: '🏁', t: 'Bilan de la semaine', s: 'Un test sur ce que tu as vu', sec: 'coran' };
   const th = themeById(id); if (th) return { em: th.em, t: th.t, s: th.k === 't' ? 'Grand thème' : 'Récit d’un prophète', sec: 'coran' };
   const l = lessonById(id) || (/^su-/.test(id) ? suraLesson(+id.slice(3)) : null); if (!l) return { em: '•', t: id, s: '', sec: 'coran' };
-  const sc = secOf(l.course); return { em: sc.em, t: l.title, s: /^su-/.test(id) ? 'Une sourate que tu récites' : sc.name, sec: sc.id };
+  const sc = secOf(l.course); return { em: sc.em, t: l.title, s: /^su-/.test(id) ? 'Une sourate que tu récites' : crs(l), sec: sc.id };
 }
 /* Fin de semaine : garde le score, adapte le rythme, prépare la suite */
 function planClose(p) {
@@ -1247,7 +1253,7 @@ function render() {
 const SECS = [
   { id: 'coran', em: '🌙', bg: 'ق', name: 'Lire le Coran', ds: 'Sourates, grands thèmes et récits des prophètes', test: c => c === 'sourates', tab: () => '' },
   { id: 'medine', short: 'Médine', em: '📖', bg: 'م', name: 'Méthode de Médine', ds: 'Le livre, leçon par leçon, avec images', test: c => c.startsWith('medine'), tab: i => 'Tome ' + (i + 1) },
-  { id: 'vocab', short: 'Vocabulaire', em: '🗂️', bg: 'ك', name: 'Vocabulaire du Coran', ds: 'Les 300 mots les plus fréquents, en 3 niveaux', test: c => c.startsWith('voc'), tab: i => 'Niveau ' + (i + 1) },
+  { id: 'vocab', short: 'Vocabulaire', em: '🗂️', bg: 'ك', name: 'Mots du Coran', ds: 'Les 300 mots les plus fréquents, en 3 niveaux', test: c => c.startsWith('voc'), tab: i => 'Niveau ' + (i + 1) },
   { id: 'gram', short: 'Grammaire', em: '🧩', bg: 'ن', name: 'Grammaire du Coran', ds: 'Les structures de chaque verset', test: c => c === 'grammaire', tab: () => '' },
   { id: 'ecrit', short: 'Écriture', em: '✍️', bg: 'ق', name: 'Cahier d’écriture', ds: 'Écris au doigt ou au stylet, l’appli corrige', test: c => c === 'ecriture', tab: () => '' },
   { id: 'bases', short: 'Bases', em: '✏️', bg: 'ب', name: 'Révision des bases', ds: 'Alphabet, voyelles, premières sourates', test: c => c === 'bases', tab: () => '' }
@@ -1264,19 +1270,19 @@ function renderHome() {
   const [t1, t2] = d ? [`Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''}`, 'Les mots que tu risques d’oublier'] : /data-no/.test(no) ? [no.replace(/<[^>]*>/g, ''), 'Environ 3 minutes'] : v ? ['Comprendre un verset', 'Ton verset du jour'] : n ? [esc(n.t), esc(n.s)] : ['Tout est fait', 'Tes révisions sont à jour'];
   app.innerHTML = `<header class="top homeHead"><div class="in"><h1>${h < 5 || h >= 18 ? 'Bonsoir' : 'Bonjour'} Rony</h1><p>${dt[0].toUpperCase() + dt.slice(1)}</p>${CLO()}</div></header>
   <div class="pgg"><section class="rep"><span>${x ? 'Tu en es là' : 'À faire maintenant'}</span><b>${t1}</b><p>${t2}</p><button class="btn" data-a="session">${x ? 'Continuer' : 'Commencer'}</button></section>
-  <h2>Ta séance</h2><section class="daily sea"><ol>${d ? `<li data-a="revgo">Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''}</li>` : '<li class="ok">Révisions à jour</li>'}${no}${vDone() ? '<li class="ok">Verset du jour</li>' : vPick() ? '<li data-a="vday">Comprendre un verset</li>' : ''}${n ? `<li data-go="${nid}">${esc(n.t)} <span>${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol></section></div>
-  <div class="pgd"><h2>Ton programme</h2>${planCard()}
-  <h2>Où tu en es</h2><a class="avc" href="#progres"><span>Points du jour <b>${x} sur ${GOAL}</b></span><span class="bar"><i style="width:${Math.min(100, x / GOAL * 100)}%"></i></span><span>Mots du Coran reconnus <b>${q.pct} %</b></span><span class="bar"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></span>${st ? `<span style="margin-bottom:12px">Jours de suite <b>${st}</b></span>` : ''}</a><a class="avl" href="#progres">Progrès et réglages <span>›</span></a></div>`;
+  <h2>Ta séance du jour</h2><section class="daily sea"><ol>${d ? `<li data-a="revgo">Réviser ${Math.min(d, 25)} carte${d > 1 ? 's' : ''} <span>${orig(dueCards()).map(o => o[0]).slice(0, 3).join(', ')}</span></li>` : '<li class="ok">Révisions à jour</li>'}${no}${vDone() ? '<li class="ok">Verset du jour</li>' : vPick() ? '<li data-a="vday">Comprendre un verset</li>' : ''}${n ? `<li data-go="${nid}">${esc(n.t)} <span>${esc(n.s)}</span></li>` : '<li class="ok">Toutes les leçons sont réussies</li>'}</ol></section></div>
+  <div class="pgd"><h2>Ta semaine</h2><p class="note exp">Tes prochaines leçons, prises dans Cours et Coran.</p>${planCard()}<button class="avl cmt" data-ox="aide">Comment tout s’organise <span>›</span></button>
+  <h2 style="margin-top:calc(14px*var(--z))">Où tu en es</h2><a class="avc" href="#progres"><span>Points du jour <b>${x} sur ${GOAL}</b></span><span class="bar"><i style="width:${Math.min(100, x / GOAL * 100)}%"></i></span><span>Mots du Coran reconnus <b>${q.pct} %</b></span><span class="bar"><i style="width:${q.max ? q.pct / q.max * 100 : 0}%"></i></span>${st ? `<span style="margin-bottom:12px">Jours de suite <b>${st}</b></span>` : ''}</a><a class="avl" href="#progres">Progrès et réglages <span>›</span></a></div>`;
 }
 /* Mes cours : les parcours rangés comme dans un sommaire */
-function renderCours() { const m = secLessons(SECS[1]).filter(mdDone).length; app.innerHTML = `<header class="top"><div class="in"><h1>Mes cours</h1><p>${m} leçon${m > 1 ? 's' : ''} de Médine réussie${m > 1 ? 's' : ''}</p></div></header><div>${sommaireCarnet([1])}</div><div class="pgd">${sommaireCarnet([2])}</div>`; }
+function renderCours() { const m = secLessons(SECS[1]).filter(mdDone).length; app.innerHTML = `<header class="top"><div class="in"><h1>Mes cours</h1><p>${m} leçon${m > 1 ? 's' : ''} de Médine réussie${m > 1 ? 's' : ''}</p></div></header><div><p class="note exp">Toutes tes leçons, à prendre dans l’ordre que tu veux. Ta semaine puise ici : une leçon réussie compte aux deux endroits.</p>${sommaireCarnet([1])}</div><div class="pgd">${sommaireCarnet([2])}</div>`; }
 /* Les livres de la bibliothèque : [partie, tome, titre, sous-titre, arabe de la couverture, couleur] */
 const BKS = {
   coran: ['coran', null, 'Le Coran', '114 sourates', 'القرآن', '#1c5c50'], themes: ['themes', null, 'Thèmes', 'et prophètes', 'المواضيع', '#1d3a6b'],
   m1: ['medine', 0, 'Tome 1', 'Les bases', '١', '#2f7d4a'], m2: ['medine', 1, 'Tome 2', 'Les verbes', '٢', '#1f4d7a'], m3: ['medine', 2, 'Tome 3', 'La phrase', '٣', '#8a5a0c'], m4: ['medine', 3, 'Tome 4', 'Les nuances', '٤', '#7d2231'],
   vocab: ['vocab', null, 'Mots', 'du Coran', 'الكلمات', '#a86a12'], gram: ['gram', null, 'Grammaire', 'du Coran', 'النحو', '#6a3aa8'], ecrit: ['ecrit', null, 'Écriture', 'au doigt', 'الكتابة', '#9c2f2b'], bases: ['bases', null, 'Bases', 'à revoir', 'الأساس', '#3f7d2a']
 };
-const RAYONS = [['Lire le Coran', ['coran', 'themes'], '1.75fr 1fr'], ['Méthode de Médine', ['m1', 'm2', 'm3', 'm4']], ['Apprendre', ['vocab', 'gram', 'ecrit', 'bases']]];
+const RAYONS = [['Lire le Coran', ['coran', 'themes'], '1.75fr 1fr'], ['Méthode de Médine', ['m1', 'm2', 'm3', 'm4']], ['Mots, grammaire et écriture', ['vocab', 'gram', 'ecrit', 'bases']]];
 const bkOf = v => v.sec === 'medine' ? 'm' + (v.sub + 1) : v.sec;
 const bkLes = k => k === 'coran' ? [] : k === 'themes' ? window.THEMES || [] : BKS[k][0] === 'medine' ? secCourses(SECS[1])[BKS[k][1]].lessons : secLessons(SECS.find(q => q.id === k));
 const cover = k => `<span class="cv cv-${k}" style="--c:${BKS[k][5]}"><span lang="ar">${BKS[k][4]}</span></span>`;
@@ -2169,10 +2175,12 @@ function renderReview() {
   const k = R.list[R.i];
   if (!k) {
     const total = Object.keys(S.cards).length;
-    app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Chaque carte revient juste avant l’oubli.</p></div></header>
+    app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>Les mots de toutes tes leçons, ensemble.</p></div></header>
+    <p class="note exp">Quand tu réussis une leçon, de Médine ou d’un autre cours, ses mots arrivent ici. Chacun revient juste avant l’oubli.</p>
     <div class="xtra" style="grid-template-columns:1fr"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls : l’arabe, puis le français. Pour la voiture ou la marche.</span></button></div>
     ${V.session && total ? `<div class="done-box"><b style="font-size:calc(26px*var(--z))">Révisions faites</b>${due.length ? `Il en reste ${due.length} pour plus tard.` : 'Tout est à jour.'}</div><div class="row"><button class="btn" data-a="sessnext">▶ ${window.NO && NO.todo() ? 'Tes notions à revoir' : !vDone() && vPick() ? 'Ton verset du jour' : 'La suite de ta séance'}</button></div>` : ''}
     <div class="done-box ${V.session && total ? 'hide' : ''}">${total ? due.length ? `<b>Bravo</b>Il reste ${due.length} carte${due.length > 1 ? 's' : ''} pour aujourd’hui.` : '<b>Terminé</b>Rien d’autre à réviser aujourd’hui. Reviens demain.' : '<b style="font-size:calc(24px*var(--z))">Pas encore de cartes</b>Réussis le quiz d’une leçon : ses lettres et ses mots arrivent ici.'}</div>
+    ${total ? `<h2 class="orh">Tes ${total} cartes viennent de</h2><div class="ori">${orig(Object.keys(S.cards)).map(([n, c]) => `<p><span>${n}</span><b>${c}</b></p>`).join('')}</div>` : ''}
     ${total ? `<div class="row">${due.length ? '<button class="btn ghost" data-a="more">Continuer les révisions</button>' : '<button class="btn ghost" data-a="extra">Réviser quand même 10 cartes</button>'}</div>` : `<div class="row"><a class="btn" href="#parcours">Aller aux leçons</a></div>`}`;
     app.onclick = e => { if (e.target.closest('[data-a=sessnext]')) { sessNext('rev'); return; } if (e.target.closest('[data-a=more]')) { R = null; render(); return; } if (e.target.closest('[data-a=extra]')) { R = { day: today(), list: shuffle(Object.keys(S.cards)).slice(0, 10), i: 0, show: false }; render(); } };
     return;
@@ -2186,7 +2194,7 @@ function renderReview() {
     sens: `<p class="note">Comment le dit-on en arabe ?</p><b class="rfr">${esc(it.fr)}</b>` }[md];
   const g = [1, 2, 3].map(r => MEM.wait(c0, r, today())), seen = c0.l === today() && c0.s;
   app.innerHTML = `<header class="top"><div class="in"><h1>Réviser</h1><p>${left} carte${left > 1 ? 's' : ''} restante${left > 1 ? 's' : ''}</p></div></header>
-  <div class="card">${R.show ? `${word}<div class="ans"><b>${esc(it.fr || it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.tr)}</span>` : ''}</div>${cx ? `<div class="rcx"><p class="rvs" lang="ar">${vs(1).ar}</p><p>${esc(vs().tr)}</p><small>${esc((QD.names[cx.r.split(':')[0]] || ['Sourate ' + cx.r.split(':')[0]])[0])}, verset ${cx.r.split(':')[1]}</small></div>` : ''}<button class="btn ghost" data-a="spk">${I.spk} Écouter</button>` : ask}</div>
+  <div class="card">${R.show ? `${word}<div class="ans"><b>${esc(it.fr || it.tr)}</b>${it.fr ? `<br><span class="note">${esc(it.tr)}</span>` : ''}</div>${cx ? `<div class="rcx"><p class="rvs" lang="ar">${vs(1).ar}</p><p>${esc(vs().tr)}</p><small>${esc((QD.names[cx.r.split(':')[0]] || ['Sourate ' + cx.r.split(':')[0]])[0])}, verset ${cx.r.split(':')[1]}</small></div>` : ''}<p class="note ovu">Vu dans : ${oriOf(k)}</p><button class="btn ghost" data-a="spk">${I.spk} Écouter</button>` : ask}</div>
   ${R.show ? `<div class="grades"><button class="btn red" data-g="1">Oublié<small>${seen ? 'encore' : 'je le remontre'}</small></button><button class="btn ghost" data-g="2">Difficile<small>${seen ? 'demain' : inDays(g[1])}</small></button><button class="btn" data-g="3">Je savais<small>${seen ? 'demain' : inDays(g[2])}</small></button></div>`
     : `<div class="grades one"><button class="btn" data-a="show">Voir la réponse</button></div>`}
   ${R.show ? '' : `<div class="xtra" style="grid-template-columns:1fr;margin-top:18px"><button class="x2" data-ox="hf"><b>🎧 Écoute mains libres</b><span>Tes mots défilent seuls, pour la voiture ou la marche.</span></button></div>`}`;
@@ -2213,6 +2221,12 @@ function revMode(k, it, c) {
   const m = MEM.where(k).length ? ['verset', 'sens', 'verset', 'oreille'] : ['sens', 'mot', 'oreille', 'mot'], x = m[n % 4];
   return x === 'oreille' && !AUD[it.ar] ? 'mot' : x;
 }
+/* D'où vient une carte : le cours réussi qui contient ce mot (Médine d'abord), sinon un verset ou le test des mots connus */
+const crs = l => { const m = /^medine(\d)/.exec(l.course); return m ? 'Médine, tome ' + m[1] : l.course === 'sourates' || /^su-/.test(l.id) ? 'Coran' : l.course === 'bases' ? 'Bases' : /^voc/.test(l.course) ? 'Mots du Coran' : (BKS[secOf(l.course).id] || [])[2] || secOf(l.course).name; };
+let ORI = null;
+const oriAll = k => { if (!ORI) { ORI = {}; allLessons.forEach(l => l.items.forEach(it => { (ORI[it.ar] = ORI[it.ar] || []).push(l); })); } return (ORI[k] || []).filter(l => S.lessons[l.id]?.done); };
+const oriOf = k => { const a = oriAll(k), l = a.find(x => /^medine/.test(x.course)) || a[0]; return l ? crs(l) : 'Mots du Coran'; };
+const orig = ks => { const n = {}; ks.forEach(k => { const o = oriOf(k).split(',')[0]; n[o] = (n[o] || 0) + 1; }); return Object.entries(n).sort((a, b) => b[1] - a[1]); };
 /* Verset du jour à comprendre */
 const vDone = () => Object.values(S.vs || {}).some(v => v.d === today());
 const vPick = () => Object.values(S.cards).filter(c => c.box >= 1).length < 15 ? null : MEM.pick(wKnown, w => wLearn(w) && !wKnown(w), S.vs || {}, today());
