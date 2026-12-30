@@ -4,7 +4,7 @@
   const ov0 = (cls, html) => { const o = document.getElementById('ovl'); if (o) o.remove(); const d = document.createElement('div'); d.id = 'ovl'; d.className = 'ovl ' + cls; if (o) d.style.animation = 'none'; d.innerHTML = html; document.body.appendChild(d); document.body.classList.add('ovl-open'); d.scrollTop = 0; return d; };
   /* un écran qui s'ouvre par-dessus est une nouvelle feuille : elle se tourne ; le même écran redessiné ne bouge pas */
   const ov = (cls, html) => { const o = document.getElementById('ovl'), t = (html.match(/<b>(.*?)<\/b>/) || [])[1]; let d; const f = () => { d = ov0(cls, html); d.dataset.t = t; }; o && (o.dataset.t === t) || !window.turnScreen ? f() : turnScreen(1, f); return d; };
-  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); earStop(); if (d) if (d.classList.contains('ear')) { const y = scrollY; X.rerender(); scrollTo(0, y); } else d.classList.contains('test') ? X.rerender() : X.refresh(); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
+  window.closeOv = () => { closeQ(); TH.tok = null; const d = document.getElementById('ovl'); if (d) d.remove(); document.body.classList.remove('ovl-open'); earStop(); if (d) if (d.matches('.ear,.mem')) { const y = scrollY; X.rerender(); scrollTo(0, y); } else d.classList.contains('test') ? X.rerender() : X.refresh(); HF.on = false; try { speechSynthesis.cancel(); } catch (e) {} if (X.curAudio) { X.curAudio.pause(); } try { HA.pause(); } catch (e) {} };
   const head = (t, sub) => `<header class="ovh"><button class="ovx" data-x="back" aria-label="Retour">${I.back}</button><div><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</div></header>`;
   X.ov = ov; X.head = head;
   const dayNum = () => Math.floor(Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440);
@@ -40,7 +40,7 @@
   const EA = new Audio(), ER = { q: [], i: 0, show: 0, ok: 0, again: new Set(), tok: null, first: 0 }, EDAYS = [1, 3, 7, 16, 35, 80]; EA.preload = 'auto';
   const earD = n => X.addDays(n), earDue = c => /^\d/.test(c.due) ? c.due : window.MEM.plus(today(new Date(c.t || 0)), c.b ? EDAYS[c.b - 1] : 1), kn = ws => ws.filter(w => lemSt(w[2], w[0]) === 'k-known').length / ws.length;
   const earBtn = st => { const b = document.querySelector('#ovl .earp'); if (b) { b.classList.toggle('on', !!st); b.setAttribute('aria-label', st ? 'Arrêter' : 'Réécouter'); } const l = document.getElementById('earl'); if (l) l.textContent = st === 2 ? 'Chargement…' : ''; };
-  window.earStop = () => { const on = !!ER.tok; ER.tok = null; clearInterval(ER.h); EA.pause(); if (on && X.curAudio) X.curAudio.pause(); document.querySelectorAll('#ovl .qw.play').forEach(x => x.classList.remove('play')); earBtn(0); };
+  window.earStop = () => { if (window.mmStop) mmStop(); const on = !!ER.tok; ER.tok = null; clearInterval(ER.h); EA.pause(); if (on && X.curAudio) X.curAudio.pause(); document.querySelectorAll('#ovl .qw.play').forEach(x => x.classList.remove('play')); earBtn(0); };
   async function earWords(s, a, tok) { const ws = qvs(s, a)[0]; earBtn(1); for (let i = 0; i < ws.length; i++) { if (ER.tok !== tok) return; try { await playFiles([audf(s, a, i + 1)]); } catch (e) { if (ER.tok === tok) await speak(ws[i][0]); } } if (ER.tok === tok) earStop(); }
   function earPlay() {
     earStop(); if (X.curAudio) X.curAudio.pause(); const [s, a] = ER.q[ER.i], tok = ER.tok = {}, T = window.TURKI && TURKI[s];
@@ -254,6 +254,99 @@
   function sfEnd() { earStop(); SF.fin = 1; const S = X.S; S.sf = S.sf || {}; if (!X.sfDone()) addXP(5); S.sf[SF.r] = { d: today(), t: Date.now() }; save(); sfx('ok'); sfRender(); }
   window.openSansFr = sfOpen;
 
+  /* ---- Mémoriser une sourate : chaque verset 20 fois, puis par quatre, puis la page ; le lendemain, on relit d'abord. Méthode du cheikh Abdul Muhsin al-Qasim ----
+     S.mem = { sourate: { c: { 'a-b': fois }, l dernier verset appris, d son jour, n et wd relecture (fois, jour où elle est finie), p page, r remise à zéro, t } } */
+  const MN = 20, MM = { s: 0, p: 0, sc: 'list', k: null, rel: 0, re: -1, vue: 'tout', tok: null, on: 0 };
+  const mmi = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, MI = { pa: '<path d="M8 5v14M16 5v14"/>', un: '<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>', ok: '<path d="m5 12 5 5L20 7"/>', li: '<path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/>' };
+  const mmG = s => (X.S.mem || {})[s] || { c: {} }, mmSet = f => { const S = X.S; S.mem = S.mem || {}; const m = S.mem[MM.s] = S.mem[MM.s] || { c: {} }; f(m); m.t = Date.now(); save(); };
+  /* les étapes d'une page : les versets par quatre (cinq plutôt que d'en laisser un seul), chaque groupe récité ensemble, puis le tout */
+  const mmEt = ([x, y]) => { const o = []; for (let a = x, b; a <= y; a = b + 1) { b = Math.min(a + 3, y); if (y - b === 1) b = y; for (let i = a; i <= b; i++) o.push([i, i]); if (b > a && !(a === x && b === y)) o.push([a, b]); } if (y > x) o.push([x, y]); return o; };
+  const mmPg = () => X.pagesOf(MM.s), mmP = () => mmPg()[MM.p], mmK = e => e.join('-'), mmC = (m, e) => m.c[mmK(e)] || 0, mmOk = (m, e) => mmC(m, e) >= MN;
+  const mmNom = e => { const [x, y] = mmP(), [a, b] = e; return a === b ? 'Verset ' + a : a === x && b === y ? (mmPg().length > 1 ? 'La page entière' : 'La sourate entière') : `Versets ${a} à ${b} ensemble`; };
+  const mmBas = t => t[0].toLowerCase() + t.slice(1), mmTit = () => (QD.names[MM.s] || ['Sourate ' + MM.s])[0];
+  /* ce qu'il faut relire avant la suite : la partie de la page apprise jusqu'au dernier verset, une fois après chaque jour d'apprentissage */
+  const mmRel = m => { if (!m.l || !(m.d < today()) || m.wd > m.d) return null; const p = mmPg().find(([x, y]) => m.l >= x && m.l <= y); let a = m.l; while (a > p[0] && mmOk(m, [a - 1, a - 1])) a--; return [a, m.l]; };
+  const mmR = () => MM.rel || MM.k, mmN = () => { const m = mmG(MM.s); return MM.rel ? m.n || 0 : MM.re >= 0 ? MM.re : mmC(m, MM.k); };
+  const mmPut = v => { v = Math.max(0, Math.min(MN, v)); if (!MM.rel && MM.re >= 0) { MM.re = v; return; } mmSet(m => { if (MM.rel) m.n = v; else m.c[mmK(MM.k)] = v; }); };
+  function mmOpen(s, p) {
+    X.stopSura(); closeQ(); TH.t = null; MM.s = s; const m = mmG(s), P = mmPg(); MM.p = Math.min(p ?? m.p ?? 0, P.length - 1); MM.sc = 'list';
+    X.loadSura(s).catch(() => {}).then(() => { try { qvs(s, 1); } catch (e) { return toast('Cette sourate demande internet la première fois.'); } if (X.tk.on) { X.tk.load().catch(() => {}); X.tk.ready(s); } mmList(); });
+  }
+  function mmList() {
+    mmStop(); closeQ(); MM.sc = 'list'; const m = mmG(MM.s), P = mmPg(), pg = mmP(), E = mmEt(pg), nx = E.find(e => !mmOk(m, e)), rl = mmRel(m), nb = P[P.length - 1][1], fait = m.d === today();
+    const c = (k, t, p, b) => `<section class="rep mmr"><span>${k}</span><b>${t}</b><p>${p}</p>${b}</section>`, bt = (a, t) => `<button class="btn" data-x="${a}">${t}</button>`, en = nx && mmC(m, nx);
+    const go = nx && `<button class="btn${fait ? ' ghost' : ''}" data-x="mmgo" data-k="${mmK(nx)}">${en ? 'Reprendre' : fait ? 'Continuer : ' + mmBas(mmNom(nx)) : 'Commencer'}</button>`;
+    ov('mem', head('Mémoriser ' + esc(mmTit()), P.length > 1 ? `Page ${MM.p + 1} sur ${P.length}, versets ${pg[0]} à ${pg[1]}` : `Sourate ${MM.s}, ${nb} versets`) + `<div class="ovb">
+      ${rl ? c('À faire maintenant', 'Relire d’abord ' + (rl[0] === rl[1] ? 'le verset ' + rl[0] : `les versets ${rl[0]} à ${rl[1]}`), m.n ? `Tu en es à ${m.n} sur ${MN}.` : 'Encore 20 fois, pour bien fixer avant la suite.', bt('mmrel', m.n ? 'Reprendre' : 'Commencer'))
+      : !nx ? c('Bravo', P.length > 1 ? 'Tu as fait toute la page' : 'Tu as fait toute la sourate', 'Relis-la de temps en temps pour ne pas l’oublier.', MM.p + 1 < P.length ? `<button class="btn" data-x="mmpg" data-j="${MM.p + 1}">Page suivante</button>` : `<button class="btn" data-x="mmgo" data-k="${mmK(E[E.length - 1])}">La réciter encore</button>`)
+      : fait && !en ? c('C’est fait pour aujourd’hui', 'À demain', 'Demain, tu commenceras par relire ce que tu sais déjà.', go)
+      : c('À faire maintenant', mmNom(nx), en ? `Tu en es à ${en} sur ${MN}.` : 'À réciter 20 fois.', go)}
+      ${P.length > 1 ? `<div class="mmpg"><button data-x="mmpg" data-j="${MM.p - 1}" ${MM.p ? '' : 'disabled'} aria-label="Page précédente">‹</button><span>Page ${MM.p + 1} sur ${P.length}</span><button data-x="mmpg" data-j="${MM.p + 1}" ${MM.p + 1 < P.length ? '' : 'disabled'} aria-label="Page suivante">›</button></div>` : ''}
+      <h3>Toutes les étapes</h3><div class="mml">${E.map(e => { const ok = mmOk(m, e), g = e[0] !== e[1]; return `<button data-x="mmgo" data-k="${mmK(e)}" class="${ok ? 'ok ' : ''}${g ? 'gr ' : ''}${e === nx && !rl && !fait ? 'cur' : ''}"><i>${ok ? mmi(MI.ok) : g ? mmi(MI.li) : e[0]}</i><b>${mmNom(e)}</b><small>${mmC(m, e)} / ${MN}</small></button>`; }).join('')}</div>
+      <p class="note" style="margin-top:14px">Méthode du cheikh Abdul Muhsin al-Qasim, imam de la mosquée du Prophète à Médine. Il conseille aussi de réciter devant un enseignant : l’appli compte, elle ne corrige pas.</p>
+      ${Object.keys(m.c).length ? '<button class="mmz" data-x="mmz">Remettre cette sourate à zéro</button>' : ''}</div>`);
+  }
+  function mmStep(k, rel) {
+    mmStop(); closeQ(); const m = mmG(MM.s); MM.sc = 'step'; MM.vue = 'tout'; MM.rel = rel ? mmRel(m) : 0; if (rel && !MM.rel) return mmList();
+    if (!rel) { MM.k = k; MM.re = mmOk(m, k) ? 0 : -1; } else MM.re = -1; if (rel) MM.p = mmPg().findIndex(([x, y]) => m.l >= x && m.l <= y); if (m.p !== MM.p) mmSet(q => { q.p = MM.p; });
+    const [a, b] = mmR(), fr = []; for (let i = a; i <= b; i++) fr.push(qvs(MM.s, i)[1]); MM.fr = fr;
+    ov('mem mms', head(rel ? 'Relire avant la suite' : mmNom(k), esc(mmTit()) + (rel ? a === b ? ', verset ' + a : `, versets ${a} à ${b}` : '')) + `<div class="ovb mmb"><div class="mmt" data-fixe>
+      <div class="mmseg" role="group" aria-label="Texte affiché">${[['tout', 'Texte'], ['debut', 'Début'], ['cache', 'Caché']].map(([v, t]) => `<button data-x="mmv" data-v="${v}">${t}</button>`).join('')}</div>
+      <div class="mma tj" lang="ar"></div>${(X.SX[MM.s] || {}).tj ? X.tjLegend() : '<p class="note">Les couleurs du tajwid demandent internet la première fois.</p>'}<button class="sff mmf" data-x="mmfr" aria-expanded="false">Voir le sens</button></div>
+      <div class="mmd"><div class="mmrow"><button class="mmk" data-x="mmson"></button><button class="mmo" data-x="mmplus"></button><button class="mmk" data-x="mmoins">${mmi(MI.un)}Annuler</button></div><p id="mmd"></p></div></div>`);
+    mmTxt(); mmCnt();
+  }
+  function mmTxt() {
+    const [a, b] = mmR(), el = document.querySelector('#ovl .mma'); if (!el) return; let n = 0, h = ''; const tj = (X.SX[MM.s] || {}).tj;
+    for (let i = a; i <= b; i++) { const ws = qvs(MM.s, i)[0]; n += ws.length; h += `<p data-v="${i}">${ws.map((w, j) => (b > a && j === ws.length - 1 ? '<span class="mmw">' : '') + (MM.vue === 'tout' || (MM.vue === 'debut' && !j) ? `<button data-qw="${MM.s}:${i}:${j + 1}">${tj ? X.tjHTML(w[0], tj[i - 1][j]) : wqm(w[0])}</button>` : `<u aria-hidden="true">${wqm(w[0])}</u>`)).join(' ')}${b > a ? `<i class="mmn">${i}</i></span>` : ''}</p>`; }
+    el.innerHTML = h; el.style.setProperty('--f', n <= 8 ? 1 : n <= 24 ? .8 : .68); document.querySelectorAll('#ovl .mmseg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === MM.vue)); mmMark();
+  }
+  function mmCnt() {
+    const v = mmN(), r = document.querySelector('#ovl .mmo'); if (!r) return; r.style.setProperty('--p', v / MN * 100); r.innerHTML = `<span><b>${v}</b><small>sur ${MN}</small></span>`; r.setAttribute('aria-label', `J’ai récité une fois. ${v} sur ${MN}`); document.querySelector('#ovl [data-x=mmoins]').disabled = !v;
+    document.getElementById('mmd').textContent = !v ? 'Récite, puis touche le rond.' : v < 8 ? 'Récite en regardant le texte.' : v < 15 ? 'Essaie avec « Début ».' : 'Essaie avec le texte caché.';
+  }
+  function mmPlus() { if (MM.sc !== 'step') return; mmPut(mmN() + 1); if (mmN() >= MN) mmFin(); else { sfx('tap'); mmCnt(); } }
+  function mmFin() {
+    mmStop(); closeQ(); const rel = MM.rel, e = mmR(), re = MM.re >= 0; MM.sc = 'fin';
+    if (rel) mmSet(m => { m.n = 0; m.wd = today(); }); else if (!re) mmSet(m => { m.d = today(); m.l = e[1]; });
+    addXP(5); const m = mmG(MM.s), E = mmEt(mmP()), nx = E.find(q => !mmOk(m, q)), un = e[0] === e[1], suite = nx ? `<button class="btn${rel ? '' : ' ghost'}" data-x="mmgo" data-k="${mmK(nx)}">${rel ? 'Passer à la suite' : 'Continuer'} : ${mmBas(mmNom(nx))}</button>` : '';
+    ov('mem', head(rel ? 'Relecture terminée' : mmNom(e), esc(mmTit())) + `<div class="ovb mmfin"><div class="mmed">${mmi(MI.ok)}</div><p class="mmq">20 sur 20</p><p>${!nx ? `Tu as fini toutes les étapes de cette ${mmPg().length > 1 ? 'page' : 'sourate'}.` : rel ? 'Tu peux maintenant apprendre la suite.' : un ? 'Un verset par jour suffit. Tu le reliras demain avant d’en apprendre un autre.' : 'Tu les reliras demain avant d’en apprendre d’autres.'}</p>
+      <div class="mmx">${rel ? suite + `<button class="btn ghost" data-x="back">M’arrêter là</button>` : `<button class="btn" data-x="back">Terminer pour aujourd’hui</button>${suite}`}</div></div>`);
+    sfx('goal'); if (!nx && !rel && !re) confetti(); else sparkle(document.querySelector('#ovl .mmed'));
+  }
+  /* La récitation tourne en boucle sur l'étape ; chaque passage complet compte pour une fois */
+  const mmMark = v => { MM.on = v || 0; const [a, b] = mmR() || [0, 0]; document.querySelectorAll('#ovl .mma p').forEach(p => { const o = +p.dataset.v === MM.on && b > a; if (o && !p.classList.contains('on')) { const s = p.closest('.mmt'), z = s.scrollHeight > s.clientHeight + 4 && getComputedStyle(s).overflowY !== 'visible' ? s : p.closest('.ovl'), r = p.getBoundingClientRect(), y = z.getBoundingClientRect(), d = z === s ? y.bottom : document.querySelector('#ovl .mmd').getBoundingClientRect().top, h = z === s ? y.top : document.querySelector('#ovl .ovh').getBoundingClientRect().bottom; if (r.bottom > d - 6 || r.top < h) z.scrollBy({ top: r.height > d - h ? r.top - h - 6 : r.bottom > d - 6 ? r.bottom - d + 14 : r.top - h - 6 }); } p.classList.toggle('on', o); }); const k = document.querySelector('#ovl [data-x=mmson]'); if (k) { k.classList.toggle('on', !!MM.tok); k.innerHTML = MM.tok ? mmi(MI.pa) + 'Arrêter' : I.spk + 'Écouter'; } };
+  window.mmStop = () => { if (!MM.tok) return; MM.tok = null; clearInterval(MM.h); clearTimeout(MM.w); EA.pause(); if (X.curAudio) X.curAudio.pause(); mmMark(); };
+  async function mmWords(tok) { const [a, b] = mmR(), s = MM.s; while (MM.tok === tok) { for (let i = a; i <= b; i++) { mmMark(i); const ws = qvs(s, i)[0]; for (let j = 0; j < ws.length; j++) { if (MM.tok !== tok) return; try { await playFiles([audf(s, i, j + 1)]); } catch (e) { if (MM.tok === tok) await speak(ws[j][0]); } } } if (MM.tok !== tok) return; mmPlus(); await new Promise(r => setTimeout(r, 450)); } }
+  function mmPlay() {
+    earStop(); closeQ(); if (X.curAudio) X.curAudio.pause(); const [a, b] = mmR(), s = MM.s, tok = MM.tok = {}, T = window.TURKI && TURKI[s]; mmMark(a);
+    if (!X.tk.on || !T || (navigator.onLine === false && !X.tk.blob[s])) return mmWords(tok);
+    const u = X.tk.blob[s] || X.tk.url(s), t0 = T[a - 1], t1 = b < T.length ? T[b] - .08 : 1e9; let att = 1;
+    const cale = () => { if (Math.abs(EA.currentTime - t0) > .1) try { EA.currentTime = t0; } catch (e) {} }, va = () => { att = 1; cale(); EA.play().catch(e => { if (MM.tok === tok && e.name === 'NotAllowedError') mmStop(); }); };
+    const tour = () => { if (MM.tok !== tok || att) return; att = 1; EA.pause(); mmPlus(); if (MM.tok !== tok) return; mmMark(a); MM.w = setTimeout(() => { if (MM.tok === tok) va(); }, 450); };
+    EA.onloadedmetadata = () => { if (MM.tok === tok) cale(); }; EA.onended = tour;
+    EA.onerror = () => { if (MM.tok === tok) { clearInterval(MM.h); if (!ER.said) { ER.said = 1; toast('Sans internet, je récite mot à mot.', 3500); } mmWords(tok); } };
+    if (EA.dataset.u !== u || EA.error) { EA.src = u; EA.dataset.u = u; } va();
+    MM.h = setInterval(() => { if (MM.tok !== tok) return clearInterval(MM.h); const t = EA.currentTime; if (att) { if (EA.paused || EA.readyState < 3 || EA.seeking || t < t0 - .5 || t > t0 + 2) return; att = 0; } if (t >= t1) return tour(); let v = a; while (v < b && T[v] <= t + .05) v++; if (v !== MM.on) mmMark(v); }, 50);
+  }
+  function mmClick(a, x) {
+    const j = +x.dataset.j;
+    if (a === 'mmgo') return mmStep(x.dataset.k.split('-').map(Number));
+    if (a === 'mmrel') return mmStep(null, 1);
+    if (a === 'mmpg') { MM.p = j; mmList(); const o = document.getElementById('ovl'); if (o) o.scrollTop = 0; return; }
+    if (a === 'mmplus') return mmPlus();
+    if (a === 'mmoins') { mmPut(mmN() - 1); sfx('tap'); return mmCnt(); }
+    if (a === 'mmson') return MM.tok ? mmStop() : mmPlay();
+    if (a === 'mmv') { closeQ(); MM.vue = x.dataset.v; sfx('tap'); const o = MM.on; mmTxt(); return mmMark(o); }
+    if (a === 'mmfr') { const o = x.getAttribute('aria-expanded') !== 'true'; x.setAttribute('aria-expanded', o); x.innerHTML = o ? `<span>${MM.fr.map(esc).join(' ')}<small>Traduction : Muhammad Hamidullah</small></span>` : 'Voir le sens'; return; }
+    if (a === 'mmz') { if (!x.dataset.sur) { x.dataset.sur = 1; x.textContent = 'Toucher encore pour tout effacer'; return; } X.S.mem[MM.s] = { c: {}, r: Date.now(), t: Date.now() }; save(); MM.p = 0; return mmList(); }
+  }
+  /* Entrées : dans chaque sourate, et en haut de « Lire le Coran » pour reprendre celle en cours */
+  const mmBtn = (s, p, t, d) => `<button class="mmin" data-mm="${s}"${p === null ? '' : ` data-p="${p}"`}><span><b>${t}</b><small>${d}</small></span><i>›</i></button>`;
+  X.mmSura = (s, p) => { const m = mmG(s), E = mmEt(X.pagesOf(s)[p]).filter(e => e[0] === e[1]), n = E.filter(e => mmOk(m, e)).length; return mmBtn(s, p, 'Mémoriser', n ? `${n} verset${n > 1 ? 's' : ''} sur ${E.length} appris${X.pagesOf(s).length > 1 ? ' dans cette page' : ''}` : 'Chaque verset 20 fois, avec les couleurs du tajwid'); };
+  X.mmCoran = () => { const M = X.S.mem || {}, s = Object.keys(M).filter(k => M[k].l || Object.values(M[k].c || {}).some(Boolean)).sort((a, b) => M[b].t - M[a].t)[0]; if (!s) return ''; const sv = [MM.s, MM.p]; MM.s = +s; const m = mmG(s), r = mmRel(m); MM.p = Math.min(m.p || 0, mmPg().length - 1); const nx = mmEt(mmP()).find(e => !mmOk(m, e)), d = r ? 'Relire d’abord ce que tu as appris' : !nx ? 'Terminée, à relire de temps en temps' : m.d === today() && !mmC(m, nx) ? 'C’est fait pour aujourd’hui' : mmNom(nx), t = mmTit(); [MM.s, MM.p] = sv; return mmBtn(s, null, 'Mémoriser ' + esc(t), d); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-mm]'); if (b) { e.preventDefault(); e.stopPropagation(); mmOpen(+b.dataset.mm, b.dataset.p === undefined ? undefined : +b.dataset.p); } });
+
   /* ---- Mots déjà connus : un test rapide, les mots reconnus ne sont plus à apprendre ---- */
   const TT = { l: [], i: 0, ok: 0, a: null, op: [], bad: 0 };
   function ttStart() { TH.t = null; TT.l = VOCALL.filter(it => !X.S.cards[it.ar] && !(TT.no || {})[it.ar]).sort((a, b) => a.rank - b.rank).slice(0, 20); TT.i = TT.ok = TT.bad = 0; TT.a = null; TT.no = TT.no || {}; if (!TT.l.length) { toast('Tu as déjà vu tous ces mots.'); return closeOv(); } ttNew(); ttRender(); }
@@ -319,9 +412,10 @@
   }
   const lessonByIdX = X.lessonById;
   /* Niveaux ouverts en surcouche, pour le geste retour */
-  window.ovDepth = () => { const o = document.getElementById('ovl'); if (!o) return 0; if (!o.classList.contains('themes')) return 1; const q = o.classList.contains('thq') ? 1 : 0; return TH.t ? (TH.from === 'home' || TH.from === 'book' ? 1 : 2) + q : 1 + q; };
+  window.ovDepth = () => { const o = document.getElementById('ovl'); if (!o) return 0; if (o.classList.contains('mem')) return MM.sc === 'list' ? 1 : 2; if (!o.classList.contains('themes')) return 1; const q = o.classList.contains('thq') ? 1 : 0; return TH.t ? (TH.from === 'home' || TH.from === 'book' ? 1 : 2) + q : 1 + q; };
   window.ovBack = () => {
     const o = document.getElementById('ovl'), q = o && o.classList.contains('thq');
+    if (o && o.classList.contains('mem') && MM.sc !== 'list') return mmList();
     if (!o || !o.classList.contains('themes')) return closeOv();
     if (q) return TH.t ? thOpen(TH.t) : planView();
     if (TH.t) return upTheme(); closeOv();
@@ -353,6 +447,7 @@
     if (a === 'vsshow') { VS.show = 1; return vsRender(); }
     if (a === 'vsg') return vsGrade(j);
     if (a === 'vsnew') { stopRead(); return vsOpen(); }
+    if (a.startsWith('mm')) return mmClick(a, x);
     if (a === 'sffr') return sfFr(x);
     if (a === 'sfok') return sfEnd();
     if (a === 'sfgo') { closeOv(); return sessNext('sf'); }
